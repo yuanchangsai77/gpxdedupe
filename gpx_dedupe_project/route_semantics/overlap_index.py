@@ -183,7 +183,7 @@ def run(source, output, coverage=None):
     snapshot = hashlib.sha256()
     try:
         for row in store.db.execute(
-            "SELECT id,definition,rebuilt,graph_version,algorithm_version,activity_codes FROM routes WHERE state='candidate' ORDER BY id"
+            "SELECT id,definition,rebuilt,graph_version,algorithm_version,activity_codes FROM routes WHERE state IN ('candidate','review') ORDER BY id"
         ):
             definition = unpack(row["definition"]) or {}
             snapshot.update(evidence_token(row))

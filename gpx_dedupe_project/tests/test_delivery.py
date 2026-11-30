@@ -158,7 +158,7 @@ class DeliveryTests(unittest.TestCase):
             with sqlite3.connect(database) as db:
                 for rid, points in shapes.items():
                     db.execute(
-                        "UPDATE routes SET state='candidate',rebuilt=?,definition=?,graph_version='test',algorithm_version='test' WHERE id=?",
+                        "UPDATE routes SET state='review',rebuilt=?,definition=?,graph_version='test',algorithm_version='test' WHERE id=?",
                         (
                             pack([points]),
                             pack({"activity_type": "foot", "products": []}),

@@ -170,11 +170,14 @@ def evidence_token(row):
     ).encode()
 
 
-def source_snapshot(store, ids):
+def source_snapshot(store, ids, include_review=False):
     digest = hashlib.sha256()
     loaded = set()
+    states = ("candidate", "review") if include_review else ("candidate",)
+    placeholders = ",".join("?" for _ in states)
     for row in store.db.execute(
-        "SELECT id,definition,rebuilt,graph_version,algorithm_version,activity_codes FROM routes WHERE state='candidate' ORDER BY id"
+        "SELECT id,definition,rebuilt,graph_version,algorithm_version,activity_codes "
+        f"FROM routes WHERE state IN ({placeholders}) ORDER BY id", states
     ):
         if row["id"] in ids:
             loaded.add(row["id"])

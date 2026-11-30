@@ -11,7 +11,10 @@ from route_semantics.coverage_view import export
 class SelectionTests(unittest.TestCase):
     def test_geometry_policy(self):
         self.assertEqual(geometry_choice("eligible", "candidate", True)[0], "rebuilt")
-        for state in ["failed", "review", "resource_limited", "queued"]:
+        self.assertEqual(geometry_choice("eligible", "review", True)[0], "rebuilt")
+        self.assertEqual(geometry_choice("eligible", "review", False)[0], "original")
+        self.assertEqual(geometry_choice("review", "review", True)[0], "none")
+        for state in ["failed", "resource_limited", "queued"]:
             self.assertEqual(geometry_choice("eligible", state, True)[0], "original")
         self.assertEqual(geometry_choice("review", "candidate", True)[0], "none")
 

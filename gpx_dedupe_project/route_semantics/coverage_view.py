@@ -150,7 +150,7 @@ def export(
             )
             rebuilt = (
                 display_parts(row[1], precision=6)
-                if row[2] == "candidate" and row[1]
+                if row[2] in ("candidate", "review") and row[1]
                 else None
             )
             routes.append(
@@ -159,7 +159,7 @@ def export(
                     "length": length,
                     "parts": display_parts(row[0]),
                     "rebuilt": rebuilt,
-                    "reliableRebuilt": row[2] == "candidate" and bool(row[1]),
+                    "reliableRebuilt": row[2] in ("candidate", "review") and bool(row[1]),
                     "decision": decision,
                     "contributions": contributions,
                     "dedup": dedup_members.get(rid),
@@ -170,7 +170,7 @@ def export(
                     "id": rid,
                     "length": length,
                     "rebuilt": [[]] if rebuilt else None,
-                    "reliableRebuilt": row[2] == "candidate" and bool(row[1]),
+                    "reliableRebuilt": row[2] in ("candidate", "review") and bool(row[1]),
                     "decision": dict(decision),
                     "contributions": [c for c in contributions if c[0] == 5000],
                 }
@@ -191,7 +191,7 @@ def export(
 
             overlap_data = json.loads(Path(overlap).read_text())
             if overlap_data.get("source_snapshot") != source_snapshot(
-                store, set(overlap_data["route_ids"])
+                store, set(overlap_data["route_ids"]), include_review=True
             ):
                 raise ValueError("overlap index stale: rerun overlap_index")
         initial_policy = dict(initial_policy)

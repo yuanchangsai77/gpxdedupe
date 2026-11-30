@@ -124,7 +124,7 @@ def export_geometries(source, records, output):
                     raise ValueError("source route missing")
                 kind = record["kind"]
                 if kind == "rebuilt":
-                    if row["state"] != "candidate" or not row["rebuilt"]:
+                    if row["state"] not in ("candidate", "review") or not row["rebuilt"]:
                         raise ValueError("reconstruction no longer reliable")
                     parts = unpack(row["rebuilt"])
                 elif kind == "original":

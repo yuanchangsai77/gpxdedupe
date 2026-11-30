@@ -24,10 +24,10 @@ def quality(length, gap):
 def geometry_choice(raw_quality, state, has_geometry):
     if raw_quality != "eligible":
         return "none", "原始证据需复核，不因规划返回结果自动放行"
-    if state == "candidate" and has_geometry:
-        return "rebuilt", "采用已有质量候选，不代表导航认证"
+    if state in ("candidate", "review") and has_geometry:
+        return "rebuilt", "采用可用重建（含交付确认接受的待审核结果），不代表导航认证"
     if state == "review":
-        return "original", "重建结果待复核，暂展示完整原始轨迹"
+        return "original", "待审核结果没有重建几何，保留完整原始轨迹"
     return "original", "没有通过质量检查的重建结果，保留完整原始轨迹"
 
 

@@ -11,6 +11,8 @@ MODULE_FILES = [
     "COVERAGE.md",
     "DEDUP.md",
     "DELIVERY.md",
+    "INPUT_OUTPUT.md",
+    "REVIEW_ACCEPTANCE.md",
     "DELIVERY_VALIDATION.md",
     "README.md",
     "WORKFLOW.md",
@@ -88,7 +90,8 @@ TESTS = [
 ]
 README = """# 历史路线密度筛选算法包
 
-先阅读 [算法包交付与运行说明](route_semantics/DELIVERY.md)。
+先阅读 [算法包交付与运行说明](route_semantics/DELIVERY.md)和[输入输出约定](route_semantics/INPUT_OUTPUT.md)。
+当前有完整几何的待审核重建按用户确认接受；历史成都3275条结果尚未按此规则重算。
 对外讲解使用 [方案介绍](route_semantics/方案介绍.md)。
 
 包含源码、14条明确标记的合成样例、测试和版本清单；不含真实轨迹、数据库、路网图或引擎运行时。
@@ -140,6 +143,8 @@ def build(output):
     manifest = {
         "version": VERSION,
         "source_only": True,
+        "reconstruction_acceptance": "candidate_or_review_with_geometry",
+        "release": "2026-11-30-reviewed",
         "real_traces_included": False,
         "files": {
             name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
