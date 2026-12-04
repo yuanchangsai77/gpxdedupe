@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "algorithm_packages_modified": false,
+  "html_pages": 7,
+  "static_links_missing": [],
+  "javascript_syntax": "passed",
+  "http_resources_checked": 8,
+  "gpx_checks": [
+    "circle -> has_loops true",
+    "outback -> has_loops false",
+    "invalid GPX -> HTTP 400",
+    "cross-origin POST -> HTTP 403"
+  ],
+  "synthetic_samples": [
+    "circle",
+    "outback",
+    "figure-eight"
+  ],
+  "historical_pages_labeled": true,
+  "browser_visual_test": "Not run: no browser preview/control tool available.",
+  "server_stopped_after_validation": true,
+  "compressed_snapshot_checks": {
+    "gzip_roundtrip": "passed for both historical density pages",
+    "http_content_encoding": "gzip",
+    "largest_snapshot_mib": 32.3
+  }
+}

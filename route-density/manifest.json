@@ -1,0 +1,329 @@
+{
+  "version": "route-density-delivery-2",
+  "source_only": true,
+  "reconstruction_acceptance": "candidate_or_review_with_geometry",
+  "release": "2026-11-30-reviewed",
+  "real_traces_included": false,
+  "files": {
+    "README.md": {
+      "bytes": 1237,
+      "sha256": "eec9cfec650e7be57c3e9c285063219245e1c879a6033e9577f3b3b124077916"
+    },
+    "VERSION.txt": {
+      "bytes": 25,
+      "sha256": "a02cc9f285968b43e21f030543a5c4620bfab60e73307910f2e9be9378c96da1"
+    },
+    "requirements.lock.txt": {
+      "bytes": 94,
+      "sha256": "29f402a847b597f29b4834f6fc203325998e58b45f694c985e8df425b3aebbdd"
+    },
+    "requirements.txt": {
+      "bytes": 21,
+      "sha256": "e7f609e7b6714c865cc0ce69ee2d95ed913732a6e2cd9bfeddd3d22ecccf07a7"
+    },
+    "route_semantics/COVERAGE.md": {
+      "bytes": 7778,
+      "sha256": "68b09a26303913b60f60c8b855b978e264d8bed53bde358f8ff63c757e5f9bb8"
+    },
+    "route_semantics/DEDUP.md": {
+      "bytes": 4259,
+      "sha256": "6a975d004dc89552bbc2b7c3a9819c3f8edfddc6e3c6327cd07ebe921dffa284"
+    },
+    "route_semantics/DELIVERY.md": {
+      "bytes": 6329,
+      "sha256": "2e878c16e3575f16c7f41e8e464d6c1a7353cc4d71ec0fe787b89026ec8e9883"
+    },
+    "route_semantics/DELIVERY_VALIDATION.md": {
+      "bytes": 2413,
+      "sha256": "2a8917d885a80ce4dd598f2bac80425748cce08d9ca66395e0a0fd8d3a8d21a9"
+    },
+    "route_semantics/INPUT_OUTPUT.md": {
+      "bytes": 3855,
+      "sha256": "c17da2f7f68eb9f34ae55242055a309c1fff3046b2ab64f7dd80f1d646d14d0e"
+    },
+    "route_semantics/OVERLAP.md": {
+      "bytes": 7053,
+      "sha256": "14983a7a792d23c1b8b82a6269d8000208058d796ef1c7969e2087a2e10258db"
+    },
+    "route_semantics/README.md": {
+      "bytes": 8592,
+      "sha256": "def7a4b001529d7c42f3fb86c0598a73171ab971b0b92009b384f27e0df65982"
+    },
+    "route_semantics/REVIEW_ACCEPTANCE.md": {
+      "bytes": 1339,
+      "sha256": "1a99d80348c63671bc75716c8c007f1d75d8c1ffb4c27719c45a0d6c8e662e36"
+    },
+    "route_semantics/WORKFLOW.md": {
+      "bytes": 2744,
+      "sha256": "95aa3d856101837050e2a1c0c2846e907df6d424df89321eaebed589cf613e29"
+    },
+    "route_semantics/__init__.py": {
+      "bytes": 79,
+      "sha256": "8e2546dfa2f1c91972d1a0c5811de71d643692a51a9292853c20236a8882c81a"
+    },
+    "route_semantics/adapters.py": {
+      "bytes": 4186,
+      "sha256": "2e4d1f890f037c91fe750390309ebbd3df305af8e452deea942fe4f6da63cd6c"
+    },
+    "route_semantics/build_gallery.py": {
+      "bytes": 6778,
+      "sha256": "315f9e2814e79d4b8084f5d326adb4d042445893177c5d84216243e20297605c"
+    },
+    "route_semantics/city-route.schema.json": {
+      "bytes": 3780,
+      "sha256": "e06d8ef1839b6d13af084706d41101f24caef5483b036568446c266aa739f08b"
+    },
+    "route_semantics/city_finalize.py": {
+      "bytes": 22216,
+      "sha256": "cb1f1d710d47d40f427c9989e6009968addbf3dfadcb918fd1137cbf23a979fb"
+    },
+    "route_semantics/city_limited.py": {
+      "bytes": 1530,
+      "sha256": "d7d9087dff706675e3805da2a7ddf13c01f79a9cbe4780f34659f43a88b67f04"
+    },
+    "route_semantics/city_pipeline.py": {
+      "bytes": 19602,
+      "sha256": "a9602bcf25f3b4515bcb4e1f55a1d2275529c79a7c9aa26e06d67edd232a0282"
+    },
+    "route_semantics/city_rebuild.py": {
+      "bytes": 5741,
+      "sha256": "ef022bbba844d43a0da7ada7d7eaabc37ef66d56dc8fdab71dd9e28bb97baca4"
+    },
+    "route_semantics/city_road_catalog.py": {
+      "bytes": 3486,
+      "sha256": "392304b652af4aa8086c0f40a67aa048466422a020d75a08c22932a0040bfad4"
+    },
+    "route_semantics/city_server.py": {
+      "bytes": 21244,
+      "sha256": "6f2f398df6470d0f52768f315f29a6453c99b29a6ff40d5385fbb409440dab62"
+    },
+    "route_semantics/city_store.py": {
+      "bytes": 8073,
+      "sha256": "67c91edb86f5896e8d7dc50c65a0988edb99a30a65b4fe3131713d84c27723ec"
+    },
+    "route_semantics/city_view.html": {
+      "bytes": 20623,
+      "sha256": "320d601cf064a2f39a8e23905cc6b9b320abac0524c0f5716cbe5142146c24fa"
+    },
+    "route_semantics/comparison.template.html": {
+      "bytes": 38351,
+      "sha256": "1b30a69f7fb2e91d8cacf78def286f3152459b6cf5fc2e4d8df65e46a0447147"
+    },
+    "route_semantics/coverage.py": {
+      "bytes": 11018,
+      "sha256": "e84cd33d6d732a90c2069a34570857d2e4bd5bbf58c23503443f97ee611415c3"
+    },
+    "route_semantics/coverage_fast.py": {
+      "bytes": 2353,
+      "sha256": "17162292a9822615d00f934e61c954a86eb9569aa3fe6bfaca35037c98ea1950"
+    },
+    "route_semantics/coverage_rollup.py": {
+      "bytes": 1703,
+      "sha256": "252fc6bff8378e31ef0da6ba2f34891a742e4f69235ee9bd43dfb643ac3f2129"
+    },
+    "route_semantics/coverage_selection.py": {
+      "bytes": 8154,
+      "sha256": "458a44fcada4fa97dae7dd7f4f0842750cc9b04388fce0b0faef507fa96e0d7c"
+    },
+    "route_semantics/coverage_view.html": {
+      "bytes": 15365,
+      "sha256": "32366c372ede06cbb5ba836a540320c0a317d6fe5c6118021e6159422b2424d9"
+    },
+    "route_semantics/coverage_view.py": {
+      "bytes": 10469,
+      "sha256": "03ee213bd3711a0980a86c1f63a9f16a075dddff2c80299ca1fc01805407bbda"
+    },
+    "route_semantics/delivery.py": {
+      "bytes": 16523,
+      "sha256": "78e3736b1a2d4fc891a48a26ee8f93958f69c9e321e7d38db5fd3063d60f26d2"
+    },
+    "route_semantics/density_batch.py": {
+      "bytes": 4499,
+      "sha256": "63c78cce453e53001bdaffa47b37c93efb6cb941b2faffa934d77ce82d1a7870"
+    },
+    "route_semantics/density_policy.js": {
+      "bytes": 3161,
+      "sha256": "7024d815646bb1406ae1828b47d6115525bf66606640af4fe6ea7a7e1261577e"
+    },
+    "route_semantics/density_refresh.cjs": {
+      "bytes": 2054,
+      "sha256": "f0befe969b56a0a26ed60c59d266df9f9430814768d6a86ade27633d1d6d4cdb"
+    },
+    "route_semantics/endpoint_recovery.py": {
+      "bytes": 5150,
+      "sha256": "b5e2921dd1d633202c275d140dcb777b9d33f3e6735ff6be837cda5f37456909"
+    },
+    "route_semantics/examples/synthetic.ndjson": {
+      "bytes": 8307,
+      "sha256": "a47936334e0526a774c840e09df9c31a8d7603e360163a55a3110f480e934e7c"
+    },
+    "route_semantics/failure_diagnosis.py": {
+      "bytes": 3306,
+      "sha256": "67685af0898e287eb7c232e1a9c810f85d58b2b9e4e6413d6d525cdf145c0635"
+    },
+    "route_semantics/fast_frechet.c": {
+      "bytes": 3054,
+      "sha256": "7c718ef2ff74d3fbc8e5f87d6e0945ba8b1d6cf4b233c58f0d72e2cd04fd2934"
+    },
+    "route_semantics/fast_geometry.py": {
+      "bytes": 3913,
+      "sha256": "0e609ec55026707dd87775ed02838057fd699d4b1ba86e4f93fe309bafa71f4f"
+    },
+    "route_semantics/final_policy.js": {
+      "bytes": 1249,
+      "sha256": "9cd1cd9f1a1e123c4bdf8be89509cae80fc32c2f669752ceff3baedbc251f247"
+    },
+    "route_semantics/final_view.html": {
+      "bytes": 7546,
+      "sha256": "162157f223209de881f1b85a47448bcfea24e1e21fc1c9b5be4009a54e19c849"
+    },
+    "route_semantics/final_view.py": {
+      "bytes": 2301,
+      "sha256": "16512ac35f4a8d0e167804e85ee4237c23bea439bab2e53e4d121dffd5ea77ef"
+    },
+    "route_semantics/geometry.py": {
+      "bytes": 772,
+      "sha256": "b86a0154e06a34ff18d5d4bf5fd9852c77c896691af89be6838d485be63a811b"
+    },
+    "route_semantics/graphhopper-city.yml": {
+      "bytes": 752,
+      "sha256": "a40546be5499c070d0494f49299fd198e8c27928c3e1d8c580f8dc00ecebd453"
+    },
+    "route_semantics/overlap_index.py": {
+      "bytes": 8736,
+      "sha256": "1bdd69d674c6713392e0b286502658d7228d0282c80fb067a890aa38e3ccf65b"
+    },
+    "route_semantics/overlap_policy.js": {
+      "bytes": 9011,
+      "sha256": "168b3647f5154c04b1264b071916dd933b7eeaec7e7b4c840c99142d0f49ed84"
+    },
+    "route_semantics/overlap_report.cjs": {
+      "bytes": 1532,
+      "sha256": "78d6ab589418e6ba5290a14b8777422b2d578e67e007260f226736a97dc12d54"
+    },
+    "route_semantics/package_delivery.py": {
+      "bytes": 6208,
+      "sha256": "840963a4d93007cfed5b337986739f22669545074ae0128c95d8411717478a8c"
+    },
+    "route_semantics/rebuilt_dedup.js": {
+      "bytes": 1398,
+      "sha256": "b86f2503b0b32f5aaae5bdb61dd5fd0dfd8ec3193ae79ddba888c43cbe2553e6"
+    },
+    "route_semantics/rebuilt_dedup.py": {
+      "bytes": 13089,
+      "sha256": "dff57df00b7032f4ad573864556d70cd6dc82aa53b8d8caf04e38dded5fa98a0"
+    },
+    "route_semantics/requirements.lock.txt": {
+      "bytes": 94,
+      "sha256": "29f402a847b597f29b4834f6fc203325998e58b45f694c985e8df425b3aebbdd"
+    },
+    "route_semantics/requirements.txt": {
+      "bytes": 21,
+      "sha256": "e7f609e7b6714c865cc0ce69ee2d95ed913732a6e2cd9bfeddd3d22ecccf07a7"
+    },
+    "route_semantics/results/chengdu-density-delivery.json": {
+      "bytes": 1434,
+      "sha256": "0ab01f086ccc05118aa5486e6b7c470526b300077d79bd258939edfb5c8faa97"
+    },
+    "route_semantics/results/chengdu-road-overlap.json": {
+      "bytes": 2324706,
+      "sha256": "9e1745c302a3539b871efae3d9d73ff98880eff104a1a789c502f97968f6b9db"
+    },
+    "route_semantics/route_motion.js": {
+      "bytes": 2393,
+      "sha256": "4293ae5a4a63aa0bd55d7c4a4753c74d3613eb475fd040832e484617e7b39d3a"
+    },
+    "route_semantics/sparse_routing.py": {
+      "bytes": 20640,
+      "sha256": "5debc1c3155f8128a832f4298525a9ed898851fc7a948569df552328e845de4b"
+    },
+    "route_semantics/方案介绍.md": {
+      "bytes": 5870,
+      "sha256": "ed3a539b5b9f6cf63d12759f28651f01a6ea102f16de7c2400cc0c3c2a877489"
+    },
+    "tests/browser_coverage.cjs": {
+      "bytes": 5101,
+      "sha256": "bf7ae26b841ab8df08099ea5af5ea70569a422d7486cd9ed39f9711f37e89f2b"
+    },
+    "tests/browser_delivery.cjs": {
+      "bytes": 1551,
+      "sha256": "f76bd161f7f132ac959fb6fc7d33514c587cb6cc462390992e0b2e2e068e39ca"
+    },
+    "tests/browser_final.cjs": {
+      "bytes": 2657,
+      "sha256": "4d7b14f4a5d371a05c096a047ccf2c1565570c737e1c3d57cbb65f7ad2790271"
+    },
+    "tests/test_city_map.py": {
+      "bytes": 2634,
+      "sha256": "5743e9dccce9c96174baf002f6628786b514b4e06a289785bd3d3bdf7eb50764"
+    },
+    "tests/test_city_pipeline.py": {
+      "bytes": 19085,
+      "sha256": "ba9918da7fd3f2d62ad75d4f490867162ce13323f1aa3a40c0db9ab1e98daf9e"
+    },
+    "tests/test_coverage.py": {
+      "bytes": 2071,
+      "sha256": "8ad8bd0ca4b41f1093093de8618f27a29fd522994992f2bdc25df3adf050b60f"
+    },
+    "tests/test_coverage_fast.py": {
+      "bytes": 1488,
+      "sha256": "0ceb36d049280d59b8d063e4bb7dbee45b81b4f866ebfff0976e8a097d608515"
+    },
+    "tests/test_coverage_selection.py": {
+      "bytes": 3442,
+      "sha256": "034b619f6e021e874720f581d7b8297b7c5456b38d6baf0f272d20b909a7a7f7"
+    },
+    "tests/test_coverage_view.py": {
+      "bytes": 2042,
+      "sha256": "7840078faad759e3da10e10fdc9bf1f53e95b9b48431a4a00a1fbd9411f6aadd"
+    },
+    "tests/test_delivery.py": {
+      "bytes": 9824,
+      "sha256": "4d1036e1d1866b25422cfbe14ebabe2d6c1b2188f44f00892e280ed567398f93"
+    },
+    "tests/test_density_policy.cjs": {
+      "bytes": 1356,
+      "sha256": "7d6e6d6fc49ad8e96235126bd3dc506c2cf206452e5cca1f9ed69664b229e6b5"
+    },
+    "tests/test_endpoint_recovery.py": {
+      "bytes": 5595,
+      "sha256": "bfca8245dfdc022b90aca14af062a207f4bbbe91ee629eed6d96058dfa61bcd0"
+    },
+    "tests/test_failure_diagnosis.py": {
+      "bytes": 1637,
+      "sha256": "a6d6c0eb0573bbca96443ee942da0c4c78b088dd3ce4f43edda6dd18397eebc0"
+    },
+    "tests/test_final_policy.cjs": {
+      "bytes": 1261,
+      "sha256": "cc42630119048fa9a534bf59df23904c0b9299988b420b5ba00807c162e72ace"
+    },
+    "tests/test_overlap_index.py": {
+      "bytes": 4015,
+      "sha256": "0bbd67a58e88dfd51b18706fa24b062eaf131b82ccf9161e0b17036a6e466757"
+    },
+    "tests/test_overlap_policy.cjs": {
+      "bytes": 4982,
+      "sha256": "7b977341769a74750bbd56c1bade10018c6af068616ebb34c23210ea0050841f"
+    },
+    "tests/test_package_delivery.py": {
+      "bytes": 2835,
+      "sha256": "beaf58266c29ded44a6037634887088fa5236fe8e2d3cfb93cc5d8780f2c7e16"
+    },
+    "tests/test_rebuilt_dedup.cjs": {
+      "bytes": 911,
+      "sha256": "d3f72d88f0aad2d4929a116c666a29fb3b88860c1d9d0a2863e9089adabfbee0"
+    },
+    "tests/test_rebuilt_dedup.py": {
+      "bytes": 5299,
+      "sha256": "dd22f67b89527cff1e66481d28677d6450a9528b68009f73d06f9eabe5083a00"
+    },
+    "tests/test_route_motion.cjs": {
+      "bytes": 1304,
+      "sha256": "45f09ac1aa2bcbc5d8f8bde44595bb76d4755fc0184c80048e9788c3e5a9f567"
+    },
+    "tests/test_sparse_routing.py": {
+      "bytes": 6162,
+      "sha256": "28496201652591da6f140306006136b3c03c568787afeeedd1ac84d5170247df"
+    }
+  }
+}

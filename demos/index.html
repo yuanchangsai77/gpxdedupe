@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPX 算法展示</title>
+<style>body{margin:0;background:#f3f6fa;color:#203b49;font:16px/1.7 system-ui}main{max-width:900px;margin:70px auto;padding:24px}h1{font-size:36px}a{color:#126485}section{background:white;border:1px solid #d8e2ea;border-radius:14px;padding:24px;margin:18px 0}h2{margin:0 0 8px;font-size:22px}.note{color:#735019;background:#fff4d6;padding:14px 18px;border-radius:10px}small{color:#526777}</style>
+<main><h1>GPX 算法展示</h1><p>环结构识别，以及路线重绘、密度筛选与去重。</p>
+<section><h2><a href="loops/">环线识别</a></h2><p>选择 GPX 调用当前算法，查看完整原始轨迹、检出的环与识别报告。附合成样例，也可导入已有报告。</p></section>
+<section><h2><a href="reconstruction.html">路线重绘样本对照</a></h2><p>查看 20 条历史样本的原始轨迹、重绘结果与证据。</p></section>
+<section><h2><a href="density/">区域密度与路线筛选</a></h2><p>调整密度阈值，查看高低密度区域、路线贡献和筛选结果。</p><a href="density/final-routes.html">直接查看最终入选路线</a></section>
+<p class="note">成都密度与最终结果页来自历史批次：42130 条输入、3275 条入选，未按当前待审核接受政策重算。地图底图需要网络；页面内嵌的轨迹可独立查看。</p>
+<details><summary>内部诊断材料</summary><p><a href="diagnostics/">失败路线补路网重绘对照</a>：诊断选样，不能代表全量效果或整体成功率。</p></details>
+<p><small>通过 python demos/serve.py 启动本地展示。GPX 识别需先安装 loop-recognition/requirements.txt 中的依赖。</small></p></main></html>

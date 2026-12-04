@@ -1,0 +1,32 @@
+[
+  {
+    "source": "/tmp/gpxdedupe-before-cleanup-20261203/gpx_dedupe_project/web/reconstruction.html",
+    "destination": "demos/reconstruction.html",
+    "source_sha256": "8ffa67b9aee8432bf74e99b567a69fec16b63e2ecfe086b8568e760c62071260",
+    "change": "Added historical/diagnostic banner; embedded data and algorithm unchanged."
+  },
+  {
+    "source": "/tmp/gpxdedupe-before-cleanup-20261203/gpx_dedupe_project/outputs/chengdu-city/delivery-v2/index.html",
+    "destination": "demos/density/index.html",
+    "source_sha256": "1fc158f2f7f8c02578ffbf9e1c4d793e001bb5cfadd0e7544d176b9490e221b5",
+    "change": "Added historical/diagnostic banner; embedded data and algorithm unchanged."
+  },
+  {
+    "source": "/tmp/gpxdedupe-before-cleanup-20261203/gpx_dedupe_project/outputs/chengdu-city/delivery-v2/final-routes.html",
+    "destination": "demos/density/final-routes.html",
+    "source_sha256": "0eee0a3d7f201733e7f56f6703ad19846b9a7e5e32c37d38e3cdb5cb0daaa19e",
+    "change": "Added historical/diagnostic banner; embedded data and algorithm unchanged."
+  },
+  {
+    "source": "/tmp/gpxdedupe-before-cleanup-20261203/gpx_dedupe_project/outputs/chengdu-city/road-retry-20261201/index.html",
+    "destination": "demos/diagnostics/index.html",
+    "source_sha256": "fabb0a9e5742d74369757110b876b7122b7507aaf292e19d3bb0cfc81db2f0eb",
+    "change": "Added historical/diagnostic banner; embedded data and algorithm unchanged."
+  },
+  {
+    "source": "/tmp/gpxdedupe-before-cleanup-20261203/gpx_dedupe_project/outputs/chengdu-city/road-retry-20261201/comparison.html",
+    "destination": "demos/diagnostics/comparison.html",
+    "source_sha256": "76755c8bab92a2fdf41abb4070804acea250d6965c632c51f95302ad885de69b",
+    "change": "Added historical/diagnostic banner; embedded data and algorithm unchanged."
+  }
+]

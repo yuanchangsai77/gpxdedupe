@@ -1,0 +1,27 @@
+[
+  {
+    "test": "test_density_policy.cjs",
+    "exit_code": 0,
+    "output": "PASS density policy: threshold boundaries, cross-region share, short routes, high-density rebuilt and low-density original, review exclusion\n"
+  },
+  {
+    "test": "test_final_policy.cjs",
+    "exit_code": 0,
+    "output": "PASS final policy: shared default evaluator, P1 repair, raw unchanged, explicit off and missing-index rejection\n"
+  },
+  {
+    "test": "test_overlap_policy.cjs",
+    "exit_code": 0,
+    "output": "PASS overlap policy: subset hidden, loop protected, branch retained, no mutual deletion\nPASS overlap scope: original untouched and last high-density region protected\nPASS compact policy: percentage cannot be bypassed, coverage mode opt-in, mode-aware cache, invalid inputs rejected\nPASS stabilization: rejected routes reconsidered and both keep/drop rules checked on random fixtures\n"
+  },
+  {
+    "test": "test_rebuilt_dedup.cjs",
+    "exit_code": 0,
+    "output": "PASS dedup display: equivalents hidden, raw retained, no high-density coverage loss\n"
+  },
+  {
+    "test": "test_route_motion.cjs",
+    "exit_code": 0,
+    "output": "PASS: out-and-back same-position opposite direction, distinct visit counts, repeated laps retained, zero edges and progress bounds\n"
+  }
+]
