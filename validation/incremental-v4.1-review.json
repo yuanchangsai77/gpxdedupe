@@ -1,0 +1,51 @@
+{
+  "version": "route-density-delivery-4.1",
+  "package": "deliveries/route-density-incremental-v4.1.zip",
+  "sha256": "68fb541de89551b46d407ffb85faef16501d7f4fe14ff0a1af45dddb9b9d43ca",
+  "manifest_files_verified": 95,
+  "source_tests": 109,
+  "extracted_package_tests": 109,
+  "regressions": 5,
+  "baseline_regressions_failed": 5,
+  "real_sample": {
+    "scope": "Same 100 historical final selections as v3; no external DEM/OSM, no routing or selection",
+    "v3_missing_points": 670,
+    "v3_xyz_routes": 32,
+    "v4": {
+      "routes": 100,
+      "xyz_routes": 80,
+      "xy_routes": 20,
+      "original_points": 78962,
+      "osm_points": 0,
+      "dem_points": 0,
+      "existing_points": 0,
+      "missing_points": 243,
+      "decision_rows": 100,
+      "strict_missing_points": 670,
+      "original_expanded_points": 427,
+      "interpolated_points": 0,
+      "height_conflict_points": 243,
+      "routing_requests": 0,
+      "reused_stage2": true,
+      "selection_reused": true,
+      "elapsed_s": 1.1262302770046517,
+      "original_height_match_m": 20,
+      "expanded_height_match_m": 80,
+      "maximum_height_gap_m": 100,
+      "interpolation_maximum_slope": 0.3,
+      "interpolation_maximum_height_change_m": 20,
+      "height_units": "metres; source vertical datum must be checked by operator",
+      "missing_policy": "entire feature remains XY when any height is unresolved",
+      "source_output": "/tmp/gpx-real-incremental-xdr9bceg/existing"
+    },
+    "points": 79632,
+    "coverage_fraction": 0.9969484629294756,
+    "xy_and_selection_unchanged": true,
+    "elapsed_s": 1.6691983340133447
+  },
+  "limitations": [
+    "No 6 million routes benchmark",
+    "No real 128-worker GraphHopper load test"
+  ],
+  "unrelated_poi_excluded": true
+}

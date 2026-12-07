@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-07",
+  "version": "route-density-delivery-3",
+  "source_tests": {
+    "ran": 91,
+    "passed": 91,
+    "skipped": 0
+  },
+  "real_data_smoke": {
+    "scope": "First 100 routes from actual historical final-routes GeoJSON, copied SQLite subset; source database and original exports unchanged. No planning/density/selection executed.",
+    "output": "/tmp/gpx-real-incremental-xdr9bceg",
+    "prepared": {
+      "prepared": 100,
+      "reused": 0,
+      "missing_controls": 0
+    },
+    "prepare_elapsed_s": 1.595,
+    "upgrade": {
+      "routes": 100,
+      "xyz_routes": 32,
+      "xy_routes": 68,
+      "original_points": 78962,
+      "osm_points": 0,
+      "dem_points": 0,
+      "existing_points": 0,
+      "missing_points": 670,
+      "decision_rows": 100,
+      "routing_requests": 0,
+      "reused_stage2": true,
+      "selection_reused": true,
+      "elapsed_s": 1.1130647760001011,
+      "original_height_match_m": 20,
+      "height_units": "metres; source vertical datum must be checked by operator",
+      "missing_policy": "entire feature remains XY when any height is unresolved",
+      "source_output": "/tmp/gpx-real-incremental-xdr9bceg/existing"
+    },
+    "geometry_kinds": {
+      "original": 15,
+      "rebuilt": 85
+    },
+    "xy_geometry_and_selection_unchanged": true
+  },
+  "scope": {
+    "full_replanning": false,
+    "full_six_million_scale_test": false,
+    "live_high_concurrency_GraphHopper_load_test": false,
+    "GeoTIFF_and_HGT_sample_tests": true,
+    "source_and_selection_geometry_unchanged": true
+  },
+  "limits": {
+    "workers_max": 128,
+    "inflight_max": 128,
+    "GeoTIFF_cache_mib": 32,
+    "open_elevation_tiles_max": 8,
+    "streaming_memory_test_features": 6000,
+    "streaming_memory_test_peak_limit_mib": 2
+  },
+  "package_sha256": "6d16f320f91e88ae6ab347c89f800eb9f577a5a743ea713238984cb671150d8f",
+  "package_files_verified": 88,
+  "optional_rasterio_version": "1.5.2",
+  "packaged_tests": {
+    "ran": 91,
+    "passed": 91,
+    "skipped": 0,
+    "independent_extracted_directory": true
+  }
+}

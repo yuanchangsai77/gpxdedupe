@@ -1,0 +1,22 @@
+当前推荐包：route-density-incremental-v4.1.zip
+
+直接解压到新程序目录，指向已有数据库、原始数据和旧输出，不要重新入库或重跑全量规划。v3增量缓存可继续复用。
+
+批量区域：
+1. 编辑包内 route_semantics/examples/regions.example.json，各区域填写实际database、cache、source_root、existing_output、output_dir。相对路径以清单所在目录为基准。
+2. 在解压目录执行一次：
+python -m route_semantics.incremental batch --regions-list route_semantics/examples/regions.example.json
+
+按数组顺序自动处理所有区域并保存状态；重跑跳过校验一致的已完成区域。默认失败后记录并继续其他区域，最终有失败返回非零；--stop-on-error可首错停止。每区使用独立缓存和新输出目录。默认mode=upgrade，不规划；确需单次重绘可用mode=replay并设置graph_version、workers、max_inflight。
+
+单一区域仍可使用prepare和upgrade。高程默认20米匹配，未匹配再逐级扩大至最多80米，再对同分段内部短缺口按距离、坡度和高差限制插值。不改原经纬度、分段或入选集合，不跨冲突强补。
+
+gzip：原始NDJSON/JSONL可以直接是.gz，已有导出的GeoJSON/CSV/NDJSON及report/run-state也可以是.gz。无需先解压，也无需新增第三方库。SQLite本身仍需可查询的未压缩数据库；不要将.sqlite3.gz当数据库。
+
+同一批真实历史100条样本：可匹配海拔点比例从约99.2%提高到99.70%；完整三维路线32条提高到80条；剩余243个点为高度冲突，20条路线仍保持二维，没有填假高度。此验证没有使用外部高程，没有重跑规划或筛选。高覆盖不代表新增实测精度。
+
+新结果先检查run-state.json为succeeded，再使用routes.geojson、decisions.csv和report.json。routeid是原业务编号，route_id仍是内部编号。
+
+详细限制、参数、gzip偏移兼容及后续重绘方法见 route_semantics/INCREMENTAL.txt。未承诺600万条一天完成。
+
+本次审查与详细变更见包内route_semantics/RELEASE_NOTES.txt。v4.1修正缓存过期、路径覆盖、任务互斥、决策重复和空业务编号问题。已完成旧v4队列需要重新审计时加--force，仍复用内部缓存。

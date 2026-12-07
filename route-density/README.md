@@ -4,6 +4,10 @@
 当前有完整几何的待审核重建按用户确认接受；历史成都3275条结果尚未按此规则重算。
 对外讲解使用 [方案介绍](route_semantics/方案介绍.md)。
 
+已有一轮产物：先读 route_semantics/INCREMENTAL.txt。prepare/upgrade复用已有规划和选择，新增原始业务编号routeid及可获得的海拔，不重跑规划器。run可用独立关键点库单次规划，支持1～128线程与独立在途上限；减少重试可能降低失败路线恢复率，质量门槛不变。
+
+v4支持batch按区域清单顺序处理和恢复，模板为route_semantics/examples/regions.example.json；原始NDJSON和已有GeoJSON/CSV/NDJSON等输入支持gzip流式读取。海拔先20米匹配，缺失点再最多80米扩范围，最后按距离/坡度/高度差约束插值短缺口；冲突高度不强行平滑。均不需要新的第三方库或外部高程服务。
+
 包含源码、14条明确标记的合成样例、测试和版本清单；不含真实轨迹、数据库、路网图或引擎运行时。
 运行环境为Linux/WSL，详细依赖及新重建的GraphHopper准备条件见运行说明。
 

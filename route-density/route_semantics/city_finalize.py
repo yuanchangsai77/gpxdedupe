@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from .city_store import CityStore, pack, unpack
+from .source_io import open_binary, is_gzip, resolve_original
 
 
 def finalize(database):
@@ -22,6 +23,13 @@ def finalize(database):
 
 def _finalize(database):
     store = CityStore(database)
+    try:
+        return _finalize_store(database, store)
+    finally:
+        store.db.close()
+
+
+def _finalize_store(database, store):
     pending = store.db.execute(
         "SELECT count(*) FROM routes WHERE state IN ('queued','running','retryable')"
     ).fetchone()[0]
@@ -383,17 +391,17 @@ def _finalize(database):
             print("DEFINITIONS_ARCHIVED", normalized, flush=True)
     integrity = []
     for source in store.db.execute("SELECT * FROM sources").fetchall():
-        expected = dict(
-            store.db.execute(
-                "SELECT source_offset,content_sha256 FROM routes WHERE source_id=?",
-                (source["id"],),
-            ).fetchall()
-        )
+        expected_count = store.db.execute("SELECT count(*) FROM routes WHERE source_id=?", (source["id"],)).fetchone()[0]
+        expected = iter(store.db.execute(
+            "SELECT source_offset,content_sha256 FROM routes WHERE source_id=? ORDER BY source_offset", (source["id"],)
+        ))
+        expected_row = next(expected, None)
         checked = 0
         mismatches = []
         whole = hashlib.sha256()
-        path = Path(source["path"])
-        with path.open("rb") as stream:
+        path = resolve_original(source["path"], {})
+        compressed = is_gzip(path)
+        with open_binary(path) as stream:
             while True:
                 offset = stream.tell()
                 raw = stream.readline(32 * 1024 * 1024 + 1)
@@ -403,20 +411,34 @@ def _finalize(database):
                 checked += 1
                 if len(raw) > 32 * 1024 * 1024:
                     raise ValueError("source_record_limit_during_verification")
-                if (
-                    expected.get(offset) != hashlib.sha256(raw).hexdigest()
-                    and len(mismatches) < 20
-                ):
+                while expected_row is not None and expected_row[0] < offset:
+                    if len(mismatches) < 20:
+                        mismatches.append(expected_row[0])
+                    expected_row = next(expected, None)
+                if (expected_row is None or expected_row[0] != offset or expected_row[1] != hashlib.sha256(raw).hexdigest()) and len(mismatches) < 20:
                     mismatches.append(offset)
+                if expected_row is not None and expected_row[0] == offset:
+                    expected_row = next(expected, None)
+            uncompressed_bytes = stream.tell()
+        if expected_row is not None and len(mismatches) < 20:
+            mismatches.append(expected_row[0])
+        physical = whole
+        if compressed:
+            physical = hashlib.sha256()
+            with path.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    physical.update(chunk)
         integrity.append(
             {
                 "source_id": source["id"],
                 "records_checked": checked,
-                "file_sha256": whole.hexdigest(),
+                "file_sha256": physical.hexdigest(),
                 "record_hashes_match_ingestion": not mismatches
-                and checked == len(expected),
+                and checked == expected_count,
                 "mismatch_offsets": mismatches,
                 "bytes": path.stat().st_size,
+                **({"compression": "gzip", "uncompressed_bytes": uncompressed_bytes,
+                    "uncompressed_sha256": whole.hexdigest()} if compressed else {}),
             }
         )
     store.meta("source_integrity", integrity)

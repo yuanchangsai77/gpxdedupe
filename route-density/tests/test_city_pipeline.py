@@ -14,6 +14,37 @@ from route_semantics.geometry import point_segment
 
 
 class CityTests(unittest.TestCase):
+    def test_cli_defers_archival_while_routes_are_still_pending(self):
+        from route_semantics import city_pipeline
+
+        with tempfile.TemporaryDirectory() as temp:
+            database = Path(temp) / "city.db"
+            source = Path(temp) / "source.ndjson"
+            source.write_text(json.dumps({"segments": [{"routePoints": [
+                {"longitude": 104, "latitude": 30},
+                {"longitude": 104.001, "latitude": 30},
+            ]}]}))
+            ingest(source, database)
+
+            def waiting_for_engine(*args):
+                store = CityStore(database)
+                store.meta("run", {"state": "waiting_engine"})
+                store.db.close()
+
+            with (
+                patch.object(city_pipeline, "reconstruct", waiting_for_engine),
+                patch("sys.argv", ["city_pipeline", "run", "--database",
+                                   str(database), "--graph-version", "g1"]),
+            ):
+                city_pipeline.main()
+            store = CityStore(database)
+            self.assertEqual(store.meta("run")["state"], "waiting_engine")
+            self.assertEqual(store.summary()["states"], {"queued": 1})
+            self.assertIsNone(store.db.execute(
+                "SELECT name FROM sqlite_master WHERE name='result_revisions'"
+            ).fetchone())
+            store.db.close()
+
     def test_missing_graph_version_cannot_create_or_requeue_a_database(self):
         from route_semantics.city_pipeline import reconstruct
         from route_semantics.city_rebuild import rebuild
@@ -313,17 +344,29 @@ class CityTests(unittest.TestCase):
             snapshot = source.read_bytes()
             ingest(source, database)
             with patch.object(city_pipeline, "GraphHopperAdapter", Engine):
-                city_pipeline.reconstruct(
-                    database, "http://localhost", "g1", workers=2, limit=1
-                )
+                args = [
+                    "city_pipeline", "run", "--database", str(database),
+                    "--url", "http://localhost", "--graph-version", "g1",
+                    "--workers", "4",
+                ]
+                with patch("sys.argv", args + ["--limit", "1"]):
+                    city_pipeline.main()
                 self.assertEqual(
                     CityStore(database).summary()["states"].get("queued"), 1
+                )
+                self.assertNotIn(
+                    "normalized_routes", CityStore(database).meta("run")
                 )
                 city_pipeline.reconstruct(database, "http://localhost", "g1", workers=2)
                 self.assertEqual(
                     CityStore(database).summary()["states"].get("candidate"), 2
                 )
-                city_pipeline.reconstruct(database, "http://localhost", "g2", workers=2)
+                args[args.index("g1")] = "g2"
+                with patch("sys.argv", args):
+                    city_pipeline.main()
+                self.assertEqual(
+                    CityStore(database).meta("run")["normalized_routes"], 2
+                )
             store = CityStore(database)
             self.assertEqual(
                 store.db.execute("SELECT count(*) FROM results").fetchone()[0], 4

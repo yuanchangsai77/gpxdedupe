@@ -22,7 +22,7 @@ from .coverage_view import export
 from .density_batch import run as index_density
 from .overlap_index import run as index_overlap
 
-VERSION = "route-density-delivery-2"
+VERSION = "route-density-delivery-4.1"
 
 
 def apply_policy(database, policy):
@@ -103,14 +103,20 @@ def apply_policy(database, policy):
         db.close()
 
 
-def export_geometries(source, records, output):
+def export_geometries(source, records, output, metadata_cache=None):
     if Path(source).resolve() == Path(output).resolve():
         raise ValueError("geometry output must differ from source")
+    from .path_safety import protect_outputs
+    protect_outputs((source, metadata_cache), (output, Path(output).with_suffix(".next.geojson")))
     store = CityStore(source, initialize=False)
     destination = Path(output)
     temporary = destination.with_suffix(".next.geojson")
     count = 0
+    business = None
     try:
+        if metadata_cache:
+            from .incremental_store import BusinessLookup
+            business = BusinessLookup(source, metadata_cache)
         with temporary.open("w", encoding="utf8") as stream:
             stream.write('{"type":"FeatureCollection","features":[')
             for record in records:
@@ -150,6 +156,10 @@ def export_geometries(source, records, output):
                         else None,
                     },
                 }
+                if business:
+                    feature["properties"]["routeid"] = business.get(record["id"])
+                    if feature["properties"]["routeid"] is None:
+                        raise ValueError("selected route has no original business ID")
                 if count:
                     stream.write(",")
                 json.dump(
@@ -164,6 +174,8 @@ def export_geometries(source, records, output):
         temporary.replace(destination)
         return count
     finally:
+        if business:
+            business.close()
         store.db.close()
 
 
@@ -232,6 +244,7 @@ def select(
     node="node",
     overlap_mode="compact",
     overlap_fraction=0.5,
+    metadata_cache=None,
 ):
     if (
         not math.isfinite(threshold)
@@ -247,6 +260,8 @@ def select(
         raise ValueError("invalid policy limits")
     database = Path(database).resolve()
     root = Path(output_dir).resolve()
+    from .path_safety import protect_directory
+    protect_directory((database, metadata_cache), root)
     if not database.is_file():
         raise FileNotFoundError(database)
     if root == database.parent:
@@ -261,7 +276,11 @@ def select(
     with (root / "delivery.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         write_run_state(root, "running", source_database=str(database))
+        business = None
         try:
+            if metadata_cache:
+                from .incremental_store import BusinessLookup
+                business = BusinessLookup(database, metadata_cache)
             cached = reusable_density_report(database, coverage)
             if cached is None:
                 index_density(database, coverage)
@@ -327,7 +346,7 @@ def select(
                         "longest_unique_m",
                         "protected_reason",
                         "covered_by",
-                    ]
+                    ] + (["routeid"] if business else [])
                 )
                 writer.writerows(
                     (
@@ -342,7 +361,7 @@ def select(
                         (r.get("coverage") or {}).get("longest_unique_m", ""),
                         (r.get("coverage") or {}).get("protected_reason", ""),
                         json.dumps((r.get("coverage") or {}).get("covered_by", [])),
-                    )
+                    ) + ((business.get(r["id"]),) if business else ())
                     for r in rows
                 )
             with (root / "selected_routes.ndjson").open("w", encoding="utf8") as f:
@@ -354,12 +373,13 @@ def select(
                                     "route_id": r["id"],
                                     "geometry_kind": r["kind"],
                                     "reason": r["reason"],
+                                    **({"routeid": business.get(r["id"])} if business else {}),
                                 },
                                 ensure_ascii=False,
                             )
                             + "\n"
                         )
-            geometry_count = export_geometries(database, rows, root / "routes.geojson")
+            geometry_count = export_geometries(database, rows, root / "routes.geojson", metadata_cache)
             from .final_view import export as export_final_view
 
             export_final_view(
@@ -397,6 +417,9 @@ def select(
                 root, "failed", error_type=type(exc).__name__, error=str(exc)[:1000]
             )
             raise
+        finally:
+            if business:
+                business.close()
 
 
 def main():
@@ -408,6 +431,7 @@ def main():
     p.add_argument("--low-fraction", type=float, default=0.2)
     p.add_argument("--minimum-meters", type=float, default=500)
     p.add_argument("--node", default="node")
+    p.add_argument("--metadata-cache", help="Prepared incremental SQLite cache; adds original business routeid")
     p.add_argument(
         "--overlap-mode", choices=["compact", "coverage", "off"], default="compact"
     )
@@ -427,6 +451,7 @@ def main():
                 a.node,
                 a.overlap_mode,
                 a.overlap_fraction,
+                a.metadata_cache,
             ),
             ensure_ascii=False,
         )

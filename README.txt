@@ -3,7 +3,7 @@ GPX 两项算法交付
 loop-recognition/：路线环结构判断算法、独立运行依赖与合成测试。先读其 README.txt。
 route-density/：路线重建、密度分区筛选及重复覆盖精简算法。内容取自原正式 reviewed 交付包，先读其 README.md。
 
-两个目录各自运行，算法与接口未变更。密度包原有的少量高级实验和展示文件属于正式交付白名单，按原包保留，避免破坏依赖与验收。
+两个目录各自运行，环线算法保持不变；密度算法新增可选增量升级入口，字段约定见运行说明。密度包原有的少量高级实验和展示文件属于正式交付白名单，按原包保留，避免破坏依赖与验收。
 
 已移出：旧裁切方案、旧版本算法压缩包、重复历史实验结果、完整真实成都数据库、引擎缓存、服务日志及旧运行产物。
 
@@ -11,3 +11,9 @@ route-density/：路线重建、密度分区筛选及重复覆盖精简算法。
 成都历史结果不是本次新规则的验收数据。重建真实路线仍需自行提供输入、本地 GraphHopper 和版本化路网。
 
 cleanup-manifest.json 记录来源、文件校验、备份路径及验证范围。临时备份可能随系统清理失效；需要长期保存时请另行迁移。
+
+2026-12-07 增量升级：deliveries/route-density-incremental-v4.1.zip 为可转交源码包；先读 deliveries/使用说明.txt。复用已有阶段2和最终结果，只补业务routeid与可取得的高程，不重跑全量规划。
+
+v4增加区域清单顺序处理、gzip输入以及有界扩大范围和短缺口插值；模板位于route-density/route_semantics/examples/regions.example.json。
+
+v4.1已完成缺陷审查与独立包验证，详细变更见route-density/route_semantics/RELEASE_NOTES.txt。

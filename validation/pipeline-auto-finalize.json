@@ -1,0 +1,11 @@
+{
+  "change": "city_pipeline run automatically finalizes an unlimited run, matching city_limited",
+  "python_tests": 72,
+  "result": "passed",
+  "covered": [
+    "full CLI run with four workers archives revisions",
+    "limited batch does not archive",
+    "pending routes defer archival without changing waiting state"
+  ],
+  "real_graphhopper_run": false
+}

@@ -18,6 +18,7 @@ from .city_store import CityStore, pack, unpack
 from .failure_diagnosis import diagnose
 from .geometry import distance, length
 from .sparse_routing import VERSION, build
+from .source_io import open_binary
 
 ALGORITHM = "city-1/" + VERSION
 MAX_RECORD = 32 * 1024 * 1024
@@ -39,7 +40,17 @@ def display_geometry(parts, spacing=80):
 
 
 def ingest(source, database):
-    store = CityStore(database)
+    Path(database).parent.mkdir(parents=True, exist_ok=True)
+    with open(str(database) + ".runner.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        store = CityStore(database)
+        try:
+            return _ingest_source(source, store)
+        finally:
+            store.db.close()
+
+
+def _ingest_source(source, store):
     path = Path(source).resolve()
     stat = path.stat()
     namespace = hashlib.sha256(
@@ -57,7 +68,7 @@ def ingest(source, database):
         )
     count = 0
     began = time.perf_counter()
-    with path.open("rb") as stream:
+    with open_binary(path) as stream:
         stream.seek(prior["offset"] if prior else 0)
         while True:
             offset = stream.tell()
@@ -190,8 +201,9 @@ _local = threading.local()
 
 def process(row, url, graph):
     began = time.perf_counter()
-    if not getattr(_local, "adapter", None):
+    if getattr(_local, "adapter_key", None) != (url, graph):
         _local.adapter = GraphHopperAdapter(url, graph)
+        _local.adapter_key = (url, graph)
     engine = _local.adapter
     count = engine.route_request_count
     parts = unpack(row["parts"])
@@ -362,7 +374,7 @@ def process(row, url, graph):
 def reconstruct(database, url, graph, workers=2, limit=0):
     if not isinstance(graph, str) or not graph.strip():
         raise ValueError("graph_version_required")
-    if not 1 <= workers <= 4:
+    if type(workers) is not int or not 1 <= workers <= 128:
         raise ValueError("worker_limit")
     if limit < 0:
         raise ValueError("invalid_batch_limit")
@@ -373,6 +385,13 @@ def reconstruct(database, url, graph, workers=2, limit=0):
 
 def _reconstruct(database, url, graph, workers, limit):
     store = CityStore(database)
+    try:
+        return _run_reconstruction(store, url, graph, workers, limit)
+    finally:
+        store.db.close()
+
+
+def _run_reconstruction(store, url, graph, workers, limit):
     GraphHopperAdapter(url, graph).wait_ready()
     with store.db:
         store.db.execute(
@@ -421,6 +440,7 @@ def _reconstruct(database, url, graph, workers, limit):
             for future in completed:
                 identifier, state, payload, geometry, elapsed = future.result()
                 pending.pop(future)
+                packed_payload = pack(payload)
                 store.db.execute(
                     "INSERT OR REPLACE INTO results VALUES(?,?,?,?,?,?,?)",
                     (
@@ -428,7 +448,7 @@ def _reconstruct(database, url, graph, workers, limit):
                         graph,
                         ALGORITHM,
                         state,
-                        pack(payload),
+                        packed_payload,
                         elapsed,
                         time.time(),
                     ),
@@ -437,7 +457,7 @@ def _reconstruct(database, url, graph, workers, limit):
                     "UPDATE routes SET state=?,definition=?,rebuilt=?,rebuilt_display=?,graph_version=?,algorithm_version=?,updated=?,error=? WHERE id=?",
                     (
                         state,
-                        pack(payload),
+                        packed_payload,
                         pack(geometry) if geometry else None,
                         pack(display_geometry(geometry)) if geometry else None,
                         graph,
@@ -528,6 +548,10 @@ def main():
         ingest(a.source, a.database)
     elif a.action == "run":
         reconstruct(a.database, a.url, a.graph_version, a.workers, a.limit)
+        if not a.limit:
+            from .city_finalize import finalize
+
+            finalize(a.database)
     else:
         print(json.dumps(CityStore(a.database).summary(), ensure_ascii=False, indent=2))
 

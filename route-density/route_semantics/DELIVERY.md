@@ -52,7 +52,15 @@ python -m route_semantics.city_limited run --database work/routes.sqlite3 --url 
 python -m route_semantics.delivery --database work/routes.sqlite3 --output-dir work/final-result --region 目标区域
 ```
 
-city_limited 无 limit 全量结束后归档路线定义。规划器自身 CPU/内存需要另行限制。支持批处理续跑；续跑保持源文件路径、大小及修改时间，移动文件可能被识别成新来源。图或算法版本变更先在工作副本验证。
+city_limited 和 city_pipeline 的 run 命令在不指定 limit 的全量运行结束后都会自动归档路线定义，无需另行运行 city_finalize；待处理路线尚未完成时会推迟归档。使用 limit 的小批次运行不自动归档。
+
+需要提高并发时，可将上述全量命令中的 city_limited 改为 city_pipeline，并设置 --workers 16。city_pipeline 支持1～128个worker，不主动设置单核和1 GiB地址空间限制；仍受操作系统或容器资源限制。两个入口使用相同数据库和算法，切换前先停止原任务。
+
+已有一轮产物时不要重新执行上述全量重建。先读 INCREMENTAL.txt：新增 incremental prepare/upgrade 可直接从原结果库和原始文件补出业务编号 routeid 及高程，复用已完成的规划和最终选择。普通delivery也可通过--metadata-cache指定已prepare的缓存，直接导出routeid。需要规划缺失结果时，incremental run 复用独立缓存中的既有关键点，每个窗口只规划、校验一次，不执行删点/补点回退循环，并支持1～128线程及可独立设置的在途数量上限。减少重试可能降低失败路线的恢复率，质量门槛没有放宽。
+
+v4增加incremental batch --regions-list 区域清单.json，按列表顺序自动prepare/upgrade并保存逐区恢复状态。原始NDJSON和已有导出支持gzip输入，不要求先解压；SQLite仍使用未压缩数据库。原始海拔可分级扩范围匹配并有界补短缺口，无需额外高程服务。
+
+规划器自身 CPU/内存需要另行限制。支持批处理续跑；续跑保持源文件路径、大小及修改时间，移动文件可能被识别成新来源。图或算法版本变更先在工作副本验证。
 
 ## 4. 已有库时只重新筛选
 

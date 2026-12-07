@@ -1,0 +1,221 @@
+"""Resumable business IDs and compact ordered controls beside an existing DB."""
+from collections import OrderedDict
+from functools import wraps
+import fcntl
+import hashlib
+import json
+import math
+from pathlib import Path
+import sqlite3
+
+from .city_store import CityStore, pack, unpack
+from .source_io import open_binary, resolve_original
+
+VERSION = "incremental-store-1"
+
+
+def locked_cache(function):
+    @wraps(function)
+    def locked(database, cache, *args, **kwargs):
+        if Path(database).resolve() == Path(cache).resolve():
+            raise ValueError("cache must differ from input database")
+        Path(cache).parent.mkdir(parents=True, exist_ok=True)
+        with open(str(cache)+".lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if function.__name__ == "apply":
+                return function(database, cache, *args, **kwargs)
+            with open(str(database)+".runner.lock", "a") as source_lock:
+                fcntl.flock(source_lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                return function(database, cache, *args, **kwargs)
+    return locked
+
+
+def digest(value):
+    return hashlib.sha256(value or b"").hexdigest()
+
+
+def connect(path):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path)
+    db.row_factory = sqlite3.Row
+    db.executescript("""
+    PRAGMA journal_mode=WAL;
+    PRAGMA synchronous=NORMAL;
+    PRAGMA temp_store=FILE;
+    CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT);
+    CREATE TABLE IF NOT EXISTS prepared(
+      route_id INTEGER PRIMARY KEY,source_sha TEXT NOT NULL,definition_sha TEXT NOT NULL,
+      business_id TEXT NOT NULL,controls BLOB NOT NULL,elevations BLOB NOT NULL);
+    CREATE TABLE IF NOT EXISTS replay(
+      route_id INTEGER PRIMARY KEY,cache_key TEXT NOT NULL,graph_version TEXT NOT NULL,
+      state TEXT NOT NULL,geometry BLOB,payload BLOB,elapsed_s REAL,requests INTEGER);
+    """)
+    return db
+
+
+def height(point):
+    for key in ("altitude", "elevation", "ele"):
+        value = point.get(key)
+        if isinstance(value, bool) or value is None:
+            continue
+        try:
+            value = float(value)
+        except (ValueError, TypeError):
+            continue
+        if math.isfinite(value):
+            return value
+    return None
+
+
+def observed_heights(record):
+    # Keep actual adjacency: never interpolate across missing heights or parts.
+    parts = []
+    for part in record.get("segments", []):
+        points = []
+        for point in part.get("routePoints", []):
+            value = height(point)
+            coordinate = [point.get("longitude"), point.get("latitude"), value]
+            if value is None or any(
+                isinstance(v, bool) or not isinstance(v, (int, float))
+                or not math.isfinite(v) for v in coordinate
+            ):
+                if points and points[-1] is not None:
+                    points.append(None)
+                continue
+            points.append(coordinate)
+        if points:
+            parts.append(points)
+    # Each observed XYZ is stored once, not repeated in both samples and edges.
+    return {"parts": parts}
+
+
+def controls_from_definition(definition):
+    constraints = ("mandatory_edges", "forbidden_edges", "road_type_preferences")
+    if any(definition.get(k) for k in constraints) or any(
+        edge.get(k) for window in definition.get("definitions", [])
+        for edge in window.get("ordered_segments", []) for k in constraints
+    ):
+        return []
+    products = definition.get("products", [])
+    windows = definition.get("definitions", [])
+    if not products or len(products) != len(windows):
+        return []
+    result = []
+    for product, window in zip(products, windows):
+        controls = product.get("controls", [])
+        if len(controls) < 2 or product.get("mode") == "facility_unavailable":
+            return []
+        result.append({
+            "source_part": window["source_part"],
+            "coordinates": [c["coordinate"][:2] for c in controls],
+        })
+    return result
+
+
+@locked_cache
+def prepare(database, cache, source_map=None, source_root=None, id_field="topRouteId"):
+    """Read verified original lines once; resume by evidence and definition hash."""
+    if Path(database).resolve() == Path(cache).resolve():
+        raise ValueError("cache must differ from the input database")
+    store = CityStore(database, initialize=False)
+    db = connect(cache)
+    handles = OrderedDict()
+    counts = {"prepared": 0, "reused": 0, "missing_controls": 0}
+    mapping = source_map or {}
+    settings = json.dumps({"version": VERSION, "id_field": id_field}, sort_keys=True)
+    prior = db.execute("SELECT value FROM settings WHERE key='prepare'").fetchone()
+    if prior and prior[0] != settings:
+        store.db.close()
+        db.close()
+        raise ValueError("cache preparation settings changed; use another cache")
+    db.execute("INSERT OR REPLACE INTO settings VALUES('prepare',?)", (settings,))
+    db.commit()
+    try:
+        sources = {r["id"]: r["path"] for r in store.db.execute("SELECT * FROM sources")}
+        names = [Path(p).name for p in sources.values()]
+        # The existing unique(source_id,source_offset) index permits sequential
+        # gzip access without sorting all routes or seeking backwards per record.
+        rows = (row for source_id in sources for row in store.db.execute(
+            "SELECT id,source_id,source_offset,content_sha256,definition,state FROM routes WHERE source_id=? ORDER BY source_offset", (source_id,)
+        ))
+        for row in rows:
+            prior = db.execute("SELECT source_sha,definition_sha FROM prepared WHERE route_id=?", (row["id"],)).fetchone()
+            sha = digest(row["definition"])
+            if prior and prior["source_sha"] == row["content_sha256"] and prior["definition_sha"] == sha:
+                counts["reused"] += 1
+                continue
+            original = sources[row["source_id"]]
+            actual = resolve_original(original, mapping, source_root)
+            if original not in mapping and source_root:
+                name = Path(original).name
+                if names.count(name) != 1:
+                    raise ValueError("ambiguous original basename; use --source-map")
+            key = str(actual.resolve())
+            if key not in handles:
+                if len(handles) >= 8:
+                    _, handle = handles.popitem(last=False)
+                    handle.close()
+                handles[key] = open_binary(actual)
+            handle = handles[key]
+            handles.move_to_end(key)
+            handle.seek(row["source_offset"])
+            raw = handle.readline(32 * 1024 * 1024 + 1)
+            if hashlib.sha256(raw).hexdigest() != row["content_sha256"]:
+                raise ValueError(f"source record mismatch: route {row['id']}")
+            try:
+                record = json.loads(raw)
+            except (ValueError, UnicodeDecodeError):
+                if row["state"] != "invalid":
+                    raise
+                record = None
+            business = record.get(id_field) if isinstance(record, dict) else None
+            invalid_id = isinstance(business, bool) or not isinstance(business, (str, int)) or business == ""
+            if invalid_id and row["state"] != "invalid":
+                raise ValueError(f"missing original {id_field}: route {row['id']}")
+            if invalid_id:
+                business = None
+                counts["invalid_records_without_id"] = counts.get("invalid_records_without_id", 0) + 1
+            controls = controls_from_definition(unpack(row["definition"]) or {})
+            if not controls:
+                counts["missing_controls"] += 1
+            db.execute("INSERT OR REPLACE INTO prepared VALUES(?,?,?,?,?,?)", (
+                row["id"], row["content_sha256"], sha, json.dumps(business),
+                pack(controls), pack(observed_heights(record) if row["state"] != "invalid" else {"samples": [], "segments": []}),
+            ))
+            counts["prepared"] += 1
+            if counts["prepared"] % 200 == 0:
+                db.commit()
+        db.commit()
+        return counts
+    finally:
+        for handle in handles.values():
+            handle.close()
+        store.db.close()
+        db.close()
+
+
+def verified_prepared(db, row):
+    item = db.execute("SELECT * FROM prepared WHERE route_id=?", (row["id"],)).fetchone()
+    if item is None or item["source_sha"] != row["content_sha256"]:
+        raise ValueError(f"prepare cache missing or stale: route {row['id']}")
+    return item
+
+
+class BusinessLookup:
+    """Constant-memory business IDs for normal delivery from a prepared cache."""
+    def __init__(self, database, cache):
+        self.db = sqlite3.connect(Path(cache).resolve().as_uri() + "?mode=ro", uri=True)
+        try:
+            self.db.execute("ATTACH DATABASE ? AS evidence", (Path(database).resolve().as_uri() + "?mode=ro",))
+        except BaseException:
+            self.db.close()
+            raise
+
+    def get(self, identifier):
+        row = self.db.execute("SELECT p.business_id FROM prepared p JOIN evidence.routes r ON p.route_id=r.id AND p.source_sha=r.content_sha256 WHERE p.route_id=?", (identifier,)).fetchone()
+        if row is None:
+            raise ValueError(f"business mapping missing or stale: route {identifier}")
+        return json.loads(row[0])
+
+    def close(self):
+        self.db.close()

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "defaults": {
+    "mode": "upgrade",
+    "original_match_m": 20,
+    "expanded_match_m": 80,
+    "height_gap_m": 100
+  },
+  "regions": [
+    {
+      "name": "四川",
+      "database": "../../work/sichuan/routes.sqlite3",
+      "source_root": "../../data/sichuan",
+      "cache": "../../work/sichuan/incremental.sqlite3",
+      "existing_output": "../../work/sichuan/final-result",
+      "output_dir": "../../work/sichuan/final-result-upgraded"
+    },
+    {
+      "name": "云南",
+      "database": "../../work/yunnan/routes.sqlite3",
+      "source_root": "../../data/yunnan",
+      "cache": "../../work/yunnan/incremental.sqlite3",
+      "existing_output": "../../work/yunnan/final-result",
+      "output_dir": "../../work/yunnan/final-result-upgraded"
+    }
+  ]
+}

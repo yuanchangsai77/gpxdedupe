@@ -1,0 +1,76 @@
+{
+  "version": "route-density-delivery-4",
+  "source_tests": {
+    "ran": 104,
+    "passed": 104,
+    "skipped": 0
+  },
+  "real_data_smoke": {
+    "scope": "Same 100 historical final selections as v3; no external DEM/OSM, no routing or selection",
+    "v3_missing_points": 670,
+    "v3_xyz_routes": 32,
+    "v4": {
+      "routes": 100,
+      "xyz_routes": 80,
+      "xy_routes": 20,
+      "original_points": 78962,
+      "osm_points": 0,
+      "dem_points": 0,
+      "existing_points": 0,
+      "missing_points": 243,
+      "decision_rows": 100,
+      "strict_missing_points": 670,
+      "original_expanded_points": 427,
+      "interpolated_points": 0,
+      "height_conflict_points": 243,
+      "routing_requests": 0,
+      "reused_stage2": true,
+      "selection_reused": true,
+      "elapsed_s": 1.1005873190006241,
+      "original_height_match_m": 20,
+      "expanded_height_match_m": 80,
+      "maximum_height_gap_m": 100,
+      "interpolation_maximum_slope": 0.3,
+      "interpolation_maximum_height_change_m": 20,
+      "height_units": "metres; source vertical datum must be checked by operator",
+      "missing_policy": "entire feature remains XY when any height is unresolved",
+      "source_output": "/tmp/gpx-real-incremental-xdr9bceg/existing"
+    },
+    "points": 79632,
+    "coverage_fraction": 0.9969484629294756,
+    "xy_and_selection_unchanged": true,
+    "elapsed_s": 1.472519041999476
+  },
+  "gzip_supported": [
+    "raw NDJSON/JSONL",
+    "GeoJSON FeatureCollection",
+    "decisions CSV",
+    "selected routes NDJSON",
+    "report/run-state JSON",
+    "OSM XML"
+  ],
+  "batch_tests": [
+    "ordered processing",
+    "gzip source during region loop",
+    "completion reuse",
+    "parameter invalidation",
+    "failure continues to next region",
+    "failure-only recovery",
+    "stop-on-error",
+    "independent output validation",
+    "replay concurrency parameters",
+    "limited replay remains incomplete"
+  ],
+  "remaining_height_policy": "Conflicts remain unresolved; no extrapolation, zero fill, or forced averaging",
+  "third_party_data_used_in_real_smoke": false,
+  "full_dataset_replanned": false,
+  "full_six_million_load_test": false,
+  "package_sha256": "a54a432522889a40f00473ff710f9941eff6674edc6f2f07c1a70d920a48312c",
+  "verified_package_files": 92,
+  "packaged_tests": {
+    "ran": 104,
+    "passed": 104,
+    "skipped": 0,
+    "independent_directory": true
+  }
+}

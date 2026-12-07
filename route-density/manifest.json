@@ -1,17 +1,17 @@
 {
-  "version": "route-density-delivery-2",
+  "version": "route-density-delivery-4.1",
   "source_only": true,
   "reconstruction_acceptance": "candidate_or_review_with_geometry",
-  "release": "2026-11-30-reviewed",
+  "release": "2026-12-07-review-1",
   "real_traces_included": false,
   "files": {
     "README.md": {
-      "bytes": 1237,
-      "sha256": "eec9cfec650e7be57c3e9c285063219245e1c879a6033e9577f3b3b124077916"
+      "bytes": 1958,
+      "sha256": "e245ae48e35f28ac12929caae5410145e18d8a54d80bacebfe346dc202cbb90a"
     },
     "VERSION.txt": {
-      "bytes": 25,
-      "sha256": "a02cc9f285968b43e21f030543a5c4620bfab60e73307910f2e9be9378c96da1"
+      "bytes": 27,
+      "sha256": "d360d98ae7619992c6d7cc9736b2d7e8cfea5ea2ee164435d55dfc874a2d75e7"
     },
     "requirements.lock.txt": {
       "bytes": 94,
@@ -30,16 +30,20 @@
       "sha256": "6a975d004dc89552bbc2b7c3a9819c3f8edfddc6e3c6327cd07ebe921dffa284"
     },
     "route_semantics/DELIVERY.md": {
-      "bytes": 6329,
-      "sha256": "2e878c16e3575f16c7f41e8e464d6c1a7353cc4d71ec0fe787b89026ec8e9883"
+      "bytes": 7808,
+      "sha256": "5c22618e05fb5f03a96f80434008fc8e608740b5687c42ebb2fb4a698a9c927c"
     },
     "route_semantics/DELIVERY_VALIDATION.md": {
       "bytes": 2413,
       "sha256": "2a8917d885a80ce4dd598f2bac80425748cce08d9ca66395e0a0fd8d3a8d21a9"
     },
+    "route_semantics/INCREMENTAL.txt": {
+      "bytes": 11455,
+      "sha256": "0332ee1c359beb58215c50c190066337b5ac7044c4ae66bc0ada0c5a9e860468"
+    },
     "route_semantics/INPUT_OUTPUT.md": {
-      "bytes": 3855,
-      "sha256": "c17da2f7f68eb9f34ae55242055a309c1fff3046b2ab64f7dd80f1d646d14d0e"
+      "bytes": 5316,
+      "sha256": "56df00dce0404b1506e3b120d21fcca49a936eb0615f52b1d79ffe4d0cfc56e5"
     },
     "route_semantics/OVERLAP.md": {
       "bytes": 7053,
@@ -48,6 +52,10 @@
     "route_semantics/README.md": {
       "bytes": 8592,
       "sha256": "def7a4b001529d7c42f3fb86c0598a73171ab971b0b92009b384f27e0df65982"
+    },
+    "route_semantics/RELEASE_NOTES.txt": {
+      "bytes": 4343,
+      "sha256": "f0035d99bcf640889bd642e2616af79fa849977d373db3198e1a81b9285c456c"
     },
     "route_semantics/REVIEW_ACCEPTANCE.md": {
       "bytes": 1339,
@@ -74,16 +82,16 @@
       "sha256": "e06d8ef1839b6d13af084706d41101f24caef5483b036568446c266aa739f08b"
     },
     "route_semantics/city_finalize.py": {
-      "bytes": 22216,
-      "sha256": "cb1f1d710d47d40f427c9989e6009968addbf3dfadcb918fd1137cbf23a979fb"
+      "bytes": 23535,
+      "sha256": "a0c9b7e555478a34c223d16c6a5c03d2adcbec422093783b78e7d06803918a21"
     },
     "route_semantics/city_limited.py": {
       "bytes": 1530,
       "sha256": "d7d9087dff706675e3805da2a7ddf13c01f79a9cbe4780f34659f43a88b67f04"
     },
     "route_semantics/city_pipeline.py": {
-      "bytes": 19602,
-      "sha256": "a9602bcf25f3b4515bcb4e1f55a1d2275529c79a7c9aa26e06d67edd232a0282"
+      "bytes": 20388,
+      "sha256": "00316ed06ba072dd47a3f8284d64442bc37e8ce2e6499d42b3aace4021638298"
     },
     "route_semantics/city_rebuild.py": {
       "bytes": 5741,
@@ -108,6 +116,10 @@
     "route_semantics/comparison.template.html": {
       "bytes": 38351,
       "sha256": "1b30a69f7fb2e91d8cacf78def286f3152459b6cf5fc2e4d8df65e46a0447147"
+    },
+    "route_semantics/control_replay.py": {
+      "bytes": 13819,
+      "sha256": "34421bb513589c8b74204231aeac98d5d972f18c79b9016f410e0099f6ebfdce"
     },
     "route_semantics/coverage.py": {
       "bytes": 11018,
@@ -134,8 +146,8 @@
       "sha256": "03ee213bd3711a0980a86c1f63a9f16a075dddff2c80299ca1fc01805407bbda"
     },
     "route_semantics/delivery.py": {
-      "bytes": 16523,
-      "sha256": "78e3736b1a2d4fc891a48a26ee8f93958f69c9e321e7d38db5fd3063d60f26d2"
+      "bytes": 17902,
+      "sha256": "e8c282d3651035c2c4ae659e94981008137974d26ab3cef4b1cb0be8b966b96e"
     },
     "route_semantics/density_batch.py": {
       "bytes": 4499,
@@ -149,9 +161,17 @@
       "bytes": 2054,
       "sha256": "f0befe969b56a0a26ed60c59d266df9f9430814768d6a86ade27633d1d6d4cdb"
     },
+    "route_semantics/elevation_cache.py": {
+      "bytes": 12562,
+      "sha256": "d66931743be538a81d4169ea04f4a3377263f411551cd47895b4c2302d43d3ef"
+    },
     "route_semantics/endpoint_recovery.py": {
       "bytes": 5150,
       "sha256": "b5e2921dd1d633202c275d140dcb777b9d33f3e6735ff6be837cda5f37456909"
+    },
+    "route_semantics/examples/regions.example.json": {
+      "bytes": 787,
+      "sha256": "e67fb3d74a6ba7d2cc3e3930193c4420b799a6e43c9eeaa2999b74e89cdb14ba"
     },
     "route_semantics/examples/synthetic.ndjson": {
       "bytes": 8307,
@@ -181,6 +201,10 @@
       "bytes": 2301,
       "sha256": "16512ac35f4a8d0e167804e85ee4237c23bea439bab2e53e4d121dffd5ea77ef"
     },
+    "route_semantics/geojson_stream.py": {
+      "bytes": 3316,
+      "sha256": "e679a0856a91127af8b0bd1313ccb24b9282edb4f7622f036a686369d3ed98fc"
+    },
     "route_semantics/geometry.py": {
       "bytes": 772,
       "sha256": "b86a0154e06a34ff18d5d4bf5fd9852c77c896691af89be6838d485be63a811b"
@@ -188,6 +212,18 @@
     "route_semantics/graphhopper-city.yml": {
       "bytes": 752,
       "sha256": "a40546be5499c070d0494f49299fd198e8c27928c3e1d8c580f8dc00ecebd453"
+    },
+    "route_semantics/incremental.py": {
+      "bytes": 3897,
+      "sha256": "1aa736734ed10493e3320acf3e44bdc7a56e61fee47a4dba6f8234ba3d6d9c2d"
+    },
+    "route_semantics/incremental_export.py": {
+      "bytes": 14419,
+      "sha256": "f30276149e9fe9bdd14359fa2994b4683967ee5d7dd4fea78ed01de612122853"
+    },
+    "route_semantics/incremental_store.py": {
+      "bytes": 9462,
+      "sha256": "0251b259455aff0a10f479b15a62e5919c6271f9741e85147a9aaa38302532dc"
     },
     "route_semantics/overlap_index.py": {
       "bytes": 8736,
@@ -202,8 +238,12 @@
       "sha256": "78d6ab589418e6ba5290a14b8777422b2d578e67e007260f226736a97dc12d54"
     },
     "route_semantics/package_delivery.py": {
-      "bytes": 6208,
-      "sha256": "840963a4d93007cfed5b337986739f22669545074ae0128c95d8411717478a8c"
+      "bytes": 7335,
+      "sha256": "557258b383b154d31ceae04ad8906eb3aa627525626541a51a64d652376ea465"
+    },
+    "route_semantics/path_safety.py": {
+      "bytes": 976,
+      "sha256": "79bf570d1464d8ce9915228b8b5e3b2aa4ce69d5a2ea3a94e77eb84ad5b3a5d0"
     },
     "route_semantics/rebuilt_dedup.js": {
       "bytes": 1398,
@@ -212,6 +252,10 @@
     "route_semantics/rebuilt_dedup.py": {
       "bytes": 13089,
       "sha256": "dff57df00b7032f4ad573864556d70cd6dc82aa53b8d8caf04e38dded5fa98a0"
+    },
+    "route_semantics/region_batch.py": {
+      "bytes": 12993,
+      "sha256": "a2d6e68896ecace0eff5e088beafdbd25c26121d014a5a04613a1177e53657f1"
     },
     "route_semantics/requirements.lock.txt": {
       "bytes": 94,
@@ -232,6 +276,10 @@
     "route_semantics/route_motion.js": {
       "bytes": 2393,
       "sha256": "4293ae5a4a63aa0bd55d7c4a4753c74d3613eb475fd040832e484617e7b39d3a"
+    },
+    "route_semantics/source_io.py": {
+      "bytes": 1426,
+      "sha256": "0a07db77efd146191a7c576ca6d7d819436cf3a81f720f6234390a46d78c413f"
     },
     "route_semantics/sparse_routing.py": {
       "bytes": 20640,
@@ -258,8 +306,8 @@
       "sha256": "5743e9dccce9c96174baf002f6628786b514b4e06a289785bd3d3bdf7eb50764"
     },
     "tests/test_city_pipeline.py": {
-      "bytes": 19085,
-      "sha256": "ba9918da7fd3f2d62ad75d4f490867162ce13323f1aa3a40c0db9ab1e98daf9e"
+      "bytes": 20942,
+      "sha256": "71c6706016dd652f265eda556b380456cf39ec4fdcbfabefb75c3f631b8c4725"
     },
     "tests/test_coverage.py": {
       "bytes": 2071,
@@ -297,6 +345,14 @@
       "bytes": 1261,
       "sha256": "cc42630119048fa9a534bf59df23904c0b9299988b420b5ba00807c162e72ace"
     },
+    "tests/test_incremental.py": {
+      "bytes": 15748,
+      "sha256": "1c8ef0509c2a629d7057cb0b5598e2f4875c9641588213732aef18ed5e97d0a6"
+    },
+    "tests/test_incremental_extensions.py": {
+      "bytes": 11344,
+      "sha256": "ceb21df0f5e1a923220701e085bb07cb16441e3250cd366b8806bb3169294a8c"
+    },
     "tests/test_overlap_index.py": {
       "bytes": 4015,
       "sha256": "0bbd67a58e88dfd51b18706fa24b062eaf131b82ccf9161e0b17036a6e466757"
@@ -316,6 +372,10 @@
     "tests/test_rebuilt_dedup.py": {
       "bytes": 5299,
       "sha256": "dd22f67b89527cff1e66481d28677d6450a9528b68009f73d06f9eabe5083a00"
+    },
+    "tests/test_review_regressions.py": {
+      "bytes": 3091,
+      "sha256": "c88f5e488d83101cefff855dc5178d80a391e7a9a175990ee4cfa021ca0dc492"
     },
     "tests/test_route_motion.cjs": {
       "bytes": 1304,

@@ -1,0 +1,78 @@
+已有产物的增量升级与关键点单次重绘（Linux/WSL）
+
+核心原则
+已有数据库和最终输出保留，不要重跑ingest或city_pipeline来补编号、高程。
+prepare将原始业务编号、有序控制点、原始高程写入独立SQLite缓存，逐条处理并每200条保存进度；重启后复用已经校验的记录。
+upgrade直接读取旧GeoJSON和旧筛选结果，不执行规划、密度计算、独有覆盖筛选或归档。
+没有额外联网请求，也不会自动下载高程、创建路网或启动GraphHopper。
+
+一、已有最终结果：仅运行两步
+
+在算法包根目录执行（所有路径替换成接收方实际路径）：
+
+python -m route_semantics.incremental prepare --database work/routes.sqlite3 --cache work/incremental.sqlite3 --source-root data
+python -m route_semantics.incremental upgrade --database work/routes.sqlite3 --cache work/incremental.sqlite3 --existing-output work/final-result --output-dir work/final-result-upgraded
+
+data目录放入库时的原始NDJSON文件或它的.gz版本，内容和换行保持原样。默认业务字段topRouteId；确有其他顶层业务字段时传--id-field 字段名。不要把原始文件重新排版、改变换行或重新排序。每条原始记录按数据库字节偏移读取，并按SHA256核验。
+原始路径仍有效可省略--source-root。同名文件冲突或文件改名时，使用--source-map paths.json，内容为原路径到实际路径的JSON对象。原始文件只读。
+第二次运行prepare复用已验证的缓存；原始证据或关键点定义变更会使对应缓存失效。
+
+新目录主要文件：routes.geojson、decisions.csv、selected_routes.ndjson、report.json、run-state.json和elevation-cache.sqlite3。
+新属性routeid是原业务编号；route_id仍是当前数据库内部编号，多地区合并不能只靠route_id。
+报告记录routing_requests=0、reused_stage2=true及selection_reused=true。未生成新的大体积密度HTML，直接使用旧目录查看筛选效果；新几何经纬度和选择不变。
+单个文件先写临时文件再替换；运行失败时旧输入和旧输出不变，新目录可能存在尚未完成的文件，必须以run-state.json为准。
+
+二、高程来源与缓存
+
+优先保留旧结果中已有的有效第三维。否则使用同一条原始路线的altitude/elevation/ele值：坐标直接匹配，或只在连续、两端均有海拔、长度不超过200米的原始线段内插值，首先匹配距离不超过20米。--original-match-m可调整0～100米；0表示只接受严格落在线上的插值/坐标匹配。
+未匹配点再按40米、最多80米逐级扩大同路线范围，--expanded-match-m可调整0～100米，实际不会小于original-match-m。索引只存实际线段，按查询半径找邻格，扩大范围不成倍复制空间索引。已经发现高度冲突的点不通过扩大半径“挑一个”高度。
+随后在同一输出分段内，对两端均有有效高度的内部缺口进行沿里程线性补齐。默认两端间整段距离最多100米（--height-gap-m为0～300），高度差最多20米、平均坡度最多0.3；不得跨分段、跨高度冲突或外推端点。关闭扩范围和补缺可设--expanded-match-m 20 --height-gap-m 0，复现v3严格策略。报告分别统计original_expanded_points、interpolated_points、height_conflict_points及missing_points。补齐数值为基于原始记录的估计，不代表新测量；原始高度需要本身有足够精度且单位为米。
+可选--osm data/region.osm，只使用确有ele数值的OSM节点，不把稀疏标签推算成完整路网高度。
+还可提供--dem-dir data/elevation：支持本地SRTM HGT文件，按双线性插值查询；支持本地GeoTIFF（例如Copernicus GLO-30），需要额外安装rasterio。安装命令：python -m pip install rasterio。该目录只放同一高程来源的高程瓦片，不放质量掩膜。存在_DEM/_DSM文件时仅使用主瓦片，排除已识别的掩膜后缀。GeoTIFF必须有有效坐标参考系、单个高程波段、米单位；当前采用所在像元采样，应用波段scale/offset。最多同时打开8个瓦片，GDAL缓存限制32MiB，不加载整省栅格到内存。
+DEM查询结果按位置及数据文件版本缓存在新输出目录的elevation-cache.sqlite3，包含无数据结果；瓦片路径、大小或修改时间变化会使用新缓存命名空间。保留文件版本与时间，不要用相同路径/大小/时间替换不同数据。
+不把缺失海拔写成0。只要一个点未解决，该条GeoJSON仍保持二维；报告统计缺失点和二维路线数。有完整高度的路线输出XYZ。不同数据源的垂直基准（如EGM96、EGM2008或椭球高）不自动转换，不应在未核对基准前混用。高程采样值不是道路实测高度，桥隧等位置仍需核查。
+
+三、只有阶段2数据库、尚未导出
+
+直接用原来的delivery命令对已有数据库筛选导出，不用重新规划。先prepare后，可在delivery命令追加--metadata-cache work/incremental.sqlite3，普通导出的GeoJSON、CSV和NDJSON将直接包含routeid，无需人工查SQLite。获得succeeded的输出后，需要补高程再执行upgrade。不会为补高程重新发出规划请求。
+
+四、后续确实需要重绘时才执行（不要用于仅补高程）
+
+python -m route_semantics.incremental run --database work/routes.sqlite3 --cache work/incremental.sqlite3 --graph-version 实际图版本 --workers 32 --max-inflight 16
+
+同图版本、已有candidate/review和完整几何：直接复用阶段2，零次规划。
+缓存中已有同原始摘要、同关键点定义、同图版本和同单次规划算法的结果：复用，不重新规划。
+确需重绘：每个已保存的窗口只请求一次GraphHopper并执行原质量检查，不做关键点重新提取、删点、补点或端点回退。长路线仍有多个窗口，并非整条路线一定只有一个请求。
+旧库缺少完整控制点或含本引擎不能兑现的硬约束时计入missing_controls，不擅自用起终点替代。少重试可能少恢复部分失败路线，不能以不合格几何冒充成功。
+线程数1～128，max-inflight可独立限制为1～128，默认等于线程数。实际同时处理数量为两者较小值；根据内存和规划器承载能力设定。没有新建单核/1GiB限制；服务器、容器、已有进程约束仍生效。真正规划之前必须先运行python -m route_semantics.fast_geometry编译原生校验内核，避免并行执行高内存的Python退化路径；仅prepare/upgrade不要求编译。
+规划服务临时故障会保存已完成进度后停止；恢复服务后重跑同一命令即可。普通质量失败不自动重复尝试。报告包含请求次数、规划/校验/写入计时、复用数、已规划数和峰值在途数；并发阶段耗时之和不能当作整体墙钟时间。
+--limit 100可先试跑100条确实需要规划的路线；不会计算已复用的路线。prepare和run使用独立缓存锁，读取期间持有原库共享任务锁，不能与原库写入任务同时运行。
+
+五、将新的单次重绘结果用于筛选（可选）
+
+run只写独立缓存，不改原库。先通过SQLite一致备份制作工作库（WAL存在时不能只复制主文件），再显式执行：
+
+python -m route_semantics.incremental apply --database work/routes-working-copy.sqlite3 --cache work/incremental.sqlite3
+python -m route_semantics.city_finalize --database work/routes-working-copy.sqlite3
+python -m route_semantics.delivery --database work/routes-working-copy.sqlite3 --output-dir work/new-selection --region 目标区域
+
+apply只更新通过原质量门槛或符合既有review接受政策的完整结果。失败重绘不覆盖原有几何；每条路线事务提交，重复apply不重复处理。工作库必须与prepare时的源记录及定义一致。确有新几何时必须重新筛选，不能套用旧选择结论；若只是添加业务编号和高程，请始终使用第一部分，省去这一步。
+
+当前没有承诺600万条一天完成。增量路径已避免重复规划，实际高程覆盖率、磁盘吞吐和规划速度需要接收方小批次实测。
+
+六、按待处理区域列表自动执行
+
+编辑route_semantics/examples/regions.example.json中的regions数组，填入各区域既有数据库、独立缓存、原始文件目录、旧输出和新输出。所有相对路径均相对于清单文件所在目录，移动清单时需要相应修改路径。每个区域必须有唯一name、独立cache和output_dir；不要让输出覆盖任一区域输入。无需逐区域启动程序：
+
+python -m route_semantics.incremental batch --regions-list route_semantics/examples/regions.example.json
+
+脚本严格按数组顺序处理：每区prepare，然后upgrade。清单旁生成*.state.json记录状态，重跑同一命令会跳过配置、输入文件信息和输出状态一致的已完成区域。中断/失败区域会继续利用自己的记录缓存恢复，不重跑规划。调整匹配参数、原数据库、旧结果或高程瓦片后，相应区域会重新检查。默认记录失败并继续下一区域，最后只要有失败就返回非零退出码；--stop-on-error可在首个失败时停止。--force只强制重新遍历区域，不禁用内部数据复用。--state-file可指定独立状态文件。
+需要重绘的区域可设置mode=replay，并提供graph_version、url、workers、max_inflight和可选limit；只执行prepare和单次重绘到独立缓存，不自动apply或修改源库。limit导致的试跑不会被当成全区完成，批量状态为incomplete。mode=upgrade是默认且不会发出规划请求。enabled=false可暂时停用一个已完整配置的区域。
+
+七、gzip输入兼容
+
+无需事先解压或引入第三方库。新入库支持.ndjson.gz、.jsonl.gz和内容为一行一条JSON的.json.gz（后缀不决定内部格式）；不支持把JSON数组、tar归档或压缩SQLite文件当作NDJSON。只补旧产物时不要重新ingest：旧库记录原路径routes.ndjson但实际只有routes.ndjson.gz，prepare会自动尝试.gz对应文件；也支持--source-map明确指定。
+数据库source_offset始终表示解压后的原始字节位置，SHA256也按原始行字节核验，因此只压缩、不改内容即可兼容旧库。prepare按源文件/偏移顺序访问，避免逐路线反复从头解压。gzip恢复到很后的偏移时仍需从头顺序解码一次，不承诺压缩流可随机访问。
+推荐每个区域使用自己的原始gzip文件与source_root。多个区域若共用一个超大gzip文件，仍可能每个区域各顺序解码一次；本版不引入第三方gzip随机访问索引。
+已有routes.geojson.gz、decisions.csv.gz、selected_routes.ndjson.gz、report.json.gz、run-state.json.gz也能自动读取；普通文件和.gz同时存在时优先普通文件。可选OSM XML也支持.osm.gz。新结果仍按原约定导出普通文件，SQLite数据库仍需可查询的未压缩SQLite文件。高程瓦片的.gz封装不在本次支持范围。
+gzip新入库及归档会检查完整压缩流，截断或CRC错误不标记完成。归档按顺序逐条核验原始记录，避免把全部记录摘要装入内存；对gzip报告file_sha256是压缩文件摘要，另附uncompressed_sha256及uncompressed_bytes。

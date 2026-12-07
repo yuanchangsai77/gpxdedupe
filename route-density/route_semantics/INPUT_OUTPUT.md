@@ -2,7 +2,7 @@
 
 ## 输入 A：原始轨迹
 
-UTF-8 NDJSON，一行一个对象；禁止跨行拼 JSON、禁止将不连续片段连成直线。
+UTF-8 NDJSON，一行一个对象；可直接读取gzip压缩版本，偏移与记录摘要以解压后的原始字节为准。禁止跨行拼 JSON、禁止将不连续片段连成直线；gzip不改变内部格式要求。
 
 ```json
 {"activities":[96],"segments":[{"routePoints":[{"longitude":104.06,"latitude":30.67},{"longitude":104.07,"latitude":30.67}]}]}
@@ -17,7 +17,7 @@ UTF-8 NDJSON，一行一个对象；禁止跨行拼 JSON、禁止将不连续片
 | 时间和海拔 | 当前主入口不作为完整质量模型输入，不据此输出可靠速度或爬升结论 |
 | 大小限制 | 单条最多 32 MiB、25 万点；异常记录可能被拒绝或记录为失败，必须检查入库摘要 |
 
-当前没有新增 App/Cloud 接口契约，也没有“任意 GPX 直接输入”的保证。接收方如要求业务编号透传，应单独协商兼容映射，不应假设现有内部编号等于业务编号。
+普通历史入口没有“任意 GPX 直接输入”的保证，不应假设内部编号等于业务编号。经确认，新增的 incremental upgrade 输出在保留 route_id 的基础上添加 routeid，取原始记录 topRouteId，保留字符串/整数类型；需使用 prepare 从原始文件校验并建立独立缓存。缺少编号或证据不一致时明确报错，不使用内部编号冒充业务编号。
 
 ## 输入 B：已有项目数据库
 
@@ -38,6 +38,12 @@ WGS84 FeatureCollection；每条入选路线一个 MultiLineString 要素，保�
 | road_graph_version | 重建使用的图版本；原始为 null |
 | algorithm_version | 重建算法版本；原始为 null |
 | navigation_verified | 当前固定 false，不代表导航认证 |
+
+增量升级输出新增 properties.routeid，保留全部旧属性。高程处理不改变经纬度、分段、点数及最终入选集合；某条路线所有点均能取得有效高程时输出[经度,纬度,高程]，只要有未解决点，整条路线仍输出二维坐标，并在report.json.enrichment统计缺失。高程单位为米；原始测量、OSM ele、DEM的垂直基准与精度需由数据持有人核对，空间插值不代表重新测量。缓存只读复用原结果库，不重新规划或选择。
+
+增量升级的decisions.csv和selected_routes.ndjson同样添加routeid。输出为独立目录，先确认run-state.json为succeeded。高程缓存、关键点缓存是内部辅助库，不是App/Cloud接口。
+
+v4海拔默认优先20米范围匹配，再扩大到最多80米；仅对同一输出分段中长度≤100米、高差≤20米且平均坡度≤0.3的内部缺口做线性插值。高度冲突不强补、不跨分段或外推端点。报告区分直接匹配、扩大范围、插值和仍缺失；高覆盖不等于实测精度。批量区域配置和gzip支持范围详见INCREMENTAL.txt。
 
 ## 输出 2：decisions.csv
 
