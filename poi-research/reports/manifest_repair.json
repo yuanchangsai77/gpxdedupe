@@ -1,0 +1,10 @@
+{
+  "reason": "malformed fragment observed after initial concurrent downloads; root cause UNKNOWN; original retained in data/raw/evidence/manifest_before_repair.jsonl",
+  "quarantined_lines": [
+    {
+      "line": 26,
+      "content": "seconds\": 1.48}",
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    }
+  ]
+}

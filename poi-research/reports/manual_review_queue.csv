@@ -1,0 +1,265 @@
+region,source,entity_id,name,osm_id,osm_name,status,geometry_distance_m,source_categories,osm_categories,review_status
+shenzhen,overture_places,overture_places:7145c533-b7e6-4706-8e0c-271a7c80fe63,月亮湾公园,osm:way/439875436,月亮湾公园,PROBABLE_MATCH,26.87,PARK,PARK,PENDING
+shenzhen,overture_places,overture_places:6b722a5e-cc1d-4139-a4b1-6b9634544bb9,Shenzhen Central Park,osm:relation/17354200,深圳中心公园,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+shenzhen,overture_places,overture_places:be989c68-0bbb-4d73-bf50-ea7fda4aefda,万福广场,osm:way/1244784097,万福广场,PROBABLE_MATCH,58.83,PARK,PARK,PENDING
+shenzhen,overture_places,overture_places:f38caa4a-8e2b-41d5-a309-13c8e6d7e6e5,甲岸村,osm:way/771755315,甲岸村,AMBIGUOUS,264.94,HISTORICAL_SITE,OTHER,PENDING
+shenzhen,overture_places,overture_places:eaf834ea-7257-4358-8737-606a77cd13f6,白石龍音樂公園,osm:way/701096491,白石龙音乐主题公园,AMBIGUOUS,0.0,PARK,PARK,PENDING
+shenzhen,overture_places,overture_places:789fb292-a7a7-4dd9-80fd-6d58ee6c9afb,中山公園壘球場,osm:way/203270341,中山公园,AMBIGUOUS,0.0,PARK,PARK,PENDING
+shenzhen,overture_places,overture_places:4be9b3a3-7b4f-47d4-a0d4-d2151a80b957,深圳南山 中山公園,,,UNMATCHED_CANDIDATE,,PARK,,PENDING
+shenzhen,overture_places,overture_places:22d26e06-4a5c-461e-9d09-36618e19816d,"Christ the King Church, Shenzhen",,,UNMATCHED_CANDIDATE,,HISTORICAL_SITE,,PENDING
+shenzhen,overture_places,overture_places:5fd4a542-cd25-43b0-986f-c32e6fd6bf41,西冲海滩,,,UNMATCHED_CANDIDATE,,BEACH,,PENDING
+shenzhen,overture_base,overture_base:3f9b3b0a-4361-3723-a6f5-fa37a78d702d,探水平台,osm:node/13261661247,探水平台,PROBABLE_MATCH,0.0,VIEWPOINT,VIEWPOINT,PENDING
+shenzhen,overture_base,overture_base:7455703d-eea0-393e-96d3-9b58ee25c1fa,中兴公园,osm:way/449479591,中兴公园,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+shenzhen,overture_base,overture_base:c26c37ab-802c-39bd-ae99-bfa552669775,老虎涧,osm:way/1263096390,老虎涧,PROBABLE_MATCH,0.0,RIVER,RIVER|TRAIL,PENDING
+shenzhen,overture_base,overture_base:980110b6-2449-32c5-8fce-25247379d942,落霞畔,osm:way/1574944003,落霞畔,AMBIGUOUS,0.0,VIEWPOINT,OTHER,PENDING
+shenzhen,overture_transportation,overture_transportation:0907e8b8-21d8-4b83-9491-eed9791470a4,兰花路,osm:way/1494601365,兰花路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen,overture_transportation,overture_transportation:66a37400-b33e-44e5-82c7-655eb5a5c471,龙新路,osm:way/1205839006,龙新路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen,overture_transportation,overture_transportation:af3138a2-cd3b-4b29-85e4-231f9800f463,福华四路,osm:way/853206479,福华四路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen,overture_transportation,overture_transportation:693b6fe5-831d-4599-9b74-cb5e389962d7,Bao‘an Boulevard,osm:way/834856440,宝安大道,AMBIGUOUS,12.16,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen,overture_transportation,overture_transportation:fff29476-25fd-4223-8024-5ccafc9c9bf9,海龙路,osm:way/101317090,梧桐路,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen,overture_transportation,overture_transportation:81658e6f-3fba-42bb-b52f-21d19556e57b,Chiwan 3rd Road,osm:way/1041056595,赤湾三路,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen,overture_transportation,overture_transportation:a04c1fb1-4a1e-47c6-9730-a56faad7915a,Shenzhen Management Line of Special Zone Greenway,,,UNMATCHED_CANDIDATE,,GREENWAY|NAMED_ROAD,,PENDING
+shenzhen,overture_transportation,overture_transportation:994118ed-56c4-40aa-9ef0-9c51ec18ab47,海龙路,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+shenzhen,overture_transportation,overture_transportation:f7f506b3-bf98-4990-8a30-42458ef53aba,Baohua 2nd Road,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+shenzhen,geonames,geonames:8622054,Zhaoshang,osm:relation/9656469,招商街道,PROBABLE_MATCH,1.11,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+shenzhen,geonames,geonames:1795562,Shenzhen Shuiku,osm:relation/417246,深圳水库,PROBABLE_MATCH,0.0,LAKE,LAKE,PENDING
+shenzhen,geonames,geonames:13293563,Huangbei,osm:relation/9255809,黄贝街道,PROBABLE_MATCH,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+shenzhen,geonames,geonames:7001405,Dadui,osm:node/6482338989,大碓,AMBIGUOUS,342.81,SETTLEMENT,SETTLEMENT,PENDING
+shenzhen,geonames,geonames:7030994,Qiankeng Laowei,osm:node/9062164675,茜坑老围,AMBIGUOUS,433.33,SETTLEMENT,OTHER,PENDING
+shenzhen,geonames,geonames:7001305,Damali Shuiku,osm:way/107440973,打马沥水库,AMBIGUOUS,0.0,LAKE,LAKE,PENDING
+shenzhen,geonames,geonames:7001344,Xiajiao,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+shenzhen,geonames,geonames:1792877,Tiantangwei,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+shenzhen,geonames,geonames:9173107,Nanshan Mountain,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+shenzhen_bay,overture_places,overture_places:166be487-9a09-4616-a826-4179c9c8f718,皇冠体育中心,osm:way/856026026,皇冠体育中心,PROBABLE_MATCH,0.0,SPORTS_FACILITY,SPORTS_FACILITY,PENDING
+shenzhen_bay,overture_places,overture_places:c4ed1ab4-e00f-4db1-9018-8cb10130cec8,深圳灣公園日出劇場,osm:way/571629065,日出剧场,AMBIGUOUS,0.0,PARK,PARK,PENDING
+shenzhen_bay,overture_places,overture_places:0158d832-85bf-4943-b768-5adc8892146e,深圳福田香蜜公園,osm:way/540340500,香蜜公园,AMBIGUOUS,0.0,PARK,PARK,PENDING
+shenzhen_bay,overture_places,overture_places:bd76b916-60c8-46e8-824c-b8f64df9a92f,Dasha River Ecological Corridor,osm:relation/15626532,大沙河生态长廊,AMBIGUOUS,406.66,PARK,PARK,PENDING
+shenzhen_bay,overture_places,overture_places:fb7d1c5e-46a4-4132-8fa9-a6d77c8e0955,B. Park綻放花园,,,UNMATCHED_CANDIDATE,,PARK,,PENDING
+shenzhen_bay,overture_places,overture_places:96dbe992-6efc-4e01-b322-51d33c469012,深圳灣科技生態園,,,UNMATCHED_CANDIDATE,,PARK,,PENDING
+shenzhen_bay,overture_places,overture_places:95f0fe99-0536-4225-86fd-91b0c9e8f36a,CrossFit Sai Lei,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+shenzhen_bay,overture_base,overture_base:91a414d4-2492-326f-8390-bb8c91139897,下大岭,osm:node/12043843492,下大岭,PROBABLE_MATCH,0.0,PEAK,PEAK,PENDING
+shenzhen_bay,overture_base,overture_base:1468eb76-1b41-38e6-8e09-a7e6869c52ea,后海民心社区公园,osm:way/513502358,后海民心社区公园,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+shenzhen_bay,overture_base,overture_base:b78fba35-ce43-38e6-89b5-fbd1991eac12,世界の窓,osm:node/6604219685,,PROBABLE_MATCH,0.0,VIEWPOINT,VIEWPOINT,PENDING
+shenzhen_bay,overture_transportation,overture_transportation:fa393194-ae2c-4048-8b6e-0fe4fd060090,农轩路,osm:way/393889270,农轩路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen_bay,overture_transportation,overture_transportation:1e49248e-40fa-4234-816e-3f4fbfc1c9df,后海滨路,osm:way/580215524,后海滨路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen_bay,overture_transportation,overture_transportation:ecb874fa-eb32-42e3-b628-61f3cd5cf4a6,高新中四道,osm:way/1420454335,高新中四道,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen_bay,overture_transportation,overture_transportation:483877f2-909a-4a88-85ae-b76298954d37,港深西部公路 Kong Sham Western Highway,osm:way/1455360661,金湾东三路,AMBIGUOUS,18.35,NAMED_ROAD,NAMED_ROAD,PENDING
+shenzhen_bay,geonames,geonames:8622055,Yuehai Jiedao,osm:relation/9656470,粤海街道,PROBABLE_MATCH,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+shenzhen_bay,geonames,geonames:13293553,Xiangmihu,osm:relation/12341739,香蜜湖街道,PROBABLE_MATCH,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+shenzhen_bay,geonames,geonames:1913193,Baishizhou,osm:way/227688485,白石洲,AMBIGUOUS,0.0,SETTLEMENT,OTHER,PENDING
+shenzhen_bay,geonames,geonames:13308747,Zhuyuan,osm:relation/15850786,竹园社区,AMBIGUOUS,117.37,SETTLEMENT,ADMINISTRATIVE_AREA,PENDING
+shenzhen_bay,geonames,geonames:13308731,Shenzhenwan,osm:relation/19784972,深圳湾社区,AMBIGUOUS,108.99,SETTLEMENT,ADMINISTRATIVE_AREA,PENDING
+shenzhen_bay,geonames,geonames:13308748,Zhuzilin,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+shenzhen_bay,geonames,geonames:13308671,Gaoxin,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+shenzhen_bay,geonames,geonames:13308753,Hailianting,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+dasha,overture_places,overture_places:d6d5eba9-e91c-471f-aac2-f210f3ed590d,大沙河,osm:way/679195795,大沙河,PROBABLE_MATCH,59.41,RIVER,ADMINISTRATIVE_AREA|RIVER,PENDING
+dasha,overture_places,overture_places:0c41180c-9e88-46ee-930b-276933aa1409,Songpingshan Park,osm:way/533912107,松坪山公园,PROBABLE_MATCH,4.08,PARK,PARK,PENDING
+dasha,overture_places,overture_places:370d4f9c-1572-4f32-9ab8-3c08ce03f400,镜湖,osm:way/538566994,镜湖,PROBABLE_MATCH,69.78,LAKE,LAKE,PENDING
+dasha,overture_places,overture_places:8e962576-d97c-4631-a45c-450d4a19a337,塘朗山公园 Tanglangshan Park,osm:relation/9523119,塘朗山郊野公园,AMBIGUOUS,0.0,PARK,PARK,PENDING
+dasha,overture_places,overture_places:e041e409-4634-45a3-b7fb-8aa964270020,羊台山森林公园 (Yangtai Mountain Forest Park),osm:relation/10961272,阳台山森林公园,AMBIGUOUS,0.0,PARK,PARK,PENDING
+dasha,overture_places,overture_places:a47e2107-4763-4c7d-8f0b-e6e267b51743,深圳園博園公園,osm:way/207170378,深圳国际园林花卉博览园,AMBIGUOUS,0.0,PARK,PARK,PENDING
+dasha,overture_places,overture_places:9c3bf2c8-0336-4006-b3d9-ffe1f68cf7fa,深圳科學園,,,UNMATCHED_CANDIDATE,,PARK,,PENDING
+dasha,overture_places,overture_places:f7feae40-3195-4454-ac23-9b50c0631d91,深圳荔枝公園,,,UNMATCHED_CANDIDATE,,PARK,,PENDING
+dasha,overture_places,overture_places:d316d2eb-c572-4d1f-aecf-88bc59b9470d,大沙河公园 Dashahe Park,,,UNMATCHED_CANDIDATE,,PARK,,PENDING
+dasha,overture_base,overture_base:aab02834-bf44-35e4-a144-508361d15976,老虎岩河,osm:way/1473330797,老虎岩河,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+dasha,overture_base,overture_base:66132605-d66a-3613-aa99-b8047afe5dbd,工学院北广场,osm:way/881493874,工学院北广场,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+dasha,overture_base,overture_base:dfb7503a-dac6-3b00-95f3-830a259cc25b,谜之鹭岛,osm:way/96328144,谜之鹭岛,PROBABLE_MATCH,0.0,FOREST,FOREST|ISLAND,PENDING
+dasha,overture_transportation,overture_transportation:2994648d-cefb-414e-8718-1b32322d39c1,龙珠四路,osm:way/1051282760,龙珠四路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+dasha,overture_transportation,overture_transportation:b8ea1fec-c802-4add-9bfc-0b9a8d800c34,石观三路,osm:way/1047807235,石观三路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+dasha,overture_transportation,overture_transportation:eaa41114-3ec8-4f51-9b84-b01003cb53be,石鼓路,osm:way/360123643,石鼓路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+dasha,overture_transportation,overture_transportation:aa630c60-c90a-4412-a47a-df81e546d8df,大沙河生态长廊绿道,osm:way/1583607626,大沙河生态长廊绿道,AMBIGUOUS,0.0,GREENWAY|TRAIL,GREENWAY|TRAIL,PENDING
+dasha,overture_transportation,overture_transportation:9744251a-50de-478a-adc9-b7b29cec14db,深南大道,osm:way/1578094746,深南大道,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+dasha,overture_transportation,overture_transportation:cb6018ba-1c2f-4011-aaac-9b1dde0294ef,高峰线,osm:way/1288849398,陶元路,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+dasha,geonames,geonames:6571327,Nanshan Qu,osm:relation/5664195,南山区,PROBABLE_MATCH,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+dasha,geonames,geonames:6958822,Longjing,osm:node/11422511001,龙井,PROBABLE_MATCH,202.38,SETTLEMENT,SETTLEMENT,PENDING
+dasha,geonames,geonames:6958820,Zhuguang,osm:node/13277111468,珠光社区,PROBABLE_MATCH,194.45,SETTLEMENT,SETTLEMENT,PENDING
+dasha,geonames,geonames:6958818,Jiuxiangling,osm:way/237807338,九祥岭村,AMBIGUOUS,0.0,SETTLEMENT,SETTLEMENT,PENDING
+dasha,geonames,geonames:1913189,Shahe,osm:relation/9656467,沙河街道,AMBIGUOUS,0.0,SETTLEMENT,ADMINISTRATIVE_AREA,PENDING
+dasha,geonames,geonames:8334018,Taoyuan,osm:relation/9656471,桃源街道,AMBIGUOUS,0.0,SETTLEMENT,ADMINISTRATIVE_AREA,PENDING
+dasha,geonames,geonames:13308671,Gaoxin,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+dasha,geonames,geonames:13308666,Wuwu,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+dasha,geonames,geonames:1793372,Tanglang Shan,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+wutong,overture_places,overture_places:38680f97-c49a-43d4-ba38-38086d51f425,横岗人民公园,osm:way/667428406,横岗人民公园,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+wutong,overture_places,overture_places:f4f73dc9-3157-4b7d-8b16-dc85d704abab,弘法寺广东省深圳市罗湖区莲塘仙湖路160号,osm:way/246372603,弘法寺,AMBIGUOUS,0.0,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+wutong,overture_places,overture_places:beb22559-c9ed-430a-8012-e0a15fabc622,信义锦绣花园,osm:way/1350374063,信义·锦绣花园,AMBIGUOUS,0.0,HISTORICAL_SITE,OTHER,PENDING
+wutong,overture_places,overture_places:d01b8d24-0385-42cf-930e-a46d2f571d7e,梧桐山,osm:node/9131873008,梧桐山,AMBIGUOUS,3.11,MOUNTAIN,PEAK,PENDING
+wutong,overture_places,overture_places:5e933c4e-6b76-4582-a40c-44d2ece66440,攀岩区,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+wutong,overture_places,overture_places:22ca2a57-d75b-4f02-bb15-16a3e279b5be,梧桐山风景区 Wutong Mountain,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+wutong,overture_places,overture_places:db007be5-2c7d-4cc4-bee5-1e3c28c4e797,深圳梧桐山,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+wutong,overture_base,overture_base:7b91cc08-4b2f-302a-9d56-5fcdeefc8615,蓮麻坑河 Lin Ma Hang Stream,osm:way/930937123,蓮麻坑河 Lin Ma Hang Stream,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+wutong,overture_base,overture_base:dad3f333-d2c8-36e7-a1a0-bab815e5d78e,塘坑背水库,osm:way/952061437,塘坑背水库,PROBABLE_MATCH,0.0,LAKE,LAKE,PENDING
+wutong,overture_base,overture_base:d8983e0a-9412-3d37-ba40-7921a86cc5f8,恩上水库,osm:way/223115606,恩上水库,PROBABLE_MATCH,0.0,LAKE,LAKE,PENDING
+wutong,overture_transportation,overture_transportation:8c487a9a-24f9-4479-88f2-10bb0680247e,丹平路,osm:way/184030453,丹平路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+wutong,overture_transportation,overture_transportation:74e7b922-be81-41b5-a5c7-4dac3e3636bd,公园路,osm:way/101316137,公园路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+wutong,overture_transportation,overture_transportation:111e2064-04a8-4df0-8655-c612ec7ae870,淘金山绿道,osm:way/1303123587,淘金山绿道,PROBABLE_MATCH,0.0,GREENWAY|NAMED_ROAD,GREENWAY|NAMED_ROAD,PENDING
+wutong,overture_transportation,overture_transportation:aeccde48-07f8-4f49-890c-f4281cf83e91,海龙路,osm:way/171422751,深盐路,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+wutong,overture_transportation,overture_transportation:26df968c-f9da-46a0-aec8-a9e45f730551,沙河路 Sha Ho Road,osm:way/240142830,深沙路,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+wutong,overture_transportation,overture_transportation:3a46aa85-534c-473a-a7fc-0ae4ade9ad4c,金城建材广场桥,osm:way/1062106477,惠盐中路,AMBIGUOUS,25.54,NAMED_ROAD,NAMED_ROAD,PENDING
+wutong,overture_transportation,overture_transportation:994118ed-56c4-40aa-9ef0-9c51ec18ab47,海龙路,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+wutong,overture_transportation,overture_transportation:0d284804-8603-46d1-b020-723513edbc58,海龙路,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+wutong,geonames,geonames:1795790,Shatoujiao,osm:node/6249255660,沙头角街道,PROBABLE_MATCH,211.37,SETTLEMENT,SETTLEMENT,PENDING
+wutong,geonames,geonames:1808496,Henggang,osm:node/2065841274,横岗社区,PROBABLE_MATCH,138.63,SETTLEMENT,SETTLEMENT,PENDING
+wutong,geonames,geonames:1787075,Yantian,osm:node/244084513,盐田区,PROBABLE_MATCH,263.45,SETTLEMENT,SETTLEMENT,PENDING
+wutong,geonames,geonames:9173097,Wutong Mountain,osm:relation/19820647,梧桐山社区,AMBIGUOUS,0.0,MOUNTAIN,ADMINISTRATIVE_AREA,PENDING
+wutong,geonames,geonames:7001391,Xiacun,osm:node/1944213649,厦村,AMBIGUOUS,149.23,SETTLEMENT,NAMED_ROAD,PENDING
+wutong,geonames,geonames:1916144,Liantang,osm:relation/9281663,莲塘街道,AMBIGUOUS,0.0,SETTLEMENT,ADMINISTRATIVE_AREA,PENDING
+wutong,geonames,geonames:7001404,Jingkou,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+wutong,geonames,geonames:9173107,Nanshan Mountain,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+wutong,geonames,geonames:7001292,Dakengtang,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+mengding,overture_places,overture_places:921910ae-1034-4b05-9660-c201523ef543,蒙頂山永興寺,,,UNMATCHED_CANDIDATE,,RELIGIOUS_SITE,,PENDING
+mengding,overture_places,overture_places:72bc2604-19fd-4ecb-bb52-e096bdf3486f,Mengshan mountain,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+mengding,overture_places,overture_places:ea648e47-e5b3-4dfb-92c6-9254bc81df8f,蒙頂山永興寺,,,UNMATCHED_CANDIDATE,,RELIGIOUS_SITE,,PENDING
+mengding,overture_base,overture_base:ecea2bab-304e-3bc1-b3f8-8d41a09ef12e,陇西河,osm:way/218567630,陇西河,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+mengding,overture_base,overture_base:9a8ce59f-0faa-3a0b-8424-221950ec0459,中国·雅安318自驾大本营,osm:way/1464355334,中国·雅安318自驾大本营,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+mengding,overture_base,overture_base:68b214cd-78dc-374a-8c96-b9ccaaeba002,View on Mengdingshan town,osm:node/5211545055,,PROBABLE_MATCH,0.0,VIEWPOINT,VIEWPOINT,PENDING
+mengding,geonames,geonames:6979843,Chengjiaying,osm:node/2277932754,陈家营,PROBABLE_MATCH,0.4,SETTLEMENT,SETTLEMENT,PENDING
+mengding,geonames,geonames:6979844,Hongpailou,osm:node/2277932774,红牌楼,PROBABLE_MATCH,0.51,SETTLEMENT,SETTLEMENT,PENDING
+mengding,geonames,geonames:1800678,Mengyang,osm:node/4466429323,蒙阳街道,PROBABLE_MATCH,298.55,SETTLEMENT,SETTLEMENT,PENDING
+mengding,geonames,geonames:6979846,Mengshan Chachang,osm:node/2277932784,蒙山茶场,AMBIGUOUS,307.23,SETTLEMENT,SETTLEMENT,PENDING
+mengding,geonames,geonames:9628536,Zhongli,osm:relation/2789731,雅安市,AMBIGUOUS,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+mengding,geonames,geonames:9628537,Bifengxia,osm:relation/2789731,雅安市,AMBIGUOUS,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+mengding,geonames,geonames:10198790,Guantian,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+mengding,geonames,geonames:10199688,Liujiaping,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+mengding,geonames,geonames:6979842,Bifengxia,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+west_sichuan,overture_places,overture_places:a5af86a0-350a-46ef-aa0f-c47eb9ecc1ed,Lhagang Monastery,osm:way/542257991,ལྷ་སྒང་དགོན 塔公寺,PROBABLE_MATCH,15.36,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+west_sichuan,overture_places,overture_places:39d66910-054e-4e68-8756-7277622eada8,荥经河,osm:way/218569091,荥经河,PROBABLE_MATCH,26.21,RIVER,RIVER,PENDING
+west_sichuan,overture_places,overture_places:34bfd721-d88c-4b54-9758-1ae6a3434b0b,丹巴縣古碉群,osm:node/4336860822,丹巴縣古碉群,PROBABLE_MATCH,8.75,HISTORICAL_SITE,HISTORICAL_SITE,PENDING
+west_sichuan,overture_places,overture_places:05a09fc0-7765-44aa-afff-358c4de71a3b,墨石公园,osm:way/1229857129,墨石公园景区,AMBIGUOUS,0.0,NATURE_RESERVE|PARK,LANDMARK|NATURE_RESERVE,PENDING
+west_sichuan,overture_places,overture_places:4f1bb828-3491-45ec-9780-3ae9e9eb08db,碧峰峡景区,osm:way/472345619,碧峰峡旅游景区,AMBIGUOUS,0.0,PARK,PARK,PENDING
+west_sichuan,overture_places,overture_places:a130c52b-49cb-476a-8b56-108107c5b476,"Moshi Scenic Park, Sichuan",osm:way/404209578,墨石公园景区,AMBIGUOUS,0.0,PARK,PARK,PENDING
+west_sichuan,overture_places,overture_places:1999b1c5-1e7b-4cb2-be18-437686499691,二郎山,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+west_sichuan,overture_places,overture_places:0e3145cb-5b07-44ac-a101-e55464a0e178,四姑娘山,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+west_sichuan,overture_places,overture_places:7e262401-fb69-487e-8540-7922cbc33187,"Daping Shan (berg i Kina, Sichuan)",,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+west_sichuan,overture_base,overture_base:2c8a70cf-c55a-3495-b7f0-41738915d891,莲花雪山,osm:node/3328159173,莲花雪山,PROBABLE_MATCH,0.0,PEAK,PEAK,PENDING
+west_sichuan,overture_base,overture_base:92492a01-01a9-3da0-8585-7938ab107e6f,天全河,osm:way/198946900,天全河,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+west_sichuan,overture_base,overture_base:2dcf6ac2-f880-390d-95a5-391bf539945f,望郎包,osm:node/13512355165,望郎包,PROBABLE_MATCH,0.0,PEAK,PEAK,PENDING
+west_sichuan,overture_base,overture_base:37867524-a20a-3064-91cd-eabd6c4b0ac3,大熊猫国家公园,osm:way/1251959403,红军飞夺泸定桥纪念碑公园,AMBIGUOUS,0.0,NATURE_RESERVE|PARK,PARK,PENDING
+west_sichuan,overture_transportation,overture_transportation:5e0ce9ca-c6a1-40a8-afa4-7190ac50c151,平安路,osm:way/218641836,平安路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+west_sichuan,overture_transportation,overture_transportation:f7675d12-e68a-4d99-9026-0b03d950c6eb,西河路,osm:way/787501844,西河路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+west_sichuan,overture_transportation,overture_transportation:4d7040af-3c6b-4945-bdb3-6e039baa3583,宝兴 - 河口大桥,osm:way/1257481799,宝兴 - 河口大桥,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+west_sichuan,overture_transportation,overture_transportation:9b2b02b5-f3a0-4067-a71e-29bc379fb3bc,G318 alt,osm:way/550711550,沪聂线,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+west_sichuan,overture_transportation,overture_transportation:f0c69c3e-1549-4c50-a479-dc404333908d,宝兴 - 河口大桥,osm:way/1578136050,宝兴 - 河口大桥,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+west_sichuan,overture_transportation,overture_transportation:40bfd0f0-5f17-488b-8d18-2321ea912e9e,G318 alt,osm:way/497973877,沪聂线,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+west_sichuan,overture_transportation,overture_transportation:5569faf4-c5f8-4bee-b945-bdbfb7f6bfec,利川 - 炉霍,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+west_sichuan,overture_transportation,overture_transportation:fa889d1e-5d3b-4a5e-adc1-202c203f1cd5,焦子坪隧道,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+west_sichuan,geonames,geonames:10199005,Maiba,osm:node/11338683582,麦巴,PROBABLE_MATCH,185.43,SETTLEMENT,SETTLEMENT,PENDING
+west_sichuan,geonames,geonames:10199727,Wabandong,osm:node/11338683574,瓦板洞,PROBABLE_MATCH,206.69,SETTLEMENT,SETTLEMENT,PENDING
+west_sichuan,geonames,geonames:6981401,Xi He,osm:way/408793752,西河,PROBABLE_MATCH,14.63,RIVER,RIVER,PENDING
+west_sichuan,geonames,geonames:10200786,Layueshan Ercun,osm:node/11800192879,腊月山二,AMBIGUOUS,430.89,SETTLEMENT,SETTLEMENT,PENDING
+west_sichuan,geonames,geonames:6981345,Da He,osm:way/1535473917,,AMBIGUOUS,0.0,RIVER,RIVER,PENDING
+west_sichuan,geonames,geonames:10199842,Wangmu,osm:node/11665750446,王母村,AMBIGUOUS,411.87,SETTLEMENT,SETTLEMENT,PENDING
+west_sichuan,geonames,geonames:6976347,Chuni,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+west_sichuan,geonames,geonames:10200551,Hongxing,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+west_sichuan,geonames,geonames:6962207,Xixi,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+alps,overture_places,overture_places:85b594d5-d18d-4cfa-8ec1-3e9e88743949,Lac de l'Aiguillette,osm:way/39218497,Lac de l'Aiguillette,PROBABLE_MATCH,0.0,LAKE,LAKE,PENDING
+alps,overture_places,overture_places:c37873ba-8c34-46bb-9b06-67587a4e613b,Lac Bleu,osm:way/32789076,Lac Bleu,PROBABLE_MATCH,0.0,LAKE,LAKE,PENDING
+alps,overture_places,overture_places:4162795f-f568-4d88-8425-9bd05c637ab1,Lac Cornu,osm:relation/2515572,Lac Cornu,PROBABLE_MATCH,0.0,LAKE,LAKE,PENDING
+alps,overture_places,overture_places:e44b41a7-f844-4dd3-b011-a19a0fec2882,Les Gaillands,osm:way/362944903,Les Gaillands,AMBIGUOUS,176.72,SPORTS_FACILITY,OTHER,PENDING
+alps,overture_places,overture_places:066761ca-3122-4d00-aab1-97b27b896e65,Col Cornu,osm:node/3695453070,Col Cornu,AMBIGUOUS,10.91,TRAIL,OTHER,PENDING
+alps,overture_places,overture_places:eb727d46-63ce-4349-b61b-884ebc6d894f,Cascade du Dard,osm:node/1126899415,Cascade du Dard,AMBIGUOUS,14.55,WATERFALL,OTHER,PENDING
+alps,overture_places,overture_places:95fa8402-b569-43f3-9453-39c0d602fef5,Chamonix Sport Aventure,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+alps,overture_places,overture_places:2390b9fd-6d77-4d22-b16f-786046c87e1d,Summits Ski Parapente,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+alps,overture_places,overture_places:dc6a1dbe-ff16-4cc5-9297-bda8ba99ad2d,Mont Blanc,,,UNMATCHED_CANDIDATE,,HISTORICAL_SITE,,PENDING
+alps,overture_base,overture_base:43c30e79-41d3-33ba-bce1-5bec034db285,Torrent de Lapaz,osm:way/350464751,Torrent de Lapaz,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+alps,overture_base,overture_base:36e98b67-9d29-37e6-bdf1-985fe323e9d2,Pic Wilson,osm:node/3413063150,Pic Wilson,PROBABLE_MATCH,0.0,PEAK,PEAK,PENDING
+alps,overture_base,overture_base:ace3c44d-3010-3b48-876a-5427701d244a,1er panorama du Glacier des Bossons,osm:node/6577203000,1er panorama du Glacier des Bossons,PROBABLE_MATCH,0.0,VIEWPOINT,VIEWPOINT,PENDING
+alps,overture_base,overture_base:1a7a455c-1978-3212-a163-8deddbfef836,Parc naturel régional de la Vallée du Trient,osm:relation/1023742,Réserve naturelle de Sixt-Passy,AMBIGUOUS,0.0,NATURE_RESERVE,NATURE_RESERVE,PENDING
+alps,overture_base,overture_base:28401892-3cc6-3954-aee7-c895ee3490dd,Alps,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+alps,overture_transportation,overture_transportation:6a2a0d8a-b4b4-4a0e-940c-d19bdc1542ab,Les Cerfs,osm:way/1426395207,Les Cerfs,PROBABLE_MATCH,0.0,TRAIL,TRAIL,PENDING
+alps,overture_transportation,overture_transportation:b432c9ab-5606-48f7-b4d0-be195c7e2886,Passerelle de la Griaz,osm:way/1414691730,,PROBABLE_MATCH,0.0,TRAIL,TRAIL,PENDING
+alps,overture_transportation,overture_transportation:58218d97-07f4-49cd-aa4d-23a7d307d718,Allée Recteur Payot,osm:way/23196029,Allée Recteur Payot,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+alps,overture_transportation,overture_transportation:d1d9108f-f4a0-4437-b433-86abfbb60273,Chemin des Arbérons,osm:way/1584451411,Chemin des Arbérons,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+alps,geonames,geonames:7535767,Taconnaz,osm:node/4181371256,Taconnaz,PROBABLE_MATCH,80.61,SETTLEMENT,SETTLEMENT,PENDING
+alps,geonames,geonames:6931823,Les Tours,osm:node/10944511847,Les Tours,PROBABLE_MATCH,66.25,PEAK,PEAK,PENDING
+alps,geonames,geonames:6931740,Aiguille Morris,osm:node/10949092898,Aiguille Morris,PROBABLE_MATCH,147.74,PEAK,PEAK,PENDING
+alps,geonames,geonames:3001791,Les Bossons,osm:node/2422678820,Les Bossons,AMBIGUOUS,366.55,SETTLEMENT,SETTLEMENT,PENDING
+alps,geonames,geonames:6931722,Aiguille du Pissoir,osm:node/8394948806,Aiguilles du Pissoir,AMBIGUOUS,17.48,PEAK,PEAK,PENDING
+alps,geonames,geonames:6931787,Aiguille de Salenton,osm:node/469385432,Aiguille de Salenton,AMBIGUOUS,463.39,PEAK,PEAK,PENDING
+alps,geonames,geonames:6931907,Pointe du Genevrier,,,UNMATCHED_CANDIDATE,,PEAK,,PENDING
+alps,geonames,geonames:3037679,La Tête à l'Âne,,,UNMATCHED_CANDIDATE,,PEAK,,PENDING
+alps,geonames,geonames:2992916,Mont Blanc,,,UNMATCHED_CANDIDATE,,MOUNTAIN,,PENDING
+helsinki,overture_places,overture_places:d7accb3c-1ad0-4289-8ec3-36f98964d846,Toivolanpuisto,osm:way/1412505525,Toivolanpuisto,PROBABLE_MATCH,16.08,PARK,PARK,PENDING
+helsinki,overture_places,overture_places:f19d93f4-7e5f-4c75-b57a-926f07e9dd30,Tuurholmanpuisto,osm:way/1412314255,Tuurholmanpuisto,PROBABLE_MATCH,7.02,PARK,PARK,PENDING
+helsinki,overture_places,overture_places:4cec2531-6ea4-4a16-b02e-801dfc899624,Selkämerenpuisto,osm:way/27194096,Selkämerenpuisto,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+helsinki,overture_places,overture_places:d9385b82-df25-40ce-9c0d-e2f692a8b9ba,Sepänpuisto,osm:way/4369072,Tehtaanpuisto,AMBIGUOUS,0.0,PARK,PARK,PENDING
+helsinki,overture_places,overture_places:eb0a833a-66da-4b12-9faf-322bce453e85,PadelCenter Hernesaari,osm:way/369141471,Padel Center,AMBIGUOUS,0.0,SPORTS_FACILITY,SPORTS_FACILITY,PENDING
+helsinki,overture_places,overture_places:c56c275f-6a0c-4036-961d-c24d3330fce4,Punanotkonkatu,osm:way/123899996,Punanotkonkatu,AMBIGUOUS,7.17,HISTORICAL_SITE,NAMED_ROAD,PENDING
+helsinki,overture_places,overture_places:0c153662-d743-40b0-a6e8-624b7c98860e,Sielun Solina,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+helsinki,overture_places,overture_places:c785e4b7-5ef7-41f9-9b15-700e80f3462b,Keimola Motor Stadium,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+helsinki,overture_places,overture_places:9e8a4d3c-98ab-4302-9355-74ffcc69e13a,Arctic Divers Dive Center,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+helsinki,overture_base,overture_base:97e4aaae-d11b-371b-8abe-1ebac0dd61e0,Vartiosaari,osm:way/31349118,Vartiosaari,PROBABLE_MATCH,0.0,ISLAND,ISLAND,PENDING
+helsinki,overture_base,overture_base:5e751f75-559c-3080-83bb-14ddffcf8046,Småholm,osm:way/22882179,Småholm,PROBABLE_MATCH,0.0,ISLAND,ISLAND,PENDING
+helsinki,overture_base,overture_base:e548ddd3-27a5-334a-93e2-d650dc6cad9c,Longinoja,osm:way/50641782,Longinoja,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+helsinki,overture_base,overture_base:5a220fcc-c0b5-3d44-8234-3b9354af096e,Paltsin pooli,osm:way/30595338,,AMBIGUOUS,11.86,SPORTS_FACILITY,SPORTS_FACILITY,PENDING
+helsinki,overture_base,overture_base:75de8f7d-6b4c-3c11-a575-c039565a4e91,Dog park,osm:way/5210672,Savelanpuisto,AMBIGUOUS,0.0,PARK,PARK,PENDING
+helsinki,overture_base,overture_base:67d6b17d-012b-3d47-8483-271601b433ab,Haaganpuro,osm:way/574990872,Haaganpuro,AMBIGUOUS,0.0,RIVER,RIVER,PENDING
+helsinki,overture_base,overture_base:9440eee0-89d1-36b6-a52d-68ad033d5eb4,Pihkapuiston lasten kahluuallas,,,UNMATCHED_CANDIDATE,,LAKE,,PENDING
+helsinki,overture_transportation,overture_transportation:4bc051b5-f5b3-44c5-b940-aa9ba1777757,Maitikkakuja,osm:way/4644464,Maitikkakuja,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+helsinki,overture_transportation,overture_transportation:d5faa303-cd3f-45f3-9752-3e957b05c113,Kalmistonkaari,osm:way/283589292,Kalmistonkaari,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+helsinki,overture_transportation,overture_transportation:cfec48d5-da7d-489e-b5a1-1d7a965a59d2,Talonpojantie,osm:way/4260085,Talonpojantie,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+helsinki,overture_transportation,overture_transportation:b13c27eb-7d01-4424-8a30-ce278888ffbb,Kirkkoranta,osm:way/383267853,Kirkkoranta,AMBIGUOUS,13.66,NAMED_ROAD,PARK,PENDING
+helsinki,overture_transportation,overture_transportation:d3d4a64e-0368-4d3e-b070-9adbdfbbd680,Tikkurilantie,osm:way/34693049,Tikkurilantie,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+helsinki,overture_transportation,overture_transportation:5a580634-c6d6-4ece-b54b-ebbef7f84a88,Neptunuksentie,osm:way/900366772,Neptunuksentie,AMBIGUOUS,292.33,NAMED_ROAD,NAMED_ROAD,PENDING
+helsinki,geonames,geonames:10097286,Salmisaari,osm:way/88603796,Salmisaari,PROBABLE_MATCH,0.0,ISLAND,ISLAND,PENDING
+helsinki,geonames,geonames:10075568,Björkholmen,osm:relation/5703705,Koivusaari,PROBABLE_MATCH,0.0,ISLAND,ISLAND,PENDING
+helsinki,geonames,geonames:12669036,Smedsbacka,osm:node/655363899,Sepänmäki,PROBABLE_MATCH,212.37,SETTLEMENT,SETTLEMENT,PENDING
+helsinki,geonames,geonames:7646338,Ala-Tikkurila,osm:node/10154747633,Ala-Tikkurila,AMBIGUOUS,365.84,SETTLEMENT,SETTLEMENT,PENDING
+helsinki,geonames,geonames:12599580,Keinumäki,osm:node/10886104701,Keinumäki,AMBIGUOUS,218.5,MOUNTAIN,SETTLEMENT,PENDING
+helsinki,geonames,geonames:643032,Pakila,osm:relation/189626,Pakila,AMBIGUOUS,0.0,SETTLEMENT,ADMINISTRATIVE_AREA,PENDING
+helsinki,geonames,geonames:12747032,East Helsinki,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+helsinki,geonames,geonames:12588899,Pyhän Stefanoksen Kappeli,,,UNMATCHED_CANDIDATE,,RELIGIOUS_SITE,,PENDING
+helsinki,geonames,geonames:798421,Iso Huopalahti,,,UNMATCHED_CANDIDATE,,LAKE,,PENDING
+new_york,overture_places,overture_places:c172b90f-a203-4d64-a977-dec408f05426,Sedgwick Playground,osm:way/1109088035,Sedgwick Playground,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+new_york,overture_places,overture_places:f22e731f-fc1f-4bab-ae4b-79131b2b3eec,Federal Hall National Memorial,osm:way/109337830,Federal Hall National Memorial,PROBABLE_MATCH,0.0,HISTORICAL_SITE,HISTORICAL_SITE,PENDING
+new_york,overture_places,overture_places:8e1f05de-1185-493c-b895-9578cca01289,Sutton East Tennis Club,osm:node/2629371851,Sutton East Tennis Club,PROBABLE_MATCH,13.1,SPORTS_FACILITY,SPORTS_FACILITY,PENDING
+new_york,overture_places,overture_places:85601bad-7ecc-405a-8f88-4d3c0021261d,Prospect Park Dog Run,osm:relation/9760157,Prospect Park,AMBIGUOUS,0.0,PARK,PARK,PENDING
+new_york,overture_places,overture_places:d7a6e6a2-9e70-462a-99cb-051113918187,Betsy Head Park,osm:relation/14747525,Betsy Head Park,AMBIGUOUS,406.7,PARK,PARK,PENDING
+new_york,overture_places,overture_places:bc4ebaec-de1a-4469-be1a-6419d1e8007a,Bringing Back Pentecost Outreach Ministry,osm:node/12360441508,The Solution Center,AMBIGUOUS,14.35,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+new_york,overture_places,overture_places:e7e13560-3fac-427d-90f1-f234b8e9042a,Equinox Orchard Street,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+new_york,overture_places,overture_places:341644dd-529b-41e8-8e2b-f56c7072e9fe,Liberty Crescent Gymnastics,,,UNMATCHED_CANDIDATE,,SPORTS_FACILITY,,PENDING
+new_york,overture_places,overture_places:657dd3c9-8ec5-4cfd-9402-caf597b69c42,Evangelical Church Efrata,,,UNMATCHED_CANDIDATE,,RELIGIOUS_SITE,,PENDING
+new_york,overture_base,overture_base:5a75ee8a-9d7e-3fbe-800f-568b8b4dff63,Verizon Plaza,osm:way/218327131,Verizon Plaza,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+new_york,overture_base,overture_base:d2fa0b41-360f-3ec2-8bfc-074ccbe68a43,Yankee Stadium,osm:way/24801630,Yankee Stadium,PROBABLE_MATCH,0.0,SPORTS_FACILITY,SPORTS_FACILITY,PENDING
+new_york,overture_base,overture_base:e21f28d8-14cd-3475-96db-1dfb32e33549,Zuccotti Park,osm:way/25026338,Zuccotti Park,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+new_york,overture_base,overture_base:0f4c3019-1efe-3422-9209-7ef5a1efbe2c,Upper New York Bay,osm:way/459202666,Hudson River,AMBIGUOUS,0.0,RIVER,RIVER,PENDING
+new_york,geonames,geonames:5113505,Congregation Shaare Zedek,osm:node/357608326,Congregation Shaare Zedek,PROBABLE_MATCH,0.23,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+new_york,geonames,geonames:6337323,Church of the Ascension,osm:way/250072645,Church of the Ascension,PROBABLE_MATCH,36.99,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+new_york,geonames,geonames:6338900,Kingsbridge Evangelical Lutheran Church,osm:node/357611879,Kingsbridge Evangelical Lutheran Church,PROBABLE_MATCH,24.37,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+new_york,geonames,geonames:5135888,Saint Pauls Reformed Church (historical),osm:node/357609143,Iglesia Evangelica Metodista,AMBIGUOUS,2.71,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+new_york,geonames,geonames:6338955,Saint Margaret Mary Roman Catholic Church,osm:way/276140812,Saint Margaret Mary Catholic Church,AMBIGUOUS,0.0,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+new_york,geonames,geonames:6337239,Greek Orthodox Archdiocesan Cathedral of the Holy Trinity,osm:way/266874645,Cathedral of the Holy Trinity,AMBIGUOUS,0.0,RELIGIOUS_SITE,RELIGIOUS_SITE,PENDING
+new_york,geonames,geonames:6337158,Iglesia Luterana Sion,,,UNMATCHED_CANDIDATE,,RELIGIOUS_SITE,,PENDING
+new_york,geonames,geonames:7119371,First Free Congregational Church (historical),,,UNMATCHED_CANDIDATE,,RELIGIOUS_SITE,,PENDING
+new_york,geonames,geonames:5110268,Bronxdale,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+chengdu,overture_places,overture_places:608aefc2-f36d-4cb9-bfd7-6f8a54bbcebb,凤凰山公园,osm:way/492007818,凤凰山公园,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+chengdu,overture_places,overture_places:613f0362-d0b5-48a8-bd1c-bdd674132ca4,惠陵,osm:relation/17553101,惠陵,PROBABLE_MATCH,83.42,HISTORICAL_SITE,HISTORICAL_SITE,PENDING
+chengdu,overture_places,overture_places:3d111f82-3888-468a-a3d9-63d1082110d7,锦城公园,osm:way/241998373,锦城公园,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+chengdu,overture_places,overture_places:134f71f9-b827-4658-8dc6-d8992b3ff7ba,文化公園﹣蜀風雅韻,osm:relation/18440093,成都市文化公园,AMBIGUOUS,0.0,PARK,PARK,PENDING
+chengdu,overture_places,overture_places:c79e8f72-81d3-43af-80a2-3381104b9583,铁像寺水街,osm:way/958215077,铁像寺水街,AMBIGUOUS,32.4,HISTORICAL_SITE,OTHER,PENDING
+chengdu,overture_places,overture_places:8f50f0cf-2d01-4e3a-89f3-040daa4bc349,思蜀园,osm:way/653498859,,AMBIGUOUS,13.08,PARK,PARK,PENDING
+chengdu,overture_places,overture_places:b4ca8a00-47aa-4def-8a8a-0e036cc3c663,Église catholique de Dengchigou,,,UNMATCHED_CANDIDATE,,RELIGIOUS_SITE,,PENDING
+chengdu,overture_places,overture_places:ad269fdb-d845-4bf0-b4b0-549880290669,Paradise Island Waterpark,,,UNMATCHED_CANDIDATE,,PARK,,PENDING
+chengdu,overture_places,overture_places:686e3c21-5fd9-4eb8-8383-ddc87b88d215,Beijunping,,,UNMATCHED_CANDIDATE,,HISTORICAL_SITE,,PENDING
+chengdu,overture_base,overture_base:6e906c56-054d-35ed-821f-202673759bec,坪桥河,osm:way/814164387,坪桥河,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+chengdu,overture_base,overture_base:613d0b65-b0e6-3647-8cce-cab0f0fcc77d,杨柳河,osm:way/967124042,杨柳河,PROBABLE_MATCH,0.0,RIVER,RIVER,PENDING
+chengdu,overture_base,overture_base:97179f21-a421-32bc-b019-a1ff26f486cd,栏杆堰滨河公园,osm:way/842351267,栏杆堰滨河公园,PROBABLE_MATCH,0.0,PARK,PARK,PENDING
+chengdu,overture_base,overture_base:99ba79f9-82e5-3b80-9401-3a5e355b47f9,绛溪河,osm:way/157889061,绛溪河,AMBIGUOUS,0.0,RIVER,RIVER,PENDING
+chengdu,overture_base,overture_base:37867524-a20a-3064-91cd-eabd6c4b0ac3,大熊猫国家公园,,,UNMATCHED_CANDIDATE,,NATURE_RESERVE|PARK,,PENDING
+chengdu,overture_transportation,overture_transportation:2ef48ccd-a9b9-49ea-97bd-f1947bfea7dd,港通北三路,osm:way/461777241,港通北三路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+chengdu,overture_transportation,overture_transportation:9eb21185-6287-4f16-99f1-84b42fd5e7e5,经开区南六路,osm:way/181531474,经开区南六路,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+chengdu,overture_transportation,overture_transportation:f6652381-ff8a-4534-b827-d700700aa2b6,新乐南街,osm:way/475875826,新乐南街,PROBABLE_MATCH,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+chengdu,overture_transportation,overture_transportation:6089504f-44f2-4f6f-8883-f03d83fbf4ad,正公路,osm:way/587191962,正公路,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+chengdu,overture_transportation,overture_transportation:5ed3ee73-1762-4eb6-ac72-47544fd5d735,2nd Ring Road dong 3rd Section,osm:way/459165537,双福二路,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+chengdu,overture_transportation,overture_transportation:476da6b0-2c37-4dbf-b9a9-1a1027419f1b,滨河路中段,osm:way/1309286349,鹤翔大道,AMBIGUOUS,0.0,NAMED_ROAD,NAMED_ROAD,PENDING
+chengdu,overture_transportation,overture_transportation:ee12dbf2-7c2d-4f8a-823b-d147b83b65ea,Hubai Road,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+chengdu,overture_transportation,overture_transportation:118158ec-55a9-48c5-84f6-ebdb2acdd3db,滨河路中段,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+chengdu,overture_transportation,overture_transportation:2539d8a6-9c3b-4c15-8a2b-adbcab5845fc,金简黄快速通道,,,UNMATCHED_CANDIDATE,,NAMED_ROAD,,PENDING
+chengdu,geonames,geonames:6975104,Ganbatu,osm:node/5211923003,干坝土,PROBABLE_MATCH,0.22,SETTLEMENT,SETTLEMENT,PENDING
+chengdu,geonames,geonames:1786390,Yong’an,osm:node/4776809936,永安镇,PROBABLE_MATCH,97.7,SETTLEMENT,SETTLEMENT,PENDING
+chengdu,geonames,geonames:10196275,Zhoulin,osm:node/5210686146,周林,PROBABLE_MATCH,0.0,SETTLEMENT,SETTLEMENT,PENDING
+chengdu,geonames,geonames:9628719,Xinping,osm:relation/2791692,新津区,AMBIGUOUS,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+chengdu,geonames,geonames:9632071,Beijunping,osm:relation/2110264,成都市,AMBIGUOUS,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+chengdu,geonames,geonames:9628493,Sancha,osm:relation/2110264,成都市,AMBIGUOUS,0.0,ADMINISTRATIVE_AREA,ADMINISTRATIVE_AREA,PENDING
+chengdu,geonames,geonames:6959081,Niuwangmiao,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+chengdu,geonames,geonames:1792971,Tianhuizhen,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING
+chengdu,geonames,geonames:10196696,Qingshi,,,UNMATCHED_CANDIDATE,,SETTLEMENT,,PENDING

@@ -1,0 +1,4 @@
+# Preserve standard CSV CRLF bytes and downloaded third-party assets.
+# Their checksums must not change with checkout line-ending settings.
+reports/*.csv -text whitespace=cr-at-eol
+visualization/vendor/* -text whitespace=cr-at-eol

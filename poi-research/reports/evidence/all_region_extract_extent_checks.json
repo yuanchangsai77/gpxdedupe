@@ -1,0 +1,92 @@
+[
+  {
+    "region": "chengdu",
+    "extent_file": "sichuan.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:47.640095+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "shenzhen",
+    "extent_file": "guangdong.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:45.329869+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "shenzhen_bay",
+    "extent_file": "guangdong.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:45.329869+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "dasha",
+    "extent_file": "guangdong.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:45.329869+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "wutong",
+    "extent_file": "guangdong.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:45.329869+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "mengding",
+    "extent_file": "sichuan.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:47.640095+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "west_sichuan",
+    "extent_file": "sichuan.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:47.640095+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "new_york",
+    "extent_file": "new-york.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": false,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:35:29.394163+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "alps",
+    "extent_file": "rhone-alpes.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": false,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-04T10:01:12.911354+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  },
+  {
+    "region": "helsinki",
+    "extent_file": "finland.geojson",
+    "current_mask_outside_km2": 0.0,
+    "covers": true,
+    "passes_area_tolerance_1m2": true,
+    "extent_file_mtime_utc": "2026-12-07T02:39:49.805319+00:00",
+    "caveat": "retrieval-day extent; PBF source timestamp is recorded separately; not authoritative administrative boundary"
+  }
+]

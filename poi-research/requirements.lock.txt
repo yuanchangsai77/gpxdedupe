@@ -1,0 +1,12 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+duckdb==2.0.1
+idna==3.21
+numpy==2.4.6
+osmium==4.3.2
+pyarrow==26.0.1
+pyproj==3.7.2
+pyyaml==6.0.4
+requests==2.34.2
+shapely==2.2.0
+urllib3==2.8.0

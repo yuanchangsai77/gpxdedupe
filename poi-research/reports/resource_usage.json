@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-09T01:47:47.709436+00:00",
+  "source_snapshot_date": "2026-12-04 initial acquisition; Chengdu Overture acquired 2026-12-08 at same pinned release; OSM data timestamp 2026-12-03T23:00:51Z; Overture 2026-11-18.0",
+  "manifest_successful_unique_files": 77,
+  "manifest_downloaded_bytes_unique": 2236712404,
+  "overture_range_network_bytes_logged": 1443682824,
+  "overture_regional_query_status": {
+    "OK": 58,
+    "FAILED": 2
+  },
+  "overture_global_selected_types": [
+    {
+      "type": "place",
+      "files": 16,
+      "records": 90295748,
+      "compressed_bytes": 12045633732
+    },
+    {
+      "type": "land",
+      "files": 64,
+      "records": 77516732,
+      "compressed_bytes": 30907473291
+    },
+    {
+      "type": "land_use",
+      "files": 32,
+      "records": 56848786,
+      "compressed_bytes": 19060985911
+    },
+    {
+      "type": "water",
+      "files": 32,
+      "records": 67137224,
+      "compressed_bytes": 28966589841
+    },
+    {
+      "type": "infrastructure",
+      "files": 16,
+      "records": 160422524,
+      "compressed_bytes": 14110826792
+    },
+    {
+      "type": "segment",
+      "files": 128,
+      "records": 354631439,
+      "compressed_bytes": 72770647616
+    }
+  ],
+  "geonames_downloaded_country_records": 4138657,
+  "geonames_country_compressed_bytes": 131671171,
+  "geonames_country_uncompressed_bytes": 560175598,
+  "memory_peak": "UNKNOWN_NOT_INSTRUMENTED_FOR_INITIAL_RUNS",
+  "cpu_seconds": "UNKNOWN_NOT_INSTRUMENTED",
+  "paid_cloud_compute_calls": 0,
+  "osm_parse_wall_seconds_sum": 3379.27,
+  "overture_query_wall_seconds_sum": 2714.54,
+  "overlapping_region_source_record_note": "regional records overlap and are not independent entities",
+  "data/raw_bytes": 4044286640,
+  "data/normalized_bytes": 6540193176,
+  "visualization_bytes": 1004427701
+}

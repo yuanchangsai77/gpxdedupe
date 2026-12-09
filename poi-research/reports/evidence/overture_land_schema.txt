@@ -1,0 +1,52 @@
+id: string
+names: struct<primary: string, common: map<string, string ('common')>, rules: list<element: struct<variant: (... 159 chars omitted)
+  child 0, primary: string
+  child 1, common: map<string, string ('common')>
+      child 0, common: struct<key: string not null, value: string> not null
+          child 0, key: string not null
+          child 1, value: string
+  child 2, rules: list<element: struct<variant: string, language: string, perspectives: struct<mode: string, countries (... 87 chars omitted)
+      child 0, element: struct<variant: string, language: string, perspectives: struct<mode: string, countries: list<element (... 72 chars omitted)
+          child 0, variant: string
+          child 1, language: string
+          child 2, perspectives: struct<mode: string, countries: list<element: string>>
+              child 0, mode: string
+              child 1, countries: list<element: string>
+                  child 0, element: string
+          child 3, value: string
+          child 4, between: list<element: double>
+              child 0, element: double
+          child 5, side: string
+subtype: string
+class: string
+sources: list<element: struct<property: string, dataset: string, license: string, record_id: string, update_t (... 118 chars omitted)
+  child 0, element: struct<property: string, dataset: string, license: string, record_id: string, update_time: string, c (... 103 chars omitted)
+      child 0, property: string
+      child 1, dataset: string
+      child 2, license: string
+      child 3, record_id: string
+      child 4, update_time: string
+      child 5, confidence: double
+      child 6, between: list<element: double>
+          child 0, element: double
+      child 7, provider: string
+      child 8, resource: string
+      child 9, version: string
+source_tags: map<string, string ('source_tags')>
+  child 0, source_tags: struct<key: string not null, value: string> not null
+      child 0, key: string not null
+      child 1, value: string
+level: int32
+wikidata: string
+surface: string
+elevation: int32
+geometry: binary
+version: int32
+bbox: struct<xmin: double, xmax: double, ymin: double, ymax: double>
+  child 0, xmin: double
+  child 1, xmax: double
+  child 2, ymin: double
+  child 3, ymax: double
+-- schema metadata --
+geo: '{"version": "1.1.0", "primary_column": "geometry", "columns": {"geo' + 316
+schema_versions: '{"overture-schema-system": "2.0.0.post4+main.2dfad8b", ' + 54

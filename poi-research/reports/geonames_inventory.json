@@ -1,0 +1,68 @@
+{
+  "fields": [
+    "geonameid",
+    "name",
+    "asciiname",
+    "alternatenames",
+    "latitude",
+    "longitude",
+    "feature_class",
+    "feature_code",
+    "country_code",
+    "cc2",
+    "admin1_code",
+    "admin2_code",
+    "admin3_code",
+    "admin4_code",
+    "population",
+    "elevation",
+    "dem",
+    "timezone",
+    "modification_date"
+  ],
+  "countries": [
+    {
+      "country": "CH",
+      "records": 82456,
+      "invalid_rows_or_coordinates": 0,
+      "compressed_bytes": 2702271,
+      "uncompressed_bytes": 10706945
+    },
+    {
+      "country": "CN",
+      "records": 962855,
+      "invalid_rows_or_coordinates": 0,
+      "compressed_bytes": 32233795,
+      "uncompressed_bytes": 132263916
+    },
+    {
+      "country": "FI",
+      "records": 552798,
+      "invalid_rows_or_coordinates": 0,
+      "compressed_bytes": 13940604,
+      "uncompressed_bytes": 68524323
+    },
+    {
+      "country": "FR",
+      "records": 175001,
+      "invalid_rows_or_coordinates": 0,
+      "compressed_bytes": 7312597,
+      "uncompressed_bytes": 25438344
+    },
+    {
+      "country": "IT",
+      "records": 124057,
+      "invalid_rows_or_coordinates": 0,
+      "compressed_bytes": 4369852,
+      "uncompressed_bytes": 15978423
+    },
+    {
+      "country": "US",
+      "records": 2241490,
+      "invalid_rows_or_coordinates": 0,
+      "compressed_bytes": 71112052,
+      "uncompressed_bytes": 307263647
+    }
+  ],
+  "alternate_names_language_labels": "UNKNOWN: main dump aliases have no language code; separate alternateNamesV2 required"
+}

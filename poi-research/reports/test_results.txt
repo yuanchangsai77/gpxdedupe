@@ -1,0 +1,59 @@
+test_missing_country_does_not_become_verified_empty_region (test_ingestion.MissingDataTests.test_missing_country_does_not_become_verified_empty_region) ... GEONAMES_UNAVAILABLE helsinki missing countries FI; existing normalized cache, if any, retained
+[]
+ok
+test_candidate_partitions (test_reports.ReportIntegrity.test_candidate_partitions) ... /mnt/d/7281/workspace/gpxdedupe/poi-research/tests/test_reports.py:5: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/d/7281/workspace/gpxdedupe/poi-research/reports/incremental_coverage_vs_osm.csv' mode='r' encoding='UTF-8'>
+  def rows(name):return list(csv.DictReader((ROOT/'reports'/name).open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_effective_not_above_records (test_reports.ReportIntegrity.test_effective_not_above_records) ... /mnt/d/7281/workspace/gpxdedupe/poi-research/tests/test_reports.py:5: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/d/7281/workspace/gpxdedupe/poi-research/reports/regional_coverage.csv' mode='r' encoding='UTF-8'>
+  def rows(name):return list(csv.DictReader((ROOT/'reports'/name).open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_manifest_is_valid_and_pinned (test_reports.ReportIntegrity.test_manifest_is_valid_and_pinned) ... ok
+test_nine_regions_six_sources (test_reports.ReportIntegrity.test_nine_regions_six_sources) ... ok
+test_no_claimed_confirmed_novelty (test_reports.ReportIntegrity.test_no_claimed_confirmed_novelty) ... ok
+test_overlap_matrix_has_all_pairs (test_reports.ReportIntegrity.test_overlap_matrix_has_all_pairs) ... /mnt/d/7281/workspace/gpxdedupe/poi-research/tests/test_reports.py:5: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/d/7281/workspace/gpxdedupe/poi-research/reports/source_overlap.csv' mode='r' encoding='UTF-8'>
+  def rows(name):return list(csv.DictReader((ROOT/'reports'/name).open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_research_masks_stay_in_download_extents (test_reports.ReportIntegrity.test_research_masks_stay_in_download_extents) ... ok
+test_same_area_per_region (test_reports.ReportIntegrity.test_same_area_per_region) ... ok
+test_unknown_is_not_zero (test_reports.ReportIntegrity.test_unknown_is_not_zero) ... ok
+test_every_selected_route_preserved_and_business_ids_match (test_route_delivery.RouteDelivery.test_every_selected_route_preserved_and_business_ids_match) ... ok
+test_metrics_cannot_exceed_route_length (test_route_delivery.RouteDelivery.test_metrics_cannot_exceed_route_length) ... ok
+test_no_positive_point_relations_or_unsupported_rebuilt_claim (test_route_delivery.RouteDelivery.test_no_positive_point_relations_or_unsupported_rebuilt_claim) ... ok
+test_outside_is_unknown_not_no_places (test_route_delivery.RouteDelivery.test_outside_is_unknown_not_no_places) ... ok
+test_overview_index_consistent_with_relationships (test_route_delivery.RouteDelivery.test_overview_index_consistent_with_relationships) ... ok
+test_source_file_digest_is_unchanged (test_route_delivery.RouteDelivery.test_source_file_digest_is_unchanged) ... ok
+test_aligned_greenway (test_route_relations.RouteRelations.test_aligned_greenway) ... ok
+test_boundary_riding_is_not_activity_inside (test_route_relations.RouteRelations.test_boundary_riding_is_not_activity_inside) ... ok
+test_brief_crossing_is_passage_not_main (test_route_relations.RouteRelations.test_brief_crossing_is_passage_not_main) ... ok
+test_fragments_do_not_accumulate_into_continuous_run (test_route_relations.RouteRelations.test_fragments_do_not_accumulate_into_continuous_run) ... ok
+test_hole_is_not_park (test_route_relations.RouteRelations.test_hole_is_not_park) ... ok
+test_internal_part_end_not_route_endpoint (test_route_relations.RouteRelations.test_internal_part_end_not_route_endpoint) ... ok
+test_large_original_gap_cannot_prove_crossing (test_route_relations.RouteRelations.test_large_original_gap_cannot_prove_crossing) ... ok
+test_near_park_is_not_inside (test_route_relations.RouteRelations.test_near_park_is_not_inside) ... ok
+test_near_point_never_proves_passage (test_route_relations.RouteRelations.test_near_point_never_proves_passage) ... ok
+test_park_is_main_and_endpoints_inside (test_route_relations.RouteRelations.test_park_is_main_and_endpoints_inside) ... ok
+test_rebuilt_without_original_support_is_not_confirmed (test_route_relations.RouteRelations.test_rebuilt_without_original_support_is_not_confirmed) ... ok
+test_transverse_line_crossing_not_along_greenway (test_route_relations.RouteRelations.test_transverse_line_crossing_not_along_greenway) ... ok
+test_closed_excluded (test_semantics.SemanticsTests.test_closed_excluded) ... ok
+test_name_and_category_and_distance (test_semantics.SemanticsTests.test_name_and_category_and_distance) ... /mnt/d/7281/workspace/gpxdedupe/poi-research/scripts/compare/coverage.py:43: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  gg=[transform(proj,shape(x['geometry'])) for x in base];tree=STRtree(gg) if gg else None;nn=[names(x) for x in base];byid={x['entity_id']:i for i,x in enumerate(base)}
+/mnt/d/7281/workspace/gpxdedupe/poi-research/scripts/compare/coverage.py:48: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  g=transform(proj,shape(e['geometry']));en=names(e);out=[]
+ok
+test_names_required (test_semantics.SemanticsTests.test_names_required) ... ok
+test_new_overture_taxonomy (test_semantics.SemanticsTests.test_new_overture_taxonomy) ... ok
+test_no_buffer_as_geometry (test_semantics.SemanticsTests.test_no_buffer_as_geometry) ... ok
+test_non_lake_water_not_lake (test_semantics.SemanticsTests.test_non_lake_water_not_lake) ... ok
+test_one_to_many (test_semantics.SemanticsTests.test_one_to_many) ... ok
+test_retail_excluded (test_semantics.SemanticsTests.test_retail_excluded) ... ok
+test_same_coordinate_different_name_is_ambiguous (test_semantics.SemanticsTests.test_same_coordinate_different_name_is_ambiguous) ... ok
+test_same_name_far_is_not_duplicate (test_semantics.SemanticsTests.test_same_name_far_is_not_duplicate) ... ok
+test_stable_osm_upstream_identity (test_semantics.SemanticsTests.test_stable_osm_upstream_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 4.828s
+
+OK

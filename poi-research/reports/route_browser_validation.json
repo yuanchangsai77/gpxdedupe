@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "tested_at": "2026-12-09T06:40:44.031449+00:00",
+  "checks": [
+    "default Chengdu",
+    "3275 selected routes",
+    "original/outside filter 367",
+    "main-place filter",
+    "full selected geometry and source evidence",
+    "place highlight",
+    "POI toggle",
+    "search no results",
+    "cross-region isolation"
+  ],
+  "page_errors": [],
+  "external_requests": []
+}

@@ -1,0 +1,17 @@
+qid,status,version,modified,label_languages,alias_languages,aliases,zh_label,en_label,has_P31,has_P131,has_P361,has_P625,has_P1566_geonames_id,license,selection_bias
+Q108030693,OK,2088481386,2024-02-27T07:50:17Z,3,2,4,安觉寺,Anjue Monastery,True,True,False,True,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q11153009,OK,2571293773,2026-11-18T05:34:50Z,5,0,0,深圳国际园林花卉博览园,Shenzhen International Garden and Flower Expo Park,True,True,False,True,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q14040776,OK,2523451155,2026-07-27T14:23:50Z,16,0,0,飞仙关镇,Feixianguan Town,True,True,False,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q1537157,OK,2540777618,2026-09-06T02:00:35Z,37,11,20,贡嘎山,Mount Gongga,True,True,False,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q15922841,OK,2316054134,2025-02-24T04:09:04Z,3,0,0,葉定仕故居,Residence of Ip Ting-zi,True,True,False,True,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q20091933,OK,2330650843,2025-03-26T12:24:40Z,2,0,0,,Lai Pek Shan,True,False,False,False,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q2075041,OK,2575225976,2026-11-26T19:08:16Z,17,0,0,馬鞍山,Ma On Shan,True,True,False,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q2302764,OK,2564942760,2026-11-05T07:12:26Z,22,5,5,世界之窗,Window of the World,True,True,True,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q3271638,OK,2547963137,2026-09-20T16:38:56Z,16,2,2,深圳湾体育中心,Shenzhen Bay Sports Center,True,True,False,True,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q3493681,OK,2463452838,2026-02-14T17:04:01Z,11,2,4,錦繡中華民俗村,Splendid China Folk Village,True,True,True,True,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q38358442,OK,2070570560,2024-02-06T20:51:45Z,3,0,0,萬德苑,Man Tak Yuen,True,True,False,True,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q3972334,OK,2570313314,2026-11-16T11:27:57Z,10,2,3,鎖羅盆,So Lo Pun,True,True,False,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q5135790,OK,2435498107,2025-11-29T07:59:21Z,7,1,3,九龍坑山,Cloudy Hill,True,True,False,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q5942550,OK,1733039481,2022-09-20T18:03:44Z,3,1,1,紅花寨,Hung Fa Chai,True,True,False,True,False,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q6920667,OK,2576081752,2026-11-29T14:30:58Z,11,1,1,二郎山,Mount Erlang,True,True,False,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate
+Q7352200,OK,2575247257,2026-11-26T20:29:01Z,8,3,7,紅花嶺,Robin's Nest,True,True,False,True,True,CC0,OSM-linked sample; no independent new-place or regional recall estimate

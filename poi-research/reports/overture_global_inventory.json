@@ -1,0 +1,38 @@
+[
+  {
+    "type": "place",
+    "files": 16,
+    "records": 90295748,
+    "compressed_bytes": 12045633732
+  },
+  {
+    "type": "land",
+    "files": 64,
+    "records": 77516732,
+    "compressed_bytes": 30907473291
+  },
+  {
+    "type": "land_use",
+    "files": 32,
+    "records": 56848786,
+    "compressed_bytes": 19060985911
+  },
+  {
+    "type": "water",
+    "files": 32,
+    "records": 67137224,
+    "compressed_bytes": 28966589841
+  },
+  {
+    "type": "infrastructure",
+    "files": 16,
+    "records": 160422524,
+    "compressed_bytes": 14110826792
+  },
+  {
+    "type": "segment",
+    "files": 128,
+    "records": 354631439,
+    "compressed_bytes": 72770647616
+  }
+]

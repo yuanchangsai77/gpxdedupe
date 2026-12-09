@@ -1,0 +1,8 @@
+[project]
+name = "poi-research"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["numpy", "duckdb", "pyarrow", "shapely", "pyproj", "pyyaml", "requests", "osmium"]
+
+[project.optional-dependencies]
+validation = ["playwright"]

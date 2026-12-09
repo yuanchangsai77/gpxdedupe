@@ -1,0 +1,7 @@
+{
+  "checked_at": "2026-12-07",
+  "extent_source": "https://download.geofabrik.de/north-america/us/new-york.geojson",
+  "contains_entire_research_bbox": false,
+  "outside_area_km2": 124.34232046342447,
+  "caveat": "downloaded extent is current; original PBF snapshot 2026-12-04"
+}

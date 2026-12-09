@@ -1,0 +1,308 @@
+{
+  "categories": [
+    "PARK",
+    "SCENIC_AREA",
+    "NATURE_RESERVE",
+    "FOREST",
+    "MOUNTAIN",
+    "PEAK",
+    "VALLEY",
+    "LAKE",
+    "RIVER",
+    "BEACH",
+    "ISLAND",
+    "WATERFALL",
+    "GREENWAY",
+    "TRAIL",
+    "NAMED_ROAD",
+    "VIEWPOINT",
+    "TRAILHEAD",
+    "LANDMARK",
+    "HISTORICAL_SITE",
+    "RELIGIOUS_SITE",
+    "SPORTS_FACILITY",
+    "TOURIST_CENTER",
+    "SETTLEMENT",
+    "ADMINISTRATIVE_AREA",
+    "OTHER"
+  ],
+  "version": "v1",
+  "effective_definition": "nonempty primary name AND valid geometry AND mapped category != OTHER AND not permanently_closed; rule-selected candidates, not verified real entities",
+  "core_outdoor_excludes": [
+    "OTHER",
+    "NAMED_ROAD",
+    "SETTLEMENT",
+    "ADMINISTRATIVE_AREA"
+  ],
+  "osm_rules": "scripts/normalize/common.py::osm_categories; explicit tag-based rules",
+  "overture_exact_taxonomy_keys": {
+    "park": [
+      "PARK"
+    ],
+    "national_park": [
+      "PARK",
+      "NATURE_RESERVE"
+    ],
+    "nature_reserve": [
+      "NATURE_RESERVE"
+    ],
+    "forest": [
+      "FOREST"
+    ],
+    "wood": [
+      "FOREST"
+    ],
+    "mountain": [
+      "MOUNTAIN"
+    ],
+    "mountain_range": [
+      "MOUNTAIN"
+    ],
+    "peak": [
+      "PEAK"
+    ],
+    "valley": [
+      "VALLEY"
+    ],
+    "lake": [
+      "LAKE"
+    ],
+    "reservoir": [
+      "LAKE"
+    ],
+    "river": [
+      "RIVER"
+    ],
+    "stream": [
+      "RIVER"
+    ],
+    "beach": [
+      "BEACH"
+    ],
+    "island": [
+      "ISLAND"
+    ],
+    "islet": [
+      "ISLAND"
+    ],
+    "waterfall": [
+      "WATERFALL"
+    ],
+    "trail": [
+      "TRAIL"
+    ],
+    "hiking_trail": [
+      "TRAIL"
+    ],
+    "trail_head": [
+      "TRAILHEAD"
+    ],
+    "trailhead": [
+      "TRAILHEAD"
+    ],
+    "scenic_lookout": [
+      "VIEWPOINT"
+    ],
+    "viewpoint": [
+      "VIEWPOINT"
+    ],
+    "scenic_area": [
+      "SCENIC_AREA"
+    ],
+    "tourist_attraction": [
+      "LANDMARK"
+    ],
+    "landmark": [
+      "LANDMARK"
+    ],
+    "monument": [
+      "HISTORICAL_SITE"
+    ],
+    "historic_site": [
+      "HISTORICAL_SITE"
+    ],
+    "historical_landmark": [
+      "HISTORICAL_SITE"
+    ],
+    "temple": [
+      "RELIGIOUS_SITE"
+    ],
+    "buddhist_temple": [
+      "RELIGIOUS_SITE"
+    ],
+    "church": [
+      "RELIGIOUS_SITE"
+    ],
+    "mosque": [
+      "RELIGIOUS_SITE"
+    ],
+    "place_of_worship": [
+      "RELIGIOUS_SITE"
+    ],
+    "sports_center": [
+      "SPORTS_FACILITY"
+    ],
+    "sports_centre": [
+      "SPORTS_FACILITY"
+    ],
+    "stadium": [
+      "SPORTS_FACILITY"
+    ],
+    "visitor_center": [
+      "TOURIST_CENTER"
+    ],
+    "tourist_information": [
+      "TOURIST_CENTER"
+    ],
+    "recreation_ground": [
+      "SPORTS_FACILITY"
+    ],
+    "protected_area": [
+      "NATURE_RESERVE"
+    ],
+    "hiking_area": [
+      "TRAIL"
+    ],
+    "recreation_center": [
+      "SPORTS_FACILITY"
+    ],
+    "athletic_field": [
+      "SPORTS_FACILITY"
+    ],
+    "public_beach": [
+      "BEACH"
+    ],
+    "christian_place_of_worship": [
+      "RELIGIOUS_SITE"
+    ],
+    "recreational_trail_or_path": [
+      "TRAIL"
+    ],
+    "sport_or_fitness_facility": [
+      "SPORTS_FACILITY"
+    ],
+    "sport_court": [
+      "SPORTS_FACILITY"
+    ],
+    "sport_field": [
+      "SPORTS_FACILITY"
+    ],
+    "buddhist_place_of_worship": [
+      "RELIGIOUS_SITE"
+    ],
+    "hindu_place_of_worship": [
+      "RELIGIOUS_SITE"
+    ],
+    "islamic_place_of_worship": [
+      "RELIGIOUS_SITE"
+    ],
+    "greenway": [
+      "GREENWAY"
+    ]
+  },
+  "geonames_feature_codes": {
+    "PARK": [
+      "PARK"
+    ],
+    "RESN": [
+      "NATURE_RESERVE"
+    ],
+    "RESF": [
+      "FOREST"
+    ],
+    "FRST": [
+      "FOREST"
+    ],
+    "MT": [
+      "MOUNTAIN"
+    ],
+    "MTS": [
+      "MOUNTAIN"
+    ],
+    "PK": [
+      "PEAK"
+    ],
+    "PKS": [
+      "PEAK"
+    ],
+    "HLL": [
+      "MOUNTAIN"
+    ],
+    "HLLS": [
+      "MOUNTAIN"
+    ],
+    "VAL": [
+      "VALLEY"
+    ],
+    "VALS": [
+      "VALLEY"
+    ],
+    "LK": [
+      "LAKE"
+    ],
+    "LKS": [
+      "LAKE"
+    ],
+    "RSV": [
+      "LAKE"
+    ],
+    "STM": [
+      "RIVER"
+    ],
+    "STMS": [
+      "RIVER"
+    ],
+    "BCH": [
+      "BEACH"
+    ],
+    "BCHS": [
+      "BEACH"
+    ],
+    "ISL": [
+      "ISLAND"
+    ],
+    "ISLS": [
+      "ISLAND"
+    ],
+    "FLLS": [
+      "WATERFALL"
+    ],
+    "TRL": [
+      "TRAIL"
+    ],
+    "RD": [
+      "NAMED_ROAD"
+    ],
+    "MNMT": [
+      "LANDMARK"
+    ],
+    "HSTS": [
+      "HISTORICAL_SITE"
+    ],
+    "RUIN": [
+      "HISTORICAL_SITE"
+    ],
+    "TMPL": [
+      "RELIGIOUS_SITE"
+    ],
+    "CH": [
+      "RELIGIOUS_SITE"
+    ],
+    "MSQE": [
+      "RELIGIOUS_SITE"
+    ],
+    "MSTY": [
+      "RELIGIOUS_SITE"
+    ],
+    "STDM": [
+      "SPORTS_FACILITY"
+    ],
+    "ATHF": [
+      "SPORTS_FACILITY"
+    ]
+  },
+  "multiple_categories": true,
+  "raw_categories_retained": true,
+  "denominator": "all source candidate records intersecting research bbox; selected tag-key universe for OSM; do not compare raw record totals as recall",
+  "unsupported_classification": "OTHER; no name keyword inference except named GREENWAY on actual road/path geometry"
+}

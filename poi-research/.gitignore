@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+data/raw/
+data/normalized/
+data/samples/
+*.duckdb*
+.cache/
+visualization/data_*.js
+reports/map_screenshot.png
+reports/candidate_matches.csv
+
+visualization/routes_chengdu*.js
+reports/route_label_map.png
+
+# Private per-route identifiers and review decisions stay local
+reports/route_label_coverage.csv
+reports/route_label_review_queue.csv

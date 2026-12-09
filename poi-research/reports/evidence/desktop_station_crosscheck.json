@@ -1,0 +1,357 @@
+{
+  "method": "agent desktop inspection of raw OSM records near source coordinate; not independent human field review",
+  "overture_id": "overture_places:1c654680-08fa-4384-bc44-9c1ea0cfa6d7",
+  "overture_name": "Children’s Palace Station",
+  "overture_mapped_category": "HISTORICAL_SITE",
+  "overture_coordinate": [
+    114.055,
+    22.55027778
+  ],
+  "nearby_osm_records": [
+    {
+      "entity_id": "osm:node/2750252763",
+      "name": "少年宫",
+      "names": {
+        "en": "Children's Palace",
+        "ru": "Детский дворец"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0549824,
+        22.5512873
+      ],
+      "original_category": {
+        "name": "少年宫",
+        "name:en": "Children's Palace",
+        "name:ru": "Детский дворец",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "subway": "yes",
+        "updated_at": "2024-11-01 16:29:55+00:00",
+        "osm_version": 10
+      }
+    },
+    {
+      "entity_id": "osm:node/4140845984",
+      "name": "少年宫",
+      "names": {
+        "en": "Children's Palace",
+        "ru": "Детский дворец",
+        "zh": "少年宫"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0557428,
+        22.5505539
+      ],
+      "original_category": {
+        "name": "少年宫",
+        "name:en": "Children's Palace",
+        "name:ru": "Детский дворец",
+        "name:zh": "少年宫",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "subway": "yes",
+        "updated_at": "2024-12-28 13:51:43+00:00",
+        "osm_version": 7
+      }
+    },
+    {
+      "entity_id": "osm:node/7962005206",
+      "name": "少年宫",
+      "names": {
+        "en": "Children's Palace",
+        "zh": "少年宫"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0568894,
+        22.5515936
+      ],
+      "original_category": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "少年宫",
+        "name:en": "Children's Palace",
+        "name:zh": "少年宫",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "updated_at": "2021-10-26 12:42:33+00:00",
+        "osm_version": 3
+      }
+    },
+    {
+      "entity_id": "osm:node/7962005207",
+      "name": "少年宫",
+      "names": {
+        "en": "Children's Palace",
+        "zh": "少年宫"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.056326,
+        22.5511507
+      ],
+      "original_category": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "少年宫",
+        "name:en": "Children's Palace",
+        "name:zh": "少年宫",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "updated_at": "2021-10-26 12:42:33+00:00",
+        "osm_version": 3
+      }
+    },
+    {
+      "entity_id": "osm:node/7962005333",
+      "name": "少年宫东",
+      "names": {
+        "en": "Children's Palace East",
+        "zh": "少年宫东"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0576837,
+        22.5502689
+      ],
+      "original_category": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "少年宫东",
+        "name:en": "Children's Palace East",
+        "name:zh": "少年宫东",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "updated_at": "2022-04-15 15:51:57+00:00",
+        "osm_version": 3
+      }
+    },
+    {
+      "entity_id": "osm:node/7962005334",
+      "name": "少年宫东",
+      "names": {
+        "en": "Children's Palace East",
+        "zh": "少年宫东"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0579801,
+        22.5502498
+      ],
+      "original_category": {
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "少年宫东",
+        "name:en": "Children's Palace East",
+        "name:zh": "少年宫东",
+        "public_transport": "platform",
+        "shelter": "yes",
+        "updated_at": "2022-04-15 15:51:57+00:00",
+        "osm_version": 3
+      }
+    },
+    {
+      "entity_id": "osm:node/9061784722",
+      "name": "少年宫",
+      "names": {
+        "en": "Children's Palace",
+        "ru": "Детский дворец"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0549872,
+        22.5511471
+      ],
+      "original_category": {
+        "name": "少年宫",
+        "name:en": "Children's Palace",
+        "name:ru": "Детский дворец",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "subway": "yes",
+        "updated_at": "2024-11-01 16:29:55+00:00",
+        "osm_version": 5
+      }
+    },
+    {
+      "entity_id": "osm:node/9062047153",
+      "name": "少年宫",
+      "names": {
+        "en": "Children's Palace",
+        "ru": "Детский дворец",
+        "zh": "少年宫"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0558002,
+        22.5505503
+      ],
+      "original_category": {
+        "name": "少年宫",
+        "name:en": "Children's Palace",
+        "name:ru": "Детский дворец",
+        "name:zh": "少年宫",
+        "public_transport": "stop_position",
+        "railway": "stop",
+        "subway": "yes",
+        "updated_at": "2026-05-28 10:09:53+00:00",
+        "osm_version": 5
+      }
+    },
+    {
+      "entity_id": "osm:node/9326930438",
+      "name": "少年宫‎",
+      "names": {
+        "en": "Children's Palace",
+        "ru": "Детский дворец"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0549848,
+        22.5512172
+      ],
+      "original_category": {
+        "name": "少年宫‎",
+        "name:en": "Children's Palace",
+        "name:ru": "Детский дворец",
+        "operator": "深圳地铁运营集团有限公司",
+        "public_transport": "station",
+        "railway": "station",
+        "station": "subway",
+        "subway": "yes",
+        "wikidata": "Q877016",
+        "updated_at": "2026-08-31 16:03:54+00:00",
+        "osm_version": 3
+      }
+    },
+    {
+      "entity_id": "osm:node/14137759350",
+      "name": "少年宫‎",
+      "names": {
+        "en": "Children's Palace",
+        "ru": "Детский дворец"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.0557715,
+        22.5505521
+      ],
+      "original_category": {
+        "name": "少年宫‎",
+        "name:en": "Children's Palace",
+        "name:ru": "Детский дворец",
+        "operator": "港铁轨道交通（深圳）有限公司",
+        "public_transport": "station",
+        "railway": "station",
+        "station": "subway",
+        "subway": "yes",
+        "wikidata": "Q877016",
+        "updated_at": "2026-08-31 16:03:54+00:00",
+        "osm_version": 1
+      }
+    },
+    {
+      "entity_id": "osm:way/269895570",
+      "name": "深圳市少年宫",
+      "names": {
+        "en": "Shenzhen Children's Palace",
+        "zh": "深圳市少年宫"
+      },
+      "aliases": [
+        "深圳市少儿科技馆"
+      ],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.05682715501311,
+        22.55035268672218
+      ],
+      "original_category": {
+        "addr:city": "深圳市",
+        "addr:district": "福田区",
+        "addr:housenumber": "2002",
+        "addr:postcode": "518038",
+        "addr:province": "广东省",
+        "addr:street": "福中一路",
+        "alt_name": "深圳市少儿科技馆",
+        "alt_name:en": "Shenzhen Children's Museum of Science and Technology",
+        "amenity": "arts_centre",
+        "building": "yes",
+        "email": "83513000@szcp.com",
+        "name": "深圳市少年宫",
+        "name:en": "Shenzhen Children's Palace",
+        "name:zh": "深圳市少年宫",
+        "opening_hours:url": "https://www.szcp.com/Item/2112.aspx",
+        "phone": "+86 755 8351 3099",
+        "source": "http://www.china-up.com:8080/shenzhen/showshenzhen.asp?title=%C9%EE%DB%DA%CA%D0%C9%D9%C4%EA%B9%AC%7C%B7%BD%B0%B8%D2%BB",
+        "start_date": "2004-06-01",
+        "website": "https://www.szcp.com/",
+        "wheelchair": "yes",
+        "updated_at": "2023-07-21 18:30:38+00:00",
+        "osm_version": 12
+      }
+    },
+    {
+      "entity_id": "osm:way/1018426473",
+      "name": "少年宫站",
+      "names": {
+        "en": "Children’s Palace",
+        "zh": "少年宫站"
+      },
+      "aliases": [],
+      "categories": [
+        "OTHER"
+      ],
+      "centroid": [
+        114.05528259649805,
+        22.550765433660644
+      ],
+      "original_category": {
+        "building": "train_station",
+        "building:levels": "0",
+        "building:levels:underground": "2",
+        "layer": "-1",
+        "location": "underground",
+        "name": "少年宫站",
+        "name:en": "Children’s Palace",
+        "name:zh": "少年宫站",
+        "public_transport": "station",
+        "updated_at": "2025-01-17 06:42:10+00:00",
+        "osm_version": 5
+      }
+    }
+  ]
+}

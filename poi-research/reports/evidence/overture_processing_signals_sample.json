@@ -1,0 +1,56 @@
+[
+  {
+    "id": "c02ce1c4-34b1-4e25-9457-729f5b8f01f3",
+    "name": "Wall of Honor",
+    "sources": [
+      {
+        "property": "/properties/operating_status",
+        "dataset": "Overture-signals",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "6af5ad52-c785-4d0a-9196-033d15f21142",
+        "update_time": "2026-11-03T23:28:14Z",
+        "confidence": 1.0,
+        "between": null,
+        "provider": "overture",
+        "resource": "operating_status_signal",
+        "version": "2026-11-02"
+      }
+    ]
+  },
+  {
+    "id": "e5fbe8cd-44a1-4dee-b4fc-a31953bb8693",
+    "name": "Ellis Island National Museum of Immigration",
+    "sources": [
+      {
+        "property": "/properties/operating_status",
+        "dataset": "Overture-signals",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "bcbc4284-6acf-44af-b13c-57d416be13f5",
+        "update_time": "2026-10-13T21:05:00Z",
+        "confidence": 1.0,
+        "between": null,
+        "provider": "overture",
+        "resource": "operating_status_signal",
+        "version": "2026-10-12"
+      }
+    ]
+  },
+  {
+    "id": "b2a2fbbe-feed-40b3-aecf-f26e6294db36",
+    "name": "Ellis Island Cafe",
+    "sources": [
+      {
+        "property": "/properties/operating_status",
+        "dataset": "Overture-signals",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "96d75dad-67d4-44e0-93e7-56bd0cabecf6",
+        "update_time": "2026-09-10T03:38:16Z",
+        "confidence": 1.0,
+        "between": null,
+        "provider": "overture",
+        "resource": "operating_status_signal",
+        "version": "2026-09-07"
+      }
+    ]
+  }
+]

@@ -1,0 +1,268 @@
+[
+  {
+    "entity_id": "overture_places:983b6222-5708-49a9-96d0-d872332fc83b",
+    "name": "Huangpu Industrial Zone Station",
+    "categories": [
+      "HISTORICAL_SITE"
+    ],
+    "centroid": [
+      113.8623,
+      22.7111
+    ],
+    "confidence": 0.8045647144317627,
+    "upstream": [
+      {
+        "property": "",
+        "dataset": "meta",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "129861367054933",
+        "update_time": "2026-10-12T00:00:00.000Z",
+        "confidence": 0.8045647144317627,
+        "between": null,
+        "provider": "meta",
+        "resource": "meta",
+        "version": "2026-10-12"
+      },
+      {
+        "property": "/properties/confidence",
+        "dataset": "Overture",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": null,
+        "update_time": "2026-11-11T15:48:27Z",
+        "confidence": null,
+        "between": null,
+        "provider": "overture",
+        "resource": "confidence_calculation",
+        "version": "2026-11-11"
+      }
+    ]
+  },
+  {
+    "entity_id": "overture_places:ffccca19-c592-49e4-b08c-68c2dad25e58",
+    "name": "Huangpu Industrial Zone Station",
+    "categories": [
+      "HISTORICAL_SITE"
+    ],
+    "centroid": [
+      113.862,
+      22.7111
+    ],
+    "confidence": 0.8045647144317627,
+    "upstream": [
+      {
+        "property": "",
+        "dataset": "meta",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "129861367054933",
+        "update_time": "2026-11-02T00:00:00.000Z",
+        "confidence": 0.8045647144317627,
+        "between": null,
+        "provider": "meta",
+        "resource": "meta",
+        "version": "2026-11-02"
+      },
+      {
+        "property": "/properties/confidence",
+        "dataset": "Overture",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": null,
+        "update_time": "2026-11-11T15:48:27Z",
+        "confidence": null,
+        "between": null,
+        "provider": "overture",
+        "resource": "confidence_calculation",
+        "version": "2026-11-11"
+      }
+    ]
+  },
+  {
+    "entity_id": "overture_places:3cce7af6-518d-49bc-85db-f2c6e9eb2f42",
+    "name": "宝岗公寓",
+    "categories": [
+      "HISTORICAL_SITE"
+    ],
+    "centroid": [
+      114.06727003219,
+      22.659206535086
+    ],
+    "confidence": 0.4310397803783417,
+    "upstream": [
+      {
+        "property": "",
+        "dataset": "meta",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "244930276191416",
+        "update_time": "2026-11-02T00:00:00.000Z",
+        "confidence": 0.4310397803783417,
+        "between": null,
+        "provider": "meta",
+        "resource": "meta",
+        "version": "2026-11-02"
+      },
+      {
+        "property": "/properties/confidence",
+        "dataset": "Overture",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": null,
+        "update_time": "2026-11-11T15:48:27Z",
+        "confidence": null,
+        "between": null,
+        "provider": "overture",
+        "resource": "confidence_calculation",
+        "version": "2026-11-11"
+      }
+    ]
+  },
+  {
+    "entity_id": "overture_places:ad4868fd-0340-4c4e-b0db-d411bc864d19",
+    "name": "Bennelong Residences",
+    "categories": [
+      "HISTORICAL_SITE"
+    ],
+    "centroid": [
+      114.01789,
+      22.628698
+    ],
+    "confidence": 0.6894659399986267,
+    "upstream": [
+      {
+        "property": "",
+        "dataset": "meta",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "2220958144641232",
+        "update_time": "2026-11-02T00:00:00.000Z",
+        "confidence": 0.6894659399986267,
+        "between": null,
+        "provider": "meta",
+        "resource": "meta",
+        "version": "2026-11-02"
+      },
+      {
+        "property": "/properties/confidence",
+        "dataset": "Overture",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": null,
+        "update_time": "2026-11-11T15:48:27Z",
+        "confidence": null,
+        "between": null,
+        "provider": "overture",
+        "resource": "confidence_calculation",
+        "version": "2026-11-11"
+      }
+    ]
+  },
+  {
+    "entity_id": "overture_places:1c654680-08fa-4384-bc44-9c1ea0cfa6d7",
+    "name": "Children's Palace Station",
+    "categories": [
+      "HISTORICAL_SITE"
+    ],
+    "centroid": [
+      114.055,
+      22.55027778
+    ],
+    "confidence": 0.8286302089691162,
+    "upstream": [
+      {
+        "property": "",
+        "dataset": "meta",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "129870233721669",
+        "update_time": "2026-11-02T00:00:00.000Z",
+        "confidence": 0.8286302089691162,
+        "between": null,
+        "provider": "meta",
+        "resource": "meta",
+        "version": "2026-11-02"
+      },
+      {
+        "property": "/properties/confidence",
+        "dataset": "Overture",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": null,
+        "update_time": "2026-11-11T15:48:27Z",
+        "confidence": null,
+        "between": null,
+        "provider": "overture",
+        "resource": "confidence_calculation",
+        "version": "2026-11-11"
+      }
+    ]
+  },
+  {
+    "entity_id": "overture_places:4fd4db98-7933-47f6-bf3c-0423d0f92ef4",
+    "name": "京基濱河時代酒店公寓",
+    "categories": [
+      "HISTORICAL_SITE"
+    ],
+    "centroid": [
+      114.02094316618,
+      22.531269623909
+    ],
+    "confidence": 0.8438583016395569,
+    "upstream": [
+      {
+        "property": "",
+        "dataset": "meta",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "201920930152163",
+        "update_time": "2026-11-02T00:00:00.000Z",
+        "confidence": 0.8438583016395569,
+        "between": null,
+        "provider": "meta",
+        "resource": "meta",
+        "version": "2026-11-02"
+      },
+      {
+        "property": "/properties/confidence",
+        "dataset": "Overture",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": null,
+        "update_time": "2026-11-11T15:48:27Z",
+        "confidence": null,
+        "between": null,
+        "provider": "overture",
+        "resource": "confidence_calculation",
+        "version": "2026-11-11"
+      }
+    ]
+  },
+  {
+    "entity_id": "overture_places:5da26a9c-35de-4df2-8e1e-3156aebc51db",
+    "name": "盛捷君临天下服务公寓",
+    "categories": [
+      "HISTORICAL_SITE"
+    ],
+    "centroid": [
+      114.04137202058268,
+      22.532845700325915
+    ],
+    "confidence": 0.7664027810096741,
+    "upstream": [
+      {
+        "property": "",
+        "dataset": "meta",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": "437736556380732",
+        "update_time": "2026-11-02T00:00:00.000Z",
+        "confidence": 0.7664027810096741,
+        "between": null,
+        "provider": "meta",
+        "resource": "meta",
+        "version": "2026-11-02"
+      },
+      {
+        "property": "/properties/confidence",
+        "dataset": "Overture",
+        "license": "CDLA-Permissive-2.0",
+        "record_id": null,
+        "update_time": "2026-11-11T15:48:27Z",
+        "confidence": null,
+        "between": null,
+        "provider": "overture",
+        "resource": "confidence_calculation",
+        "version": "2026-11-11"
+      }
+    ]
+  }
+]

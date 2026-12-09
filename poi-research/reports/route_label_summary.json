@@ -1,0 +1,98 @@
+{
+  "algorithm_version": "route-place-evidence-1",
+  "generated_at": "2026-12-09T06:24:42.008097+00:00",
+  "route_file": "/mnt/d/7281/workspace/gpxdedupe/work/v4.2-audit/from-original/routes.geojson",
+  "route_sha256": "3cc2ad125a5617c83cc79315a11f18ba62f9906e8fe2e1cac16139282a6b6f85",
+  "run_state": {
+    "state": "succeeded",
+    "pid": 4,
+    "updated": 1796694363.317885,
+    "routing_requests": 0,
+    "elapsed_s": 148.41328976498335
+  },
+  "region_bbox": [
+    103.5,
+    30.3,
+    104.6,
+    31.15
+  ],
+  "parameters": {
+    "sample_step_m": 20,
+    "line_tolerance_m": 20,
+    "line_angle_deg": 30,
+    "point_candidate_m": 25,
+    "main_fraction": 0.6,
+    "main_minimum_m": 500,
+    "main_continuous_m": 300,
+    "passage_m": 50,
+    "passage_continuous_m": 30,
+    "endpoint_window_m": 100,
+    "endpoint_inside_m": 30,
+    "original_gap_m": 500
+  },
+  "counts": {
+    "INSIDE": 2588,
+    "rebuilt": 2805,
+    "with_trace_supported_relation": 727,
+    "with_main_place": 298,
+    "original_verified": 3275,
+    "OUTSIDE": 593,
+    "original": 470,
+    "PARTIAL": 94
+  },
+  "relations": [
+    {
+      "relation": "END_PLACE",
+      "evidence_status": "REBUILT_ONLY",
+      "source_record_relations": 53
+    },
+    {
+      "relation": "END_PLACE",
+      "evidence_status": "TRACE_SUPPORTED",
+      "source_record_relations": 635
+    },
+    {
+      "relation": "MAIN_PLACE",
+      "evidence_status": "REBUILT_ONLY",
+      "source_record_relations": 10
+    },
+    {
+      "relation": "MAIN_PLACE",
+      "evidence_status": "TRACE_SUPPORTED",
+      "source_record_relations": 601
+    },
+    {
+      "relation": "NEARBY_CANDIDATE",
+      "evidence_status": "PROXIMITY_ONLY",
+      "source_record_relations": 473
+    },
+    {
+      "relation": "PASS_THROUGH",
+      "evidence_status": "REBUILT_ONLY",
+      "source_record_relations": 196
+    },
+    {
+      "relation": "PASS_THROUGH",
+      "evidence_status": "TRACE_SUPPORTED",
+      "source_record_relations": 3044
+    },
+    {
+      "relation": "START_PLACE",
+      "evidence_status": "REBUILT_ONLY",
+      "source_record_relations": 29
+    },
+    {
+      "relation": "START_PLACE",
+      "evidence_status": "TRACE_SUPPORTED",
+      "source_record_relations": 703
+    }
+  ],
+  "original_hash_mismatches": [],
+  "invalid_entity_geometries": 0,
+  "source_record_candidates": 5470,
+  "elapsed_seconds": 276.32,
+  "independent_accuracy": "UNKNOWN",
+  "manual_review": "PENDING",
+  "external_requests": 0,
+  "scope_method": "WGS84 study bbox intersection consistent with POI coverage; metric projection only for distance and length"
+}

@@ -1,0 +1,366 @@
+[
+  {
+    "region": "alps",
+    "type": "infrastructure",
+    "rows": 7341,
+    "compressed_bytes": 776329,
+    "parquet_uncompressed_column_bytes": 1459268
+  },
+  {
+    "region": "alps",
+    "type": "land",
+    "rows": 8482,
+    "compressed_bytes": 8742684,
+    "parquet_uncompressed_column_bytes": 11897018
+  },
+  {
+    "region": "alps",
+    "type": "land_use",
+    "rows": 2120,
+    "compressed_bytes": 1090012,
+    "parquet_uncompressed_column_bytes": 1506182
+  },
+  {
+    "region": "alps",
+    "type": "place",
+    "rows": 4538,
+    "compressed_bytes": 598535,
+    "parquet_uncompressed_column_bytes": 1257017
+  },
+  {
+    "region": "alps",
+    "type": "segment",
+    "rows": 10270,
+    "compressed_bytes": 4483380,
+    "parquet_uncompressed_column_bytes": 6220876
+  },
+  {
+    "region": "alps",
+    "type": "water",
+    "rows": 2930,
+    "compressed_bytes": 1192812,
+    "parquet_uncompressed_column_bytes": 1593808
+  },
+  {
+    "region": "dasha",
+    "type": "infrastructure",
+    "rows": 5586,
+    "compressed_bytes": 540583,
+    "parquet_uncompressed_column_bytes": 1010344
+  },
+  {
+    "region": "dasha",
+    "type": "land",
+    "rows": 581,
+    "compressed_bytes": 942978,
+    "parquet_uncompressed_column_bytes": 1106283
+  },
+  {
+    "region": "dasha",
+    "type": "land_use",
+    "rows": 2042,
+    "compressed_bytes": 692550,
+    "parquet_uncompressed_column_bytes": 1013218
+  },
+  {
+    "region": "dasha",
+    "type": "place",
+    "rows": 788,
+    "compressed_bytes": 133116,
+    "parquet_uncompressed_column_bytes": 241065
+  },
+  {
+    "region": "dasha",
+    "type": "segment",
+    "rows": 9739,
+    "compressed_bytes": 2331091,
+    "parquet_uncompressed_column_bytes": 3707100
+  },
+  {
+    "region": "dasha",
+    "type": "water",
+    "rows": 373,
+    "compressed_bytes": 4016694,
+    "parquet_uncompressed_column_bytes": 4651481
+  },
+  {
+    "region": "helsinki",
+    "type": "infrastructure",
+    "rows": 218776,
+    "compressed_bytes": 17986587,
+    "parquet_uncompressed_column_bytes": 36411521
+  },
+  {
+    "region": "helsinki",
+    "type": "land",
+    "rows": 100227,
+    "compressed_bytes": 12999826,
+    "parquet_uncompressed_column_bytes": 23702095
+  },
+  {
+    "region": "helsinki",
+    "type": "land_use",
+    "rows": 47460,
+    "compressed_bytes": 16563286,
+    "parquet_uncompressed_column_bytes": 24734007
+  },
+  {
+    "region": "helsinki",
+    "type": "place",
+    "rows": 58216,
+    "compressed_bytes": 6714286,
+    "parquet_uncompressed_column_bytes": 14360337
+  },
+  {
+    "region": "helsinki",
+    "type": "segment",
+    "rows": 190062,
+    "compressed_bytes": 35530829,
+    "parquet_uncompressed_column_bytes": 75814094
+  },
+  {
+    "region": "helsinki",
+    "type": "water",
+    "rows": 9305,
+    "compressed_bytes": 8242202,
+    "parquet_uncompressed_column_bytes": 10259664
+  },
+  {
+    "region": "mengding",
+    "type": "infrastructure",
+    "rows": 319,
+    "compressed_bytes": 73059,
+    "parquet_uncompressed_column_bytes": 90053
+  },
+  {
+    "region": "mengding",
+    "type": "land",
+    "rows": 21,
+    "compressed_bytes": 43903,
+    "parquet_uncompressed_column_bytes": 40095
+  },
+  {
+    "region": "mengding",
+    "type": "land_use",
+    "rows": 107,
+    "compressed_bytes": 416441,
+    "parquet_uncompressed_column_bytes": 465320
+  },
+  {
+    "region": "mengding",
+    "type": "place",
+    "rows": 8,
+    "compressed_bytes": 21391,
+    "parquet_uncompressed_column_bytes": 6453
+  },
+  {
+    "region": "mengding",
+    "type": "water",
+    "rows": 78,
+    "compressed_bytes": 70886,
+    "parquet_uncompressed_column_bytes": 74539
+  },
+  {
+    "region": "new_york",
+    "type": "infrastructure",
+    "rows": 268015,
+    "compressed_bytes": 18041741,
+    "parquet_uncompressed_column_bytes": 38209322
+  },
+  {
+    "region": "new_york",
+    "type": "land",
+    "rows": 43998,
+    "compressed_bytes": 4597326,
+    "parquet_uncompressed_column_bytes": 7907993
+  },
+  {
+    "region": "new_york",
+    "type": "land_use",
+    "rows": 25254,
+    "compressed_bytes": 5996660,
+    "parquet_uncompressed_column_bytes": 10131957
+  },
+  {
+    "region": "new_york",
+    "type": "place",
+    "rows": 432419,
+    "compressed_bytes": 51760820,
+    "parquet_uncompressed_column_bytes": 119370506
+  },
+  {
+    "region": "new_york",
+    "type": "water",
+    "rows": 5668,
+    "compressed_bytes": 2527131,
+    "parquet_uncompressed_column_bytes": 3409678
+  },
+  {
+    "region": "shenzhen",
+    "type": "infrastructure",
+    "rows": 115668,
+    "compressed_bytes": 10572809,
+    "parquet_uncompressed_column_bytes": 20275440
+  },
+  {
+    "region": "shenzhen",
+    "type": "land",
+    "rows": 26066,
+    "compressed_bytes": 9160792,
+    "parquet_uncompressed_column_bytes": 13637954
+  },
+  {
+    "region": "shenzhen",
+    "type": "land_use",
+    "rows": 39084,
+    "compressed_bytes": 9824364,
+    "parquet_uncompressed_column_bytes": 15664331
+  },
+  {
+    "region": "shenzhen",
+    "type": "place",
+    "rows": 25942,
+    "compressed_bytes": 3432213,
+    "parquet_uncompressed_column_bytes": 7426816
+  },
+  {
+    "region": "shenzhen",
+    "type": "segment",
+    "rows": 206215,
+    "compressed_bytes": 40471767,
+    "parquet_uncompressed_column_bytes": 79226279
+  },
+  {
+    "region": "shenzhen",
+    "type": "water",
+    "rows": 13503,
+    "compressed_bytes": 9241062,
+    "parquet_uncompressed_column_bytes": 11824864
+  },
+  {
+    "region": "shenzhen_bay",
+    "type": "infrastructure",
+    "rows": 3924,
+    "compressed_bytes": 383900,
+    "parquet_uncompressed_column_bytes": 709608
+  },
+  {
+    "region": "shenzhen_bay",
+    "type": "land",
+    "rows": 948,
+    "compressed_bytes": 964059,
+    "parquet_uncompressed_column_bytes": 1169669
+  },
+  {
+    "region": "shenzhen_bay",
+    "type": "land_use",
+    "rows": 1650,
+    "compressed_bytes": 592227,
+    "parquet_uncompressed_column_bytes": 846824
+  },
+  {
+    "region": "shenzhen_bay",
+    "type": "place",
+    "rows": 1037,
+    "compressed_bytes": 164173,
+    "parquet_uncompressed_column_bytes": 309764
+  },
+  {
+    "region": "shenzhen_bay",
+    "type": "segment",
+    "rows": 8151,
+    "compressed_bytes": 1706240,
+    "parquet_uncompressed_column_bytes": 2794959
+  },
+  {
+    "region": "shenzhen_bay",
+    "type": "water",
+    "rows": 219,
+    "compressed_bytes": 4016844,
+    "parquet_uncompressed_column_bytes": 4646891
+  },
+  {
+    "region": "west_sichuan",
+    "type": "infrastructure",
+    "rows": 9784,
+    "compressed_bytes": 877016,
+    "parquet_uncompressed_column_bytes": 1672036
+  },
+  {
+    "region": "west_sichuan",
+    "type": "land",
+    "rows": 1669,
+    "compressed_bytes": 1558330,
+    "parquet_uncompressed_column_bytes": 2123825
+  },
+  {
+    "region": "west_sichuan",
+    "type": "land_use",
+    "rows": 2566,
+    "compressed_bytes": 1101786,
+    "parquet_uncompressed_column_bytes": 1486053
+  },
+  {
+    "region": "west_sichuan",
+    "type": "place",
+    "rows": 147,
+    "compressed_bytes": 40351,
+    "parquet_uncompressed_column_bytes": 42526
+  },
+  {
+    "region": "west_sichuan",
+    "type": "segment",
+    "rows": 14321,
+    "compressed_bytes": 6956507,
+    "parquet_uncompressed_column_bytes": 9369067
+  },
+  {
+    "region": "west_sichuan",
+    "type": "water",
+    "rows": 1800,
+    "compressed_bytes": 1482959,
+    "parquet_uncompressed_column_bytes": 1827613
+  },
+  {
+    "region": "wutong",
+    "type": "infrastructure",
+    "rows": 4200,
+    "compressed_bytes": 489542,
+    "parquet_uncompressed_column_bytes": 870364
+  },
+  {
+    "region": "wutong",
+    "type": "land",
+    "rows": 1063,
+    "compressed_bytes": 1204138,
+    "parquet_uncompressed_column_bytes": 1524282
+  },
+  {
+    "region": "wutong",
+    "type": "land_use",
+    "rows": 1145,
+    "compressed_bytes": 502645,
+    "parquet_uncompressed_column_bytes": 675350
+  },
+  {
+    "region": "wutong",
+    "type": "place",
+    "rows": 242,
+    "compressed_bytes": 58386,
+    "parquet_uncompressed_column_bytes": 79088
+  },
+  {
+    "region": "wutong",
+    "type": "segment",
+    "rows": 6904,
+    "compressed_bytes": 1715876,
+    "parquet_uncompressed_column_bytes": 2662277
+  },
+  {
+    "region": "wutong",
+    "type": "water",
+    "rows": 641,
+    "compressed_bytes": 3741372,
+    "parquet_uncompressed_column_bytes": 4342301
+  }
+]

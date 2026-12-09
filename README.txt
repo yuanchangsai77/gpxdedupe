@@ -19,3 +19,5 @@ v4增加区域清单顺序处理、gzip输入以及有界扩大范围和短缺�
 v4.1已完成缺陷审查与独立包验证，详细变更见route-density/route_semantics/RELEASE_NOTES.txt。
 
 v4.2修正原始高程点序继承与重绘顺序迁移，已有缓存保持兼容，v4.1历史包保留。
+
+2026-12-09 地理实体调研与路线地点关系：poi-research/ 为独立调研目录，包含十研究区开放数据覆盖、许可分析和成都最终入选路线的三类地点关系验证。先读 poi-research/README.md；现有本地地图入口为 poi-research/visualization/index.html。原始数据、真实轨迹、逐路线业务编号明细和大型地图分块不提交，首次检出需按说明用授权本地数据生成。

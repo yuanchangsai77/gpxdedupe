@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "tested_at_utc": "2026-12-09T01:46:43.167706+00:00",
+  "initial_stats": "5,470 条记录\nOSM: 3083\nOverture Places: 253\nOverture Base: 1826\nOverture Transportation: 263\nGeoNames: 45",
+  "unmatched_filter_stats": "22 条记录\nOverture Places: 4\nGeoNames: 18",
+  "popup_opened": true,
+  "page_errors": [],
+  "checks": [
+    "direct file open",
+    "all/none category selection",
+    "region switch",
+    "status filter",
+    "provenance popup",
+    "screenshot"
+  ],
+  "external_network": "basemap disabled"
+}

@@ -1,0 +1,33 @@
+{
+  "validated_at": "2026-12-09T01:47:19.041252+00:00",
+  "region_config_sha256": "75db016e7c0e9385bee52e6d2828b01e1915aae510649fc50c040e9b4474b4e6",
+  "table_rows": {
+    "regional_coverage.csv": 60,
+    "source_overlap.csv": 150,
+    "candidate_matches.csv": 192122,
+    "manual_review_queue.csv": 264
+  },
+  "table_sha256": {
+    "regional_coverage.csv": "fa4b7672feb8369121d92f377a8c6bf18afc2a8c4bc925f1e0abb4d1310ff265",
+    "source_overlap.csv": "f3cc434809c73253f26cff808de423e11e2448018693c3abcbf4393610997cba",
+    "candidate_matches.csv": "33551b39ccb00543cedb54ea6b1cfab9bb39f8a9afa933b2ad784556761c15bb",
+    "manual_review_queue.csv": "b8e0cb17860c3037b6a15ab758815872638b5e607f4611be5d9d904b68d7e64d"
+  },
+  "browser_status": "PASS",
+  "independent_confirmed_new_places": "UNKNOWN",
+  "manual_review_status": "PENDING",
+  "route_samples_used": false,
+  "default_map_region": "chengdu",
+  "route_validation": {
+    "algorithm": "route-place-evidence-1",
+    "selected_routes": 3275,
+    "input_route_sha256": "3cc2ad125a5617c83cc79315a11f18ba62f9906e8fe2e1cac16139282a6b6f85",
+    "trace_supported_routes": 727,
+    "main_place_routes": 298,
+    "manual_review": "PENDING",
+    "accuracy": "UNKNOWN",
+    "browser_status": "PASS",
+    "external_requests": 0,
+    "checks_passed": 39
+  }
+}

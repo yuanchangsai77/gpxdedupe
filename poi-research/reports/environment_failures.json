@@ -1,0 +1,57 @@
+[
+  {
+    "stage": "network_preflight",
+    "observed_error": "curl: (7) failed to open socket: Operation not permitted",
+    "resolution": "authorized network execution; public downloads succeeded",
+    "status": "RESOLVED"
+  },
+  {
+    "stage": "venv_creation",
+    "observed_error": "UV default cache read-only at /home/changsai/.cache/uv",
+    "resolution": "UV_CACHE_DIR=/tmp/poi-uv-cache; isolated workspace .venv",
+    "status": "RESOLVED"
+  },
+  {
+    "stage": "duckdb_httpfs",
+    "observed_error": "LOAD httpfs missing; HTTPS extension install failed for v2.0.1/linux_amd64/httpfs.duckdb_extension",
+    "root_cause": "UNKNOWN",
+    "resolution": "cached requests HTTP Range + PyArrow file/row-group pruning",
+    "status": "FALLBACK_VALIDATED"
+  },
+  {
+    "stage": "osm_overpass",
+    "observed_error": "Queries did not complete on tested endpoints; retained last endpoint response HTTP 429",
+    "evidence": "download_manifest.jsonl",
+    "resolution": "actual Geofabrik PBF downloads and offline geometry parsing",
+    "status": "FALLBACK_VALIDATED"
+  },
+  {
+    "stage": "foursquare",
+    "observed_error": "Official access page requires Places Portal token; legacy release/ S3 prefix returned KeyCount=0",
+    "resolution": "independent full dataset unavailable; keep regional metrics UNKNOWN; continue other sources",
+    "status": "UNAVAILABLE"
+  },
+  {
+    "stage": "overture_transportation",
+    "observed_error": "ReadTimeout for mengding and new_york; other regional/theme queries succeeded",
+    "evidence": "overture_queries.jsonl",
+    "resolution": "cache retained; failed regions UNKNOWN",
+    "status": "PARTIAL_AVAILABILITY"
+  },
+  {
+    "stage": "download_manifest",
+    "observed_error": "one malformed JSONL fragment observed after concurrent downloads",
+    "root_cause": "UNKNOWN",
+    "evidence": "manifest_repair.json; raw/evidence/manifest_before_repair.jsonl",
+    "resolution": "quarantine original fragment; retain original file; add file locking for future download logging",
+    "status": "REPAIRED_WITH_ORIGINAL_RETAINED"
+  },
+  {
+    "stage": "browser",
+    "observed_error": "missing libnspr4/libnss3/libasound shared libraries; restricted sandbox launch did not complete",
+    "resolution": "downloaded Ubuntu packages and extracted locally, no system install; headless local-file validation outside restricted sandbox",
+    "evidence": "browser_validation.json",
+    "status": "VALIDATED_FINAL_LOCAL_DATA_INCLUDING_CORRECTED_NY",
+    "tested_at_utc": "2026-12-07T02:53:22.174587+00:00"
+  }
+]
