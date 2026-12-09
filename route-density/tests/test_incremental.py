@@ -200,7 +200,7 @@ class IncrementalTests(unittest.TestCase):
         report = upgrade(self.database, self.cache, self.existing, self.root / "new-result", dem_dir=dem)
         self.assertEqual(report["xyz_routes"], 2)
         self.assertEqual(report["dem_points"], 3)
-        self.assertEqual(report["original_points"], 3)
+        self.assertEqual(report["original_direct_points"], 3)
 
     def test_normal_delivery_can_output_business_id_without_manual_sql(self):
         from route_semantics.delivery import select

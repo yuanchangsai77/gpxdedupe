@@ -1,4 +1,4 @@
-"""Enrich completed exports without repeating routing, density or selection."""
+﻿"""Enrich completed exports without repeating routing, density or selection."""
 from collections import Counter
 import csv
 import fcntl
@@ -12,11 +12,13 @@ from .elevation_cache import ElevationCache, ObservedElevation, interpolate_shor
 from .geojson_stream import features
 from .incremental_store import connect, verified_prepared, locked_cache
 from .source_io import existing_file, open_text
+from .ordered_elevation import aligned_parts, OrderedElevation, smooth_transfer, VERSION as HEIGHT_VERSION
 
 
 @locked_cache
 def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
-            osm=None, maximum_distance=20, expanded_distance=80, maximum_gap=100):
+            osm=None, maximum_distance=20, expanded_distance=80, maximum_gap=100,
+            smooth_estimates=True):
     if not math.isfinite(maximum_distance) or not 0 <= maximum_distance <= 100:
         raise ValueError("original elevation matching distance must be 0..100 metres")
     if not math.isfinite(expanded_distance) or not 0 <= expanded_distance <= 100:
@@ -51,7 +53,8 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
         "routes", "xyz_routes", "xy_routes", "original_points", "osm_points",
         "dem_points", "existing_points", "missing_points", "decision_rows",
         "strict_missing_points", "original_expanded_points", "interpolated_points",
-        "height_conflict_points",
+        "height_conflict_points", "original_direct_points", "original_ordered_points",
+        "smooth_estimated_points", "smooth_estimated_routes", "estimated_conflict_points",
     )})
     try:
         store = CityStore(database, initialize=False)
@@ -106,17 +109,41 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                     for a, b in zip(parts, stored)
                 ):
                     raise ValueError(f"selected geometry changed: route {rid}")
-                observed = ObservedElevation(unpack(prepared["elevations"]), expanded_distance)
+                observations = unpack(prepared["elevations"])
+                source_parts = unpack(row["parts"])
+                aligned = aligned_parts(source_parts, observations)
+                observed = {}
                 enhanced = []
                 missing = False
-                for part in parts:
+                for part_index, part in enumerate(parts):
+                    ordered = None
+                    has_heights = all(len(p) >= 3 and type(p[2]) in (int, float) and math.isfinite(p[2]) for p in part)
+                    if (kind == "original" or not has_heights) and aligned is not None and len(parts) == len(aligned):
+                        if kind == "original":
+                            ordered = [(p[2], "direct") for p in aligned[part_index]]
+                        elif 2 <= len(part) <= 10000:
+                            ordered = OrderedElevation(aligned[part_index], expanded_distance).transfer(part)
                     heights, methods, protected = [], [], []
-                    for point in part:
+                    for point_index, point in enumerate(part):
                         reason = "matched"
-                        if len(point) >= 3 and type(point[2]) in (int, float) and math.isfinite(point[2]):
+                        if kind == "original" and ordered is not None:
+                            z, _ = ordered[point_index]
+                            origin = "original_direct"
+                        elif len(point) >= 3 and type(point[2]) in (int, float) and math.isfinite(point[2]):
                             z, origin = point[2], "existing"
+                        elif ordered is not None and ordered[point_index][0] is not None:
+                            z, method = ordered[point_index]
+                            origin = "original_" + method
                         else:
-                            z, reason = observed.lookup(point, maximum_distance)
+                            same_part = aligned is not None and len(parts) == len(aligned)
+                            sampler_key = part_index if same_part else -1
+                            if sampler_key not in observed:
+                                evidence = {"parts": [aligned[part_index]]} if same_part else observations
+                                observed[sampler_key] = ObservedElevation(evidence, expanded_distance)
+                            sampler = observed[sampler_key]
+                            z, reason = sampler.lookup(point, maximum_distance)
+                            if ordered is not None and ordered[point_index][1] == "conflict":
+                                z, reason = None, "conflict"
                             if z is not None:
                                 origin = "original"
                             else:
@@ -124,7 +151,7 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                                 origin = "missing"
                                 if reason != "conflict" and expanded_distance > maximum_distance:
                                     for radius in sorted(set([min(expanded_distance, max(40, maximum_distance)), expanded_distance])):
-                                        z, reason = observed.lookup(point, radius)
+                                        z, reason = sampler.lookup(point, radius)
                                         if z is not None:
                                             origin = "original_expanded"
                                             break
@@ -135,14 +162,27 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                         protected.append(reason == "conflict")
                     for index in interpolate_short_gaps(part, heights, protected, maximum_gap):
                         methods[index] = "interpolated"
-                    result = []
+                    # Apply offline sources before deciding whether the explicit
+                    # same-part smooth estimate is needed. Complete observed
+                    # parts are never smoothed or replaced by this fallback.
                     for i, point in enumerate(part):
                         if heights[i] is None and not protected[i]:
                             heights[i], methods[i] = elevations.sample(point)
+                    if (smooth_estimates and kind == "rebuilt" and aligned is not None
+                            and len(parts) == len(aligned) and any(z is None for z in heights)):
+                        estimate = smooth_transfer(aligned[part_index], part)
+                        if estimate is not None:
+                            heights, detail = estimate
+                            methods = ["smooth_estimated"] * len(part)
+                            props.setdefault("elevation_estimates", []).append({
+                                "part_index": part_index, **detail,
+                            })
+                    result = []
+                    for i, point in enumerate(part):
                         if heights[i] is None:
                             methods[i] = "missing"
                         counts[methods[i] + "_points"] += 1
-                        counts["height_conflict_points"] += int(protected[i])
+                        counts["estimated_conflict_points" if methods[i] == "smooth_estimated" else "height_conflict_points"] += int(protected[i])
                         result.append([*point[:2], heights[i]] if heights[i] is not None else point[:2])
                         missing |= heights[i] is None
                     enhanced.append(result)
@@ -150,6 +190,10 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                 geometry["coordinates"] = (
                     [[p[:2] for p in part] for part in parts] if missing else enhanced
                 )
+                if missing:
+                    # No estimated XYZ is delivered when any part remains XY.
+                    props.pop("elevation_estimates", None)
+                counts["smooth_estimated_routes"] += int(bool(props.get("elevation_estimates")))
                 props["routeid"] = json.loads(prepared["business_id"])
                 counts["xy_routes" if missing else "xyz_routes"] += 1
                 if counts["routes"]:
@@ -215,11 +259,15 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
             "routes.geojson", "decisions.csv", "selected_routes.ndjson", "elevation-cache.sqlite3",
         ) if (root / name).is_file()] + ["report.json", "run-state.json"]
         report = {**prior_report, "artifacts": artifacts, "enrichment": {
-            **dict(counts), "routing_requests": 0, "reused_stage2": True,
+            **dict(counts), "height_transfer_version": HEIGHT_VERSION, "routing_requests": 0, "reused_stage2": True,
             "selection_reused": True, "elapsed_s": time.monotonic() - began,
             "original_height_match_m": maximum_distance,
             "expanded_height_match_m": expanded_distance,
             "maximum_height_gap_m": maximum_gap,
+            "smooth_estimates_enabled": smooth_estimates,
+            "smooth_estimate_maximum_radius_m": 500 if smooth_estimates else None,
+            "smooth_estimate_maximum_slope": 0.3 if smooth_estimates else None,
+            "smooth_estimate_policy": "estimated only; same verified part; observed complete parts unchanged",
             "interpolation_maximum_slope": 0.3,
             "interpolation_maximum_height_change_m": 20,
             "height_units": "metres; source vertical datum must be checked by operator",

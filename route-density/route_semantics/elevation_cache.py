@@ -1,4 +1,4 @@
-"""Offline, bounded elevation sampling; no HTTP or invented missing heights."""
+﻿"""Offline, bounded elevation sampling; no HTTP or invented missing heights."""
 from collections import OrderedDict, defaultdict
 import hashlib
 from itertools import pairwise
@@ -47,9 +47,12 @@ class ObservedElevation:
             x1, y1 = self.project(b)
             index = len(self.segments)
             self.segments.append((a, b))
-            for x in range(math.floor(min(x0, x1) / 50), math.floor(max(x0, x1) / 50) + 1):
-                for y in range(math.floor(min(y0, y1) / 50), math.floor(max(y0, y1) / 50) + 1):
-                    self.grid[x, y].append(index)
+            self.index_segment(index, x0, y0, x1, y1)
+
+    def index_segment(self, index, x0, y0, x1, y1):
+        for x in range(math.floor(min(x0, x1) / 50), math.floor(max(x0, x1) / 50) + 1):
+            for y in range(math.floor(min(y0, y1) / 50), math.floor(max(y0, y1) / 50) + 1):
+                self.grid[x, y].append(index)
 
     def project(self, point):
         return ((point[0] - self.origin[0]) * 111195 * self.cosine,

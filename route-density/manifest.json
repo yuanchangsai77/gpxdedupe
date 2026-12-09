@@ -1,17 +1,17 @@
 {
-  "version": "route-density-delivery-4.1",
+  "version": "route-density-delivery-4.2",
   "source_only": true,
   "reconstruction_acceptance": "candidate_or_review_with_geometry",
-  "release": "2026-12-07-review-1",
+  "release": "2026-12-07-ordered-height-1",
   "real_traces_included": false,
   "files": {
     "README.md": {
-      "bytes": 1958,
-      "sha256": "e245ae48e35f28ac12929caae5410145e18d8a54d80bacebfe346dc202cbb90a"
+      "bytes": 2187,
+      "sha256": "57d8215aa32038342e7d753c0aff17d3bc37cca1e001124272011d9d2582080f"
     },
     "VERSION.txt": {
       "bytes": 27,
-      "sha256": "d360d98ae7619992c6d7cc9736b2d7e8cfea5ea2ee164435d55dfc874a2d75e7"
+      "sha256": "4cd43513454d278cc3d4b1adb5b8383dc288eae8970f7f5a092f5cf466f90ee7"
     },
     "requirements.lock.txt": {
       "bytes": 94,
@@ -38,8 +38,8 @@
       "sha256": "2a8917d885a80ce4dd598f2bac80425748cce08d9ca66395e0a0fd8d3a8d21a9"
     },
     "route_semantics/INCREMENTAL.txt": {
-      "bytes": 11455,
-      "sha256": "0332ee1c359beb58215c50c190066337b5ac7044c4ae66bc0ada0c5a9e860468"
+      "bytes": 14653,
+      "sha256": "e38ea51bf68809cb8530c35462a0bd150f455fd637b788e8555670bad86afa09"
     },
     "route_semantics/INPUT_OUTPUT.md": {
       "bytes": 5316,
@@ -54,8 +54,8 @@
       "sha256": "def7a4b001529d7c42f3fb86c0598a73171ab971b0b92009b384f27e0df65982"
     },
     "route_semantics/RELEASE_NOTES.txt": {
-      "bytes": 4343,
-      "sha256": "f0035d99bcf640889bd642e2616af79fa849977d373db3198e1a81b9285c456c"
+      "bytes": 7010,
+      "sha256": "c31d8588e819a8337fc4a042a86eb56b0aee666bf81028a3ab99189d9453ac04"
     },
     "route_semantics/REVIEW_ACCEPTANCE.md": {
       "bytes": 1339,
@@ -147,7 +147,7 @@
     },
     "route_semantics/delivery.py": {
       "bytes": 17902,
-      "sha256": "e8c282d3651035c2c4ae659e94981008137974d26ab3cef4b1cb0be8b966b96e"
+      "sha256": "76e88adf77f205679444267ba7632d734a11fc02bd5d0ecb82a8aae6332cffdb"
     },
     "route_semantics/density_batch.py": {
       "bytes": 4499,
@@ -162,8 +162,8 @@
       "sha256": "f0befe969b56a0a26ed60c59d266df9f9430814768d6a86ade27633d1d6d4cdb"
     },
     "route_semantics/elevation_cache.py": {
-      "bytes": 12562,
-      "sha256": "d66931743be538a81d4169ea04f4a3377263f411551cd47895b4c2302d43d3ef"
+      "bytes": 12660,
+      "sha256": "2b8b22aa0efd0460813ddd0ac8eef2056c547dda2642caa30f5f008993c1c36d"
     },
     "route_semantics/endpoint_recovery.py": {
       "bytes": 5150,
@@ -214,16 +214,20 @@
       "sha256": "a40546be5499c070d0494f49299fd198e8c27928c3e1d8c580f8dc00ecebd453"
     },
     "route_semantics/incremental.py": {
-      "bytes": 3897,
-      "sha256": "1aa736734ed10493e3320acf3e44bdc7a56e61fee47a4dba6f8234ba3d6d9c2d"
+      "bytes": 4392,
+      "sha256": "e5252dbd76fe8bd0cecaafea6468f8902569bb509d1223ff7b00bada99989aac"
     },
     "route_semantics/incremental_export.py": {
-      "bytes": 14419,
-      "sha256": "f30276149e9fe9bdd14359fa2994b4683967ee5d7dd4fea78ed01de612122853"
+      "bytes": 18094,
+      "sha256": "21daf681dfb379777d5bbbe5bca5a6814095bafa85b0a475825776f61c0d692e"
     },
     "route_semantics/incremental_store.py": {
       "bytes": 9462,
       "sha256": "0251b259455aff0a10f479b15a62e5919c6271f9741e85147a9aaa38302532dc"
+    },
+    "route_semantics/ordered_elevation.py": {
+      "bytes": 12197,
+      "sha256": "8c03e01d5616b2ec73395700cb4c85463a245212508547e1cf3c9f8703f9d591"
     },
     "route_semantics/overlap_index.py": {
       "bytes": 8736,
@@ -238,8 +242,8 @@
       "sha256": "78d6ab589418e6ba5290a14b8777422b2d578e67e007260f226736a97dc12d54"
     },
     "route_semantics/package_delivery.py": {
-      "bytes": 7335,
-      "sha256": "557258b383b154d31ceae04ad8906eb3aa627525626541a51a64d652376ea465"
+      "bytes": 7636,
+      "sha256": "b44798fbe62d538dfef7600480a1a32d27e9d2c3d20b472855db71fe169f81da"
     },
     "route_semantics/path_safety.py": {
       "bytes": 976,
@@ -254,8 +258,8 @@
       "sha256": "dff57df00b7032f4ad573864556d70cd6dc82aa53b8d8caf04e38dded5fa98a0"
     },
     "route_semantics/region_batch.py": {
-      "bytes": 12993,
-      "sha256": "a2d6e68896ecace0eff5e088beafdbd25c26121d014a5a04613a1177e53657f1"
+      "bytes": 13274,
+      "sha256": "8f87353960b27620ff2c1389f11c7e0e8f706f0690aae4c5ae8cee52869b1f23"
     },
     "route_semantics/requirements.lock.txt": {
       "bytes": 94,
@@ -346,12 +350,16 @@
       "sha256": "cc42630119048fa9a534bf59df23904c0b9299988b420b5ba00807c162e72ace"
     },
     "tests/test_incremental.py": {
-      "bytes": 15748,
-      "sha256": "1c8ef0509c2a629d7057cb0b5598e2f4875c9641588213732aef18ed5e97d0a6"
+      "bytes": 15755,
+      "sha256": "6bd7603aa28dab693d6eb809e3fe43662dad2973acf57ee14d893f58609d557e"
     },
     "tests/test_incremental_extensions.py": {
-      "bytes": 11344,
-      "sha256": "ceb21df0f5e1a923220701e085bb07cb16441e3250cd366b8806bb3169294a8c"
+      "bytes": 15023,
+      "sha256": "a63fe7c9f76d280f22f8395496e4723d2036f1d31932d365f5c4463292194c81"
+    },
+    "tests/test_ordered_elevation.py": {
+      "bytes": 9339,
+      "sha256": "50b3ef46cba96a31d619170c13eb53a584d741cfcb3c1607c1c9477c846b250f"
     },
     "tests/test_overlap_index.py": {
       "bytes": 4015,

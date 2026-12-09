@@ -1,4 +1,4 @@
-"""Upgrade existing artifacts; no routing unless `run` is explicitly selected."""
+﻿"""Upgrade existing artifacts; no routing unless `run` is explicitly selected."""
 import argparse
 import json
 from pathlib import Path
@@ -23,6 +23,12 @@ def main():
     upgrade.add_argument("--original-match-m", type=float, default=20)
     upgrade.add_argument("--expanded-match-m", type=float, default=80)
     upgrade.add_argument("--height-gap-m", type=float, default=100)
+    smoothing = upgrade.add_mutually_exclusive_group()
+    smoothing.add_argument("--smooth-estimates", dest="smooth_estimates", action="store_true",
+                           help="Enable smooth same-part estimates (default)")
+    smoothing.add_argument("--no-smooth-estimates", dest="smooth_estimates", action="store_false",
+                           help="Keep strict matching; leave unresolved elevations missing")
+    upgrade.set_defaults(smooth_estimates=True)
     replay = commands.add_parser("run", help="Reuse existing geometry or plan stored controls once per window")
     replay.add_argument("--database", required=True)
     replay.add_argument("--cache", required=True)
@@ -48,7 +54,7 @@ def main():
         from .incremental_export import upgrade
         result = upgrade(args.database, args.cache, args.existing_output, args.output_dir,
                          args.dem_dir, args.osm, args.original_match_m,
-                         args.expanded_match_m, args.height_gap_m)
+                         args.expanded_match_m, args.height_gap_m, args.smooth_estimates)
     elif args.action == "run":
         from .control_replay import run
         result = run(args.database, args.cache, args.graph_version, args.url,

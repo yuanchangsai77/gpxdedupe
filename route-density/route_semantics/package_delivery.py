@@ -1,4 +1,4 @@
-"""Create a source-only, allowlisted algorithm ZIP with per-file checksums."""
+﻿"""Create a source-only, allowlisted algorithm ZIP with per-file checksums."""
 
 import argparse
 import hashlib
@@ -6,7 +6,7 @@ import json
 import zipfile
 from pathlib import Path
 
-VERSION = "route-density-delivery-4.1"
+VERSION = "route-density-delivery-4.2"
 MODULE_FILES = [
     "COVERAGE.md",
     "DEDUP.md",
@@ -52,6 +52,7 @@ MODULE_FILES = [
     "incremental_store.py",
     "source_io.py",
     "path_safety.py",
+    "ordered_elevation.py",
     "region_batch.py",
     "INCREMENTAL.txt",
     "RELEASE_NOTES.txt",
@@ -94,6 +95,7 @@ TESTS = [
     "test_incremental.py",
     "test_incremental_extensions.py",
     "test_review_regressions.py",
+    "test_ordered_elevation.py",
     "test_package_delivery.py",
     "test_density_policy.cjs",
     "test_final_policy.cjs",
@@ -111,7 +113,7 @@ README = """# 历史路线密度筛选算法包
 
 已有一轮产物：先读 route_semantics/INCREMENTAL.txt。prepare/upgrade复用已有规划和选择，新增原始业务编号routeid及可获得的海拔，不重跑规划器。run可用独立关键点库单次规划，支持1～128线程与独立在途上限；减少重试可能降低失败路线恢复率，质量门槛不变。
 
-v4支持batch按区域清单顺序处理和恢复，模板为route_semantics/examples/regions.example.json；原始NDJSON和已有GeoJSON/CSV/NDJSON等输入支持gzip流式读取。海拔先20米匹配，缺失点再最多80米扩范围，最后按距离/坡度/高度差约束插值短缺口；冲突高度不强行平滑。均不需要新的第三方库或外部高程服务。
+v4.2支持batch按区域清单顺序处理和恢复，模板为route_semantics/examples/regions.example.json；原始NDJSON和已有GeoJSON/CSV/NDJSON等输入支持gzip流式读取。原始路线按核验点序继承高程，重绘路线按同分段顺序迁移；默认对仍未补齐的重绘分段启用平滑估计，候选半径逐级最多500米，输出标记elevation_estimates。已有完整XYZ分段不改动；--no-smooth-estimates或区域配置smooth_estimates=false可关闭估计。估计不是新增实测海拔，详见INCREMENTAL.txt。均不需要新的第三方库或外部高程服务。
 
 包含源码、14条明确标记的合成样例、测试和版本清单；不含真实轨迹、数据库、路网图或引擎运行时。
 运行环境为Linux/WSL，详细依赖及新重建的GraphHopper准备条件见运行说明。
@@ -163,7 +165,7 @@ def build(output):
         "version": VERSION,
         "source_only": True,
         "reconstruction_acceptance": "candidate_or_review_with_geometry",
-        "release": "2026-12-07-review-1",
+        "release": "2026-12-07-ordered-height-1",
         "real_traces_included": False,
         "files": {
             name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}

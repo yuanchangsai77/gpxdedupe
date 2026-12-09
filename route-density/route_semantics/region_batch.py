@@ -1,4 +1,4 @@
-"""Sequential region queue with checked completion stamps and resumable work."""
+﻿"""Sequential region queue with checked completion stamps and resumable work."""
 from contextlib import closing
 import fcntl
 import hashlib
@@ -13,7 +13,7 @@ from .source_io import existing_file, open_text, resolve_original
 VERSION = "region-queue-1"
 PATHS = {"database", "cache", "existing_output", "output_dir", "source_root", "dem_dir", "osm"}
 OPTIONS = {"name", "enabled", "mode", "id_field", "source_map", "original_match_m",
-           "expanded_match_m", "height_gap_m", "graph_version", "url", "workers", "max_inflight", "limit"}
+           "expanded_match_m", "height_gap_m", "smooth_estimates", "graph_version", "url", "workers", "max_inflight", "limit"}
 
 
 def write_state(path, state):
@@ -47,8 +47,9 @@ def load_regions(path):
         if not isinstance(name, str) or not name.strip() or name in names:
             raise ValueError("region names must be nonempty and unique")
         names.add(name)
-        if type(region.get("enabled", True)) is not bool:
-            raise ValueError("region enabled must be boolean")
+        for field in ("enabled", "smooth_estimates"):
+            if type(region.get(field, True)) is not bool:
+                raise ValueError(f"region {field} must be boolean")
         region.setdefault("mode", "upgrade")
         if region["mode"] not in ("upgrade", "replay"):
             raise ValueError("region mode must be upgrade or replay")
@@ -122,7 +123,9 @@ def input_fingerprint(region):
         files.append(stamp(region["osm"]))
     if region.get("dem_dir"):
         files.extend(stamp(p) for p in sorted(Path(region["dem_dir"]).rglob("*")) if p.is_file())
-    return hashlib.sha256(json.dumps([VERSION, region, files], sort_keys=True).encode()).hexdigest()
+    from .ordered_elevation import VERSION as height_version
+    algorithm = height_version if region["mode"] == "upgrade" else None
+    return hashlib.sha256(json.dumps([VERSION, algorithm, region, files], sort_keys=True).encode()).hexdigest()
 
 
 def output_stamp(region):
@@ -147,7 +150,7 @@ def execute(region):
     prepared = prepare(region["database"], region["cache"], region["source_map"], region.get("source_root"), region.get("id_field", "topRouteId"))
     if region["mode"] == "upgrade":
         from .incremental_export import upgrade
-        result = upgrade(region["database"], region["cache"], region["existing_output"], region["output_dir"], region.get("dem_dir"), region.get("osm"), region.get("original_match_m", 20), region.get("expanded_match_m", 80), region.get("height_gap_m", 100))
+        result = upgrade(region["database"], region["cache"], region["existing_output"], region["output_dir"], region.get("dem_dir"), region.get("osm"), region.get("original_match_m", 20), region.get("expanded_match_m", 80), region.get("height_gap_m", 100), smooth_estimates=region.get("smooth_estimates", True))
     else:
         from .control_replay import run
         result = run(region["database"], region["cache"], region["graph_version"], region.get("url", "http://127.0.0.1:18989"), region.get("workers", 8), region.get("max_inflight"), region.get("limit", 0))

@@ -1,4 +1,4 @@
-import gzip
+﻿import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -32,13 +32,71 @@ class ExtensionTests(unittest.TestCase):
         (self.existing / "decisions.csv").write_text('route_id,selected,geometry_kind\n1,1,rebuilt\n2,0,none\n')
         (self.existing / "selected_routes.ndjson").write_text('{"route_id":1}\n')
         prepare(self.database, self.cache)
-        strict = upgrade(self.database, self.cache, self.existing, self.root / "strict", expanded_distance=20, maximum_gap=0)
+        strict = upgrade(self.database, self.cache, self.existing, self.root / "strict", expanded_distance=20, maximum_gap=0, smooth_estimates=False)
         broad = upgrade(self.database, self.cache, self.existing, self.root / "broad")
         self.assertEqual(strict["xy_routes"], 1)
         self.assertEqual(broad["xyz_routes"], 1)
-        self.assertEqual(broad["original_expanded_points"], 2)
+        self.assertEqual(broad["original_ordered_points"], 2)
         points = next(features(self.root / "broad/routes.geojson"))["geometry"]["coordinates"]
         self.assertEqual([[p[:2] for p in part] for part in points], geometry)
+
+    def test_smooth_estimates_are_default_marked_and_reusable(self):
+        geometry = [[[104, 30.002], [104.001, 30.002], [104.002, 30.002]]]
+        with sqlite3.connect(self.database) as db:
+            db.execute("UPDATE routes SET rebuilt=? WHERE id=1", (pack(geometry),))
+        export_geometries(self.database, [{"id": 1, "keep": True, "kind": "rebuilt", "reason": "test"}], self.existing / "routes.geojson")
+        (self.existing / "report.json").write_text('{"total":2,"exported_routes":1}')
+        (self.existing / "decisions.csv").write_text('route_id,selected,geometry_kind\n1,1,rebuilt\n2,0,none\n')
+        (self.existing / "selected_routes.ndjson").write_text('{"route_id":1}\n')
+        prepare(self.database, self.cache)
+        strict = upgrade(self.database, self.cache, self.existing, self.root / "strict", smooth_estimates=False)
+        self.assertEqual(strict["xy_routes"], 1)
+        estimated = upgrade(self.database, self.cache, self.existing, self.root / "smooth")
+        self.assertEqual(estimated["xyz_routes"], 1)
+        self.assertEqual(estimated["smooth_estimated_routes"], 1)
+        self.assertEqual(estimated["smooth_estimated_points"], 3)
+        result = next(features(self.root / "smooth/routes.geojson"))
+        self.assertEqual([[p[:2] for p in part] for part in result["geometry"]["coordinates"]], geometry)
+        detail = result["properties"]["elevation_estimates"][0]
+        self.assertEqual(detail["match_radius_m"], 300)
+        self.assertEqual(detail["part_index"], 0)
+        again = upgrade(self.database, self.cache, self.root / "smooth", self.root / "again")
+        repeated = next(features(self.root / "again/routes.geojson"))
+        self.assertEqual(result, repeated)
+        self.assertEqual(again["smooth_estimated_points"], 0)
+        self.assertEqual(again["smooth_estimated_routes"], 1)
+
+    def test_cli_defaults_to_smoothing_and_supports_explicit_disable(self):
+        from route_semantics.incremental import main
+        base = ["incremental", "upgrade", "--database", "db", "--cache", "cache",
+                "--existing-output", "old", "--output-dir", "new"]
+        for flags, expected in (([], True), (["--no-smooth-estimates"], False),
+                                (["--smooth-estimates"], True)):
+            with patch("sys.argv", base + flags), patch(
+                "route_semantics.incremental_export.upgrade", return_value={}
+            ) as command:
+                main()
+                self.assertIs(command.call_args.args[-1], expected)
+
+    def test_region_defaults_to_smoothing_and_supports_explicit_disable(self):
+        manifest = self.manifest()
+        region = region_batch.load_regions(manifest)[0]
+        with patch("route_semantics.incremental_export.upgrade", return_value={}) as command:
+            region_batch.execute(region)
+            self.assertIs(command.call_args.kwargs["smooth_estimates"], True)
+            region_batch.execute({**region, "smooth_estimates": False})
+            self.assertIs(command.call_args.kwargs["smooth_estimates"], False)
+
+    def test_region_smooth_estimate_setting_is_boolean(self):
+        manifest = self.manifest()
+        config = json.loads(manifest.read_text())
+        config["defaults"]["smooth_estimates"] = "true"
+        manifest.write_text(json.dumps(config))
+        with self.assertRaisesRegex(ValueError, "smooth_estimates must be boolean"):
+            region_batch.load_regions(manifest)
+        config["defaults"]["smooth_estimates"] = True
+        manifest.write_text(json.dumps(config))
+        self.assertTrue(all(r["smooth_estimates"] for r in region_batch.load_regions(manifest)))
 
     def test_conflicting_heights_are_not_forced_by_widening_or_interpolation(self):
         prepare(self.database, self.cache)

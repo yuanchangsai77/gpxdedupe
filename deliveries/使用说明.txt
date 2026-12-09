@@ -1,4 +1,4 @@
-当前推荐包：route-density-incremental-v4.1.zip
+当前推荐包：route-density-incremental-v4.2.zip
 
 直接解压到新程序目录，指向已有数据库、原始数据和旧输出，不要重新入库或重跑全量规划。v3增量缓存可继续复用。
 
@@ -9,7 +9,11 @@ python -m route_semantics.incremental batch --regions-list route_semantics/examp
 
 按数组顺序自动处理所有区域并保存状态；重跑跳过校验一致的已完成区域。默认失败后记录并继续其他区域，最终有失败返回非零；--stop-on-error可首错停止。每区使用独立缓存和新输出目录。默认mode=upgrade，不规划；确需单次重绘可用mode=replay并设置graph_version、workers、max_inflight。
 
-单一区域仍可使用prepare和upgrade。高程默认20米匹配，未匹配再逐级扩大至最多80米，再对同分段内部短缺口按距离、坡度和高差限制插值。不改原经纬度、分段或入选集合，不跨冲突强补。
+单一区域仍可使用prepare和upgrade。v4.2默认开启平滑估计：先按原始点序和重绘顺序迁移高程，对仍未补齐的重绘分段使用同分段候选与高度连续性匹配，并平滑尖峰；候选半径逐级最多500米。已有完整XYZ分段不改动；不改原经纬度、分段或入选集合。估计值通过elevation_estimates标记，不是新增实测海拔。严格模式可传--no-smooth-estimates，批量区域可设置smooth_estimates=false。
+
+单区命令（在解压目录执行，替换实际路径；缓存已准备好可跳过第一条）：
+python -m route_semantics.incremental prepare --database work/routes.sqlite3 --cache work/incremental.sqlite3 --source-root data
+python -m route_semantics.incremental upgrade --database work/routes.sqlite3 --cache work/incremental.sqlite3 --existing-output work/final-result --output-dir work/final-result-v4.2
 
 gzip：原始NDJSON/JSONL可以直接是.gz，已有导出的GeoJSON/CSV/NDJSON及report/run-state也可以是.gz。无需先解压，也无需新增第三方库。SQLite本身仍需可查询的未压缩数据库；不要将.sqlite3.gz当数据库。
 
@@ -20,3 +24,5 @@ gzip：原始NDJSON/JSONL可以直接是.gz，已有导出的GeoJSON/CSV/NDJSON�
 详细限制、参数、gzip偏移兼容及后续重绘方法见 route_semantics/INCREMENTAL.txt。未承诺600万条一天完成。
 
 本次审查与详细变更见包内route_semantics/RELEASE_NOTES.txt。v4.1修正缓存过期、路径覆盖、任务互斥、决策重复和空业务编号问题。已完成旧v4队列需要重新审计时加--force，仍复用内部缓存。
+
+v4.2修正高程迁移：原始路线逐点继承，重绘路线按分段和行进顺序匹配。已有v4.1结果可作为existing-output，只运行upgrade，复用原缓存，无需重新prepare或规划。详见包内INCREMENTAL.txt及RELEASE_NOTES.txt。

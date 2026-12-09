@@ -22,7 +22,7 @@ from .coverage_view import export
 from .density_batch import run as index_density
 from .overlap_index import run as index_overlap
 
-VERSION = "route-density-delivery-4.1"
+VERSION = "route-density-delivery-4.2"
 
 
 def apply_policy(database, policy):
