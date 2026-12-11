@@ -12,7 +12,7 @@ def main():
     prepare.add_argument("--cache", required=True)
     prepare.add_argument("--source-root", help="Directory containing original NDJSON basenames")
     prepare.add_argument("--source-map", help="JSON object mapping original absolute source paths to actual paths")
-    prepare.add_argument("--id-field", default="topRouteId")
+    prepare.add_argument("--id-field", default=None)
     upgrade = commands.add_parser("upgrade", help="Reuse final selections and geometries; add routeid and elevation")
     upgrade.add_argument("--database", required=True)
     upgrade.add_argument("--cache", required=True)
@@ -22,6 +22,7 @@ def main():
     upgrade.add_argument("--osm", help="Optional OSM XML; only explicit node ele tags are used")
     upgrade.add_argument("--original-match-m", type=float, default=20)
     upgrade.add_argument("--expanded-match-m", type=float, default=80)
+    upgrade.add_argument("--business-fields", help="JSON file containing explicit business metric paths and units")
     upgrade.add_argument("--height-gap-m", type=float, default=100)
     smoothing = upgrade.add_mutually_exclusive_group()
     smoothing.add_argument("--smooth-estimates", dest="smooth_estimates", action="store_true",
@@ -52,9 +53,11 @@ def main():
         result = prepare(args.database, args.cache, source_map, args.source_root, args.id_field)
     elif args.action == "upgrade":
         from .incremental_export import upgrade
+        from .business_source import load_fields
         result = upgrade(args.database, args.cache, args.existing_output, args.output_dir,
                          args.dem_dir, args.osm, args.original_match_m,
-                         args.expanded_match_m, args.height_gap_m, args.smooth_estimates)
+                         args.expanded_match_m, args.height_gap_m, args.smooth_estimates,
+                         business_fields=load_fields(args.business_fields))
     elif args.action == "run":
         from .control_replay import run
         result = run(args.database, args.cache, args.graph_version, args.url,

@@ -32,6 +32,11 @@ class PackageTests(unittest.TestCase):
                 )
                 self.assertIn("route_semantics/方案介绍.md", archive.namelist())
                 self.assertIn("route_semantics/DELIVERY.md", archive.namelist())
+                self.assertEqual(manifest["version"], "route-density-delivery-4.4")
+                for name in ("business_routes.py", "business_source.py", "BUSINESS_OUTPUT.md",
+                             "examples/business-fields.example.json", "examples/business-route.ndjson"):
+                    self.assertIn("route_semantics/" + name, archive.namelist())
+                self.assertIn("tests/test_business_output.py", archive.namelist())
                 self.assertTrue(
                     all(
                         json.loads(line)["synthetic"]

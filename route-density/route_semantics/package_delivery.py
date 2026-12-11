@@ -6,7 +6,7 @@ import json
 import zipfile
 from pathlib import Path
 
-VERSION = "route-density-delivery-4.2"
+VERSION = "route-density-delivery-4.4"
 MODULE_FILES = [
     "COVERAGE.md",
     "DEDUP.md",
@@ -20,6 +20,13 @@ MODULE_FILES = [
     "__init__.py",
     "adapters.py",
     "build_gallery.py",
+    "business_metrics.py",
+    "business_routes.py",
+    "business_source.py",
+    "FINAL_USAGE.txt",
+    "BUSINESS_OUTPUT.md",
+    "examples/business-fields.example.json",
+    "examples/business-route.ndjson",
     "city-route.schema.json",
     "city_finalize.py",
     "city_limited.py",
@@ -96,6 +103,9 @@ TESTS = [
     "test_incremental_extensions.py",
     "test_review_regressions.py",
     "test_ordered_elevation.py",
+    "test_business_metrics.py",
+    "test_business_routes.py",
+    "test_business_output.py",
     "test_package_delivery.py",
     "test_density_policy.cjs",
     "test_final_policy.cjs",
@@ -107,7 +117,9 @@ TESTS = [
 ]
 README = """# 历史路线密度筛选算法包
 
-先阅读 [算法包交付与运行说明](route_semantics/DELIVERY.md)和[输入输出约定](route_semantics/INPUT_OUTPUT.md)。
+先读 [最终使用说明](route_semantics/FINAL_USAGE.txt)：复用旧产物、不重新规划或筛选，默认保留原业务时长/均速及其他元数据，计算最终距离、爬升、下降并新增标签。业务主文件是 routes.ndjson，不是 selected_routes.ndjson。
+
+高级流程见 [算法包交付与运行说明](route_semantics/DELIVERY.md)和[输入输出约定](route_semantics/INPUT_OUTPUT.md)。
 当前有完整几何的待审核重建按用户确认接受；历史成都3275条结果尚未按此规则重算。
 对外讲解使用 [方案介绍](route_semantics/方案介绍.md)。
 
@@ -115,7 +127,11 @@ README = """# 历史路线密度筛选算法包
 
 v4.2支持batch按区域清单顺序处理和恢复，模板为route_semantics/examples/regions.example.json；原始NDJSON和已有GeoJSON/CSV/NDJSON等输入支持gzip流式读取。原始路线按核验点序继承高程，重绘路线按同分段顺序迁移；默认对仍未补齐的重绘分段启用平滑估计，候选半径逐级最多500米，输出标记elevation_estimates。已有完整XYZ分段不改动；--no-smooth-estimates或区域配置smooth_estimates=false可关闭估计。估计不是新增实测海拔，详见INCREMENTAL.txt。均不需要新的第三方库或外部高程服务。
 
-包含源码、14条明确标记的合成样例、测试和版本清单；不含真实轨迹、数据库、路网图或引擎运行时。
+v4.3新增完整业务路线routes.ndjson，保留原始路线/分段字段并由算法计算距离、爬升、下降、时长、均速。原业务统计键的路径和单位通过--business-fields显式配置，详见route_semantics/BUSINESS_OUTPUT.md；未知字段不猜测覆盖，缺少观测时输出null及原因。旧缓存需重新prepare以补全完整原始记录，然后upgrade复用原有规划和选择。
+
+v4.4仅统一业务输出统计：DistanceCalc Haversine距离（6371009米半径）、AscentCalc默认EMA 0.3与5米阈值，每分段重置。route_metrics记录calculation_policy。已有v4.3完整缓存直接upgrade到新目录，不重跑规划和筛选；时长/均速单位仍不猜测。
+
+包含源码、14条明确标记的密度合成样例、独立完整业务样例、测试和版本清单；不含真实轨迹、数据库、路网图或引擎运行时。
 运行环境为Linux/WSL，详细依赖及新重建的GraphHopper准备条件见运行说明。
 
 快速验证：
@@ -165,7 +181,7 @@ def build(output):
         "version": VERSION,
         "source_only": True,
         "reconstruction_acceptance": "candidate_or_review_with_geometry",
-        "release": "2026-12-07-ordered-height-1",
+        "release": "2026-12-10-business-routes-2",
         "real_traces_included": False,
         "files": {
             name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}

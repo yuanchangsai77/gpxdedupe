@@ -1,28 +1,129 @@
-当前推荐包：route-density-incremental-v4.2.zip
+路线融合完整业务输出算法包 v4.4 — 最终使用说明
+================================================
 
-直接解压到新程序目录，指向已有数据库、原始数据和旧输出，不要重新入库或重跑全量规划。v3增量缓存可继续复用。
+一、交付文件与用途
 
-批量区域：
-1. 编辑包内 route_semantics/examples/regions.example.json，各区域填写实际database、cache、source_root、existing_output、output_dir。相对路径以清单所在目录为基准。
-2. 在解压目录执行一次：
+算法包：route-density-incremental-v4.4.zip
+校验文件：route-density-incremental-v4.4.zip.sha256
+版本：route-density-delivery-4.4；业务输出版本：business-routes-2。
+
+本次按已确认口径交付：复用已有路线处理结果；原始入选路线保留原点；重绘入选路线使用已有最终重绘点；其他原业务信息搬过来，增加计算指标、原始/重绘标签和追溯信息。无需下游重新拼装业务对象或计算新增距离、爬升、下降。
+
+此包仅含算法源码、合成样例、测试和文档，不含成都等真实轨迹、数据库、完整缓存、路网和规划引擎。不要把本包当成真实数据结果包。旧版包保留作历史记录，本次只使用v4.4，不需逐版本安装。
+
+二、最终业务格式和字段口径
+
+主业务输出为routes.ndjson，UTF-8、一行一个完整JSON对象，与成都原始NDJSON保留同一业务层级。
+
+1. 保留原字段：业务编号、活动类型、描述、创建修改信息、routeMetadata、分段属性及未知原字段。
+2. segments[].routePoints：最终采用的经纬度及可用高程；不跨断段连接。
+3. 原始路线按相同点序保留逐点信息。重绘改变点数/位置后，不将无法对应的心率、逐点时间等观测随意搬运，而是保留字段集并置null。成都已核验的原点字段仅为经纬度和高程。
+4. 原业务时长和平均速度（例如routeMetadata.duration、averageSpeed）直接保留原值，不要求下游补算。不要误把新增标准字段为空理解为原字段丢失。
+5. 原有距离/爬升/下降汇总、起终点和中心点对象默认也保留原值，不自动声称它们已按重绘刷新。要看最终几何的新计算值，使用route_metrics。
+6. 新增route_metrics：
+   total_distance_m：DistanceCalc的Haversine距离，地球半径6371009米，各有效分段求和；不计高差或分段间隙。
+   elevation_gain_m / elevation_loss_m：AscentCalc默认算法，EMA系数0.3、严格5米阈值、趋势累计；各分段重新初始化，未接受的尾部不强补。
+   total_duration_s / average_speed_mps：可选标准化指标。有显式时长映射或有效带时区点时间才赋值；否则null并附原因。成都当前未配置时长单位，原时长均速仍在原字段中。
+   calculation_policy、sources、completeness、unavailable_reasons：计算参数、来源和完整性说明。
+7. 新增_route_density：
+   internal_route_id：内部路线编号，不替代原topRouteId。
+   geometry_kind：original=最终采用原轨迹，rebuilt=最终采用重绘轨迹。
+   source_sha256：原记录证据摘要。
+   business_routes_version：business-routes-2。
+
+route_metrics或_route_density与源记录同名冲突时明确失败，不覆盖原业务字段。
+高程缺失不填0；滤波后的0爬升只是算法结果，不是地形或测量精度认证。算法对点采样和迁移高程敏感，已估计的高程不是新增实测数据。
+
+三、运行环境与安装
+
+运行环境：Linux或Windows下WSL Ubuntu；Python 3.11及以上。完整筛选功能还需要Node；新道路重建需要GraphHopper等条件。下面的增量升级不调用规划器，不需要启动GraphHopper，也不需要重新准备路网。
+
+解压到新的程序目录，不要覆盖旧程序或把新输出放进旧结果目录。在解压根目录运行：
+
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.lock.txt
+
+本包是源码包。仅运行prepare/upgrade无需编译原生几何内核；若要运行完整测试或新的重建，按后面的测试命令编译。
+
+四、已有v4.3/v4.4完整缓存：只跑upgrade（推荐）
+
+准备输入：
+- database：原算法项目SQLite库，包含源证据和重绘几何，不是任意SQLite。
+- cache：已经补齐完整源记录的增量SQLite缓存，必须与database对应。
+- existing-output：此前成功输出目录，至少含routes.geojson、report.json、run-state.json；有decisions.csv、selected_routes.ndjson时也会校验和更新。
+- output-dir：新的独立结果目录，不得与旧结果目录相同。
+
+替换下列示例路径后，在新程序根目录执行：
+
+python -m route_semantics.incremental upgrade --database /data/city.sqlite3 --cache /data/incremental.sqlite3 --existing-output /data/previous-result --output-dir /data/result-v4.4
+
+本口径不用--business-fields。原业务字段保持原值，新增三项几何指标由算法计算。已完成完整prepare的缓存不需要重新prepare。
+
+不会重跑：入库、道路规划、密度计算、最终路线筛选。
+会执行：证据/选集核验、复用或补齐可取得的高程、完整业务对象导出、三项指标计算。
+
+五、只有v3/v4/v4.1/v4.2旧缓存：先补全一次原始记录
+
+旧缓存通常只存编号、控制点和高程，需要原始NDJSON补齐完整原信息。先prepare，再按第四节upgrade；不会因此重新规划。
+
+python -m route_semantics.incremental prepare --database /data/city.sqlite3 --cache /data/incremental.sqlite3 --source-root /data/original
+python -m route_semantics.incremental upgrade --database /data/city.sqlite3 --cache /data/incremental.sqlite3 --existing-output /data/previous-result --output-dir /data/result-v4.4
+
+source-root按库内原文件名寻找文件。文件迁移且改名时用--source-map sources.json，其中JSON为“库中原路径”:“当前实际路径”的对象。默认业务编号取topRouteId；已有缓存的编号字段设置会复用。源偏移/SHA不一致、缺完整源记录、缺业务编号会报错，不以内部编号冒充。
+
+建议先备份旧缓存；不要在任务执行中直接复制正在写入的SQLite。prepare会向指定缓存增加完整记录，主项目库以只读方式使用。仅旧缓存没有完整记录时需读原文件；补齐完成后upgrade可从缓存读取。
+
+gzip：原始NDJSON及已有GeoJSON/CSV/NDJSON/report/run-state支持.gz；SQLite必须是未压缩且可查询的数据库。
+
+六、多个区域依次处理
+
+编辑包内route_semantics/examples/regions.example.json，填写各区域database、cache、existing_output、output_dir；source_root/source_map在需要补齐时填写。不同区域使用独立缓存和输出目录。默认mode=upgrade，不使用mode=replay。
+
 python -m route_semantics.incremental batch --regions-list route_semantics/examples/regions.example.json
 
-按数组顺序自动处理所有区域并保存状态；重跑跳过校验一致的已完成区域。默认失败后记录并继续其他区域，最终有失败返回非零；--stop-on-error可首错停止。每区使用独立缓存和新输出目录。默认mode=upgrade，不规划；确需单次重绘可用mode=replay并设置graph_version、workers、max_inflight。
+按清单顺序处理；默认记录失败后继续，最后返回非零；--stop-on-error首错停止。重跑会核验版本/参数/文件后跳过一致的已完成区域。batch内部会调用prepare；完整缓存会快速复用，不重复提取完整记录。不要删除旧缓存来强制升级。
 
-单一区域仍可使用prepare和upgrade。v4.2默认开启平滑估计：先按原始点序和重绘顺序迁移高程，对仍未补齐的重绘分段使用同分段候选与高度连续性匹配，并平滑尖峰；候选半径逐级最多500米。已有完整XYZ分段不改动；不改原经纬度、分段或入选集合。估计值通过elevation_estimates标记，不是新增实测海拔。严格模式可传--no-smooth-estimates，批量区域可设置smooth_estimates=false。
+七、如何确认成功和取结果
 
-单区命令（在解压目录执行，替换实际路径；缓存已准备好可跳过第一条）：
-python -m route_semantics.incremental prepare --database work/routes.sqlite3 --cache work/incremental.sqlite3 --source-root data
-python -m route_semantics.incremental upgrade --database work/routes.sqlite3 --cache work/incremental.sqlite3 --existing-output work/final-result --output-dir work/final-result-v4.2
+必须同时满足：命令退出码0；新目录run-state.json中的state为succeeded。失败后即使有旧报告或部分文件也不能交付。不要并发读取仍在写入的目录。
 
-gzip：原始NDJSON/JSONL可以直接是.gz，已有导出的GeoJSON/CSV/NDJSON及report/run-state也可以是.gz。无需先解压，也无需新增第三方库。SQLite本身仍需可查询的未压缩数据库；不要将.sqlite3.gz当数据库。
+routes.ndjson：完整业务路线，供下游直接消费，优先使用。
+routes.geojson：同一选集的MultiLineString几何，properties含geometry_kind、routeid和route_metrics。
+selected_routes.ndjson：轻量决策清单，不是完整业务对象。
+decisions.csv：全部输入路线的决策，包含未入选行；统计最终重绘占比先筛selected=1。
+report.json：产物清单与enrichment统计；本次增量耗时看enrichment.elapsed_s。历史delivery_elapsed_s等可能来自旧轮次，不当成本次耗时。
 
-同一批真实历史100条样本：可匹配海拔点比例从约99.2%提高到99.70%；完整三维路线32条提高到80条；剩余243个点为高度冲突，20条路线仍保持二维，没有填假高度。此验证没有使用外部高程，没有重跑规划或筛选。高覆盖不代表新增实测精度。
+重绘占比：routes.ndjson中_route_density.geometry_kind为rebuilt的数量 / routes.ndjson总行数。不是所有重绘成功输入数 / 输入总数。
 
-新结果先检查run-state.json为succeeded，再使用routes.geojson、decisions.csv和report.json。routeid是原业务编号，route_id仍是内部编号。
+八、可选：明确单位后同步原业务统计键
 
-详细限制、参数、gzip偏移兼容及后续重绘方法见 route_semantics/INCREMENTAL.txt。未承诺600万条一天完成。
+当前默认不需要此项，不要直接套用合成字段示例覆盖成都字段。
+--business-fields指向JSON映射：五个标准指标名 -> {"path":"原字段对象路径","unit":"单位"}。
+示例route_semantics/examples/business-fields.example.json仅对应合成summary字段。允许m/km、s/ms/min/h、m/s/km/h，按指标匹配。只同步显式指定路径，不支持数组路径；映射时长同时作为来源。单位未确认时不要猜。
 
-本次审查与详细变更见包内route_semantics/RELEASE_NOTES.txt。v4.1修正缓存过期、路径覆盖、任务互斥、决策重复和空业务编号问题。已完成旧v4队列需要重新审计时加--force，仍复用内部缓存。
+九、成都已完成的实测（非性能承诺）
 
-v4.2修正高程迁移：原始路线逐点继承，重绘路线按分段和行进顺序匹配。已有v4.1结果可作为existing-output，只运行upgrade，复用原缓存，无需重新prepare或规划。详见包内INCREMENTAL.txt及RELEASE_NOTES.txt。
+42,130条输入，复用历史最终3,275条：470条原始、2,805条重绘，重绘占85.65%。
+首次为旧缓存补全完整记录：689.3秒；v4.3导出34.2秒；后续prepare检查约1.35秒。
+v4.4复用完整缓存只升级输出：64.8秒。没有重跑prepare、规划或筛选，规划请求0。该轮写盘环境与前轮不同，不能据此直接推断版本速度差异。
+已逐条验证原字段和XYZ几何不变，只更新新增计算统计与版本；170项Python测试和5个JavaScript策略套件通过。
+
+本机已有v4.4成都结果：
+D:\7281\workspace\gpxdedupe\work\chengdu-v4.4-business-metrics-20261210\routes.ndjson
+该路径及WSL缓存位置是本机验证产物，不属于算法ZIP；移交其他机器需另外携带相应项目库、完整缓存及旧产物，不可照抄临时路径。WSL /tmp下历史备份不是永久存储，请自行备份后再依赖它运行。
+
+十、独立测试（开发/验收，可选）
+
+在解压根目录，Linux安装gcc及Node后：
+mkdir -p route_semantics/__pycache__
+gcc -O3 -shared -fPIC route_semantics/fast_frechet.c -o route_semantics/__pycache__/_fast_frechet_v3.so -lm
+PYTHONPATH=. python -m unittest discover -s tests -q
+node tests/test_density_policy.cjs
+node tests/test_final_policy.cjs
+node tests/test_overlap_policy.cjs
+node tests/test_rebuilt_dedup.cjs
+node tests/test_route_motion.cjs
+
+包内manifest.json记录每个文件的SHA256，VERSION.txt记录版本。Linux可用sha256sum -c route-density-incremental-v4.4.zip.sha256校验ZIP；该命令在ZIP及.sha256所在目录执行。
+更详细业务规则见route_semantics/BUSINESS_OUTPUT.md；历史功能/高级参数见INCREMENTAL.txt、DELIVERY.md和RELEASE_NOTES.txt。它们的旧版示例或历史数据不替代本最终说明。

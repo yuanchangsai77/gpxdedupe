@@ -18,7 +18,7 @@ from .ordered_elevation import aligned_parts, OrderedElevation, smooth_transfer,
 @locked_cache
 def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
             osm=None, maximum_distance=20, expanded_distance=80, maximum_gap=100,
-            smooth_estimates=True):
+            smooth_estimates=True, business_fields=None):
     if not math.isfinite(maximum_distance) or not 0 <= maximum_distance <= 100:
         raise ValueError("original elevation matching distance must be 0..100 metres")
     if not math.isfinite(expanded_distance) or not 0 <= expanded_distance <= 100:
@@ -49,6 +49,8 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
     store = None
     db = None
     elevations = None
+    originals = None
+    record_stream = None
     counts = Counter({k: 0 for k in (
         "routes", "xyz_routes", "xy_routes", "original_points", "osm_points",
         "dem_points", "existing_points", "missing_points", "decision_rows",
@@ -59,6 +61,8 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
     try:
         store = CityStore(database, initialize=False)
         db = connect(cache)
+        from .business_source import SourceRecords, build_business_record
+        originals = SourceRecords(store, cache)
         state_path = existing_file(source, "run-state.json")
         with open_text(state_path) as stream:
             old_state = json.load(stream)
@@ -74,6 +78,7 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
         # This disk-backed set also prevents duplicate IDs in huge collections.
         db.execute("CREATE TEMP TABLE exported_ids(id INTEGER PRIMARY KEY, kind TEXT)")
         temporary = root / "routes.next.geojson"
+        record_stream = (root / "routes.next.ndjson").open("w", encoding="utf-8")
         with temporary.open("w", encoding="utf-8") as stream:
             stream.write('{"type":"FeatureCollection","features":[')
             for feature in features(existing_file(source, "routes.geojson")):
@@ -194,7 +199,17 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                     # No estimated XYZ is delivered when any part remains XY.
                     props.pop("elevation_estimates", None)
                 counts["smooth_estimated_routes"] += int(bool(props.get("elevation_estimates")))
-                props["routeid"] = json.loads(prepared["business_id"])
+                original = originals.get(row)
+                identifier = originals.business_id(original, row)
+                if identifier != json.loads(prepared["business_id"]):
+                    raise ValueError(f"original business ID/cache evidence mismatch: route {rid}")
+                if "routeid" in props and props["routeid"] != identifier:
+                    raise ValueError(f"existing original business ID mismatch: route {rid}")
+                props["routeid"] = identifier
+                full = build_business_record(original, geometry["coordinates"], kind, row, business_fields)
+                props["route_metrics"] = full["route_metrics"]
+                json.dump(full, record_stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+                record_stream.write("\n")
                 counts["xy_routes" if missing else "xyz_routes"] += 1
                 if counts["routes"]:
                     stream.write(",")
@@ -204,6 +219,7 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                     elevations.db.commit()
                     db.commit()
             stream.write("]}")
+        record_stream.close()
         if counts["routes"] != prior_report.get("exported_routes"):
             raise ValueError("existing report/GeoJSON route count mismatch")
         # All-route CSV mappings are streamed; no giant in-memory ID dictionary.
@@ -236,7 +252,6 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                     counts["decision_rows"] += 1
             if prior_report.get("total") is not None and counts["decision_rows"] != prior_report["total"]:
                 raise ValueError("existing decision count differs from report")
-            (root / "decisions.next.csv").replace(root / "decisions.csv")
         ndjson = existing_file(source, "selected_routes.ndjson", required=False)
         if ndjson:
             db.execute("CREATE TEMP TABLE selected_ids(id INTEGER PRIMARY KEY)")
@@ -253,10 +268,15 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
                     dst.write(json.dumps(record, ensure_ascii=False) + "\n")
             if db.execute("SELECT count(*) FROM selected_ids").fetchone()[0] != counts["routes"]:
                 raise ValueError("selected NDJSON route count differs")
+        # Publish only after every evidence/selection check has completed.
+        if decisions_path:
+            (root / "decisions.next.csv").replace(root / "decisions.csv")
+        if ndjson:
             (root / "selected_routes.next.ndjson").replace(root / "selected_routes.ndjson")
+        (root / "routes.next.ndjson").replace(root / "routes.ndjson")
         temporary.replace(root / "routes.geojson")
         artifacts = [name for name in (
-            "routes.geojson", "decisions.csv", "selected_routes.ndjson", "elevation-cache.sqlite3",
+            "routes.geojson", "routes.ndjson", "decisions.csv", "selected_routes.ndjson", "elevation-cache.sqlite3",
         ) if (root / name).is_file()] + ["report.json", "run-state.json"]
         report = {**prior_report, "artifacts": artifacts, "enrichment": {
             **dict(counts), "height_transfer_version": HEIGHT_VERSION, "routing_requests": 0, "reused_stage2": True,
@@ -282,6 +302,10 @@ def upgrade(database, cache, existing_output, output_dir, dem_dir=None,
         write_run_state(root, "failed", error_type=type(exc).__name__, error=str(exc)[:1000])
         raise
     finally:
+        if record_stream is not None:
+            record_stream.close()
+        if originals is not None:
+            originals.close()
         if elevations:
             elevations.close()
         if db:

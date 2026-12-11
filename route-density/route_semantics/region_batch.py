@@ -13,7 +13,7 @@ from .source_io import existing_file, open_text, resolve_original
 VERSION = "region-queue-1"
 PATHS = {"database", "cache", "existing_output", "output_dir", "source_root", "dem_dir", "osm"}
 OPTIONS = {"name", "enabled", "mode", "id_field", "source_map", "original_match_m",
-           "expanded_match_m", "height_gap_m", "smooth_estimates", "graph_version", "url", "workers", "max_inflight", "limit"}
+           "business_fields", "expanded_match_m", "height_gap_m", "smooth_estimates", "graph_version", "url", "workers", "max_inflight", "limit"}
 
 
 def write_state(path, state):
@@ -68,6 +68,8 @@ def load_regions(path):
             if not isinstance(region[field], str) or not region[field]:
                 raise ValueError("region paths must be nonempty strings")
             region[field] = absolute(region[field])
+        from .business_source import load_fields
+        region["business_fields"] = load_fields(region.get("business_fields"), path.parent)
         mapping = region.get("source_map", {})
         if isinstance(mapping, str):
             with open_text(absolute(mapping)) as stream:
@@ -111,7 +113,7 @@ def stamp(path):
 def input_fingerprint(region):
     files = [stamp(region["database"]), stamp(region["database"] + "-wal")]
     if region["mode"] == "upgrade":
-        for name in ("routes.geojson", "report.json", "run-state.json", "decisions.csv", "selected_routes.ndjson"):
+        for name in ("routes.geojson", "routes.ndjson", "report.json", "run-state.json", "decisions.csv", "selected_routes.ndjson"):
             actual = existing_file(region["existing_output"], name, required=False)
             files.append(stamp(actual or Path(region["existing_output"])/name))
     # Changes to original gzip files or local elevation tiles trigger rechecking,
@@ -125,7 +127,8 @@ def input_fingerprint(region):
         files.extend(stamp(p) for p in sorted(Path(region["dem_dir"]).rglob("*")) if p.is_file())
     from .ordered_elevation import VERSION as height_version
     algorithm = height_version if region["mode"] == "upgrade" else None
-    return hashlib.sha256(json.dumps([VERSION, algorithm, region, files], sort_keys=True).encode()).hexdigest()
+    from .business_routes import VERSION as business_version
+    return hashlib.sha256(json.dumps([VERSION, algorithm, business_version, region, files], sort_keys=True).encode()).hexdigest()
 
 
 def output_stamp(region):
@@ -139,18 +142,18 @@ def output_stamp(region):
         succeeded = False
     if not succeeded:
         return None
-    files = [root/name for name in ("routes.geojson", "report.json", "run-state.json", "decisions.csv", "selected_routes.ndjson")]
-    if not all(p.is_file() for p in files[:3]):
+    files = [root/name for name in ("routes.geojson", "routes.ndjson", "report.json", "run-state.json", "decisions.csv", "selected_routes.ndjson")]
+    if not all(p.is_file() for p in files[:4]):
         return None
     return [stamp(p) for p in files]
 
 
 def execute(region):
     from .incremental_store import prepare
-    prepared = prepare(region["database"], region["cache"], region["source_map"], region.get("source_root"), region.get("id_field", "topRouteId"))
+    prepared = prepare(region["database"], region["cache"], region["source_map"], region.get("source_root"), region.get("id_field"))
     if region["mode"] == "upgrade":
         from .incremental_export import upgrade
-        result = upgrade(region["database"], region["cache"], region["existing_output"], region["output_dir"], region.get("dem_dir"), region.get("osm"), region.get("original_match_m", 20), region.get("expanded_match_m", 80), region.get("height_gap_m", 100), smooth_estimates=region.get("smooth_estimates", True))
+        result = upgrade(region["database"], region["cache"], region["existing_output"], region["output_dir"], region.get("dem_dir"), region.get("osm"), region.get("original_match_m", 20), region.get("expanded_match_m", 80), region.get("height_gap_m", 100), smooth_estimates=region.get("smooth_estimates", True), business_fields=region.get("business_fields"))
     else:
         from .control_replay import run
         result = run(region["database"], region["cache"], region["graph_version"], region.get("url", "http://127.0.0.1:18989"), region.get("workers", 8), region.get("max_inflight"), region.get("limit", 0))
@@ -169,7 +172,7 @@ def run_regions(regions_list, state_file=None, stop_on_error=False, force=False)
             protected.update(region[name]+suffix for suffix in ("", "-wal", "-shm", ".runner.lock", ".lock"))
         for name in ("existing_output", "output_dir"):
             if region.get(name):
-                protected.update(str(Path(region[name])/file) for file in ("run-state.json", "report.json", "routes.geojson", "routes.geojson.gz", "decisions.csv", "decisions.csv.gz", "selected_routes.ndjson", "selected_routes.ndjson.gz"))
+                protected.update(str(Path(region[name])/file) for file in ("run-state.json", "report.json", "routes.geojson", "routes.geojson.gz", "routes.ndjson", "routes.ndjson.gz", "routes.next.ndjson", "decisions.csv", "decisions.csv.gz", "selected_routes.ndjson", "selected_routes.ndjson.gz"))
     protected.update(str(Path(region[name]) / (file + suffix))
                      for region in regions for name in ("existing_output", "output_dir") if region.get(name)
                      for file in ("report.json", "run-state.json", "delivery.lock", "elevation-cache.sqlite3")

@@ -81,6 +81,8 @@ def _ingest_source(source, store):
             parts = []
             error = None
             codes = []
+            record = None
+            packed_record = None
             try:
                 record = json.loads(raw)
                 if not isinstance(record, dict):
@@ -115,6 +117,13 @@ def _ingest_source(source, store):
             except (ValueError, KeyError, TypeError) as exc:
                 error = str(exc)[:200]
                 parts = []
+            # Non-standard NaN/invalid input must retain the existing ingestion
+            # failure/checkpoint behavior; strict record serialization is ancillary.
+            if isinstance(record, dict):
+                try:
+                    packed_record = pack(record)
+                except (ValueError, TypeError, UnicodeError):
+                    pass
             flat = [p for points in parts for p in points]
             bounds = (
                 (
@@ -147,6 +156,11 @@ def _ingest_source(source, store):
                 "SELECT id FROM routes WHERE source_id=? AND source_offset=?",
                 (namespace, offset),
             ).fetchone()
+            if packed_record is not None:
+                store.db.execute(
+                    "INSERT OR REPLACE INTO route_records VALUES(?,?,?)",
+                    (row[0], hashlib.sha256(raw).hexdigest(), packed_record),
+                )
             if flat:
                 store.db.execute(
                     "INSERT OR REPLACE INTO route_bounds VALUES(?,?,?,?,?)",

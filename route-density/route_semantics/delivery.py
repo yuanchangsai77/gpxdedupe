@@ -22,7 +22,7 @@ from .coverage_view import export
 from .density_batch import run as index_density
 from .overlap_index import run as index_overlap
 
-VERSION = "route-density-delivery-4.2"
+VERSION = "route-density-delivery-4.4"
 
 
 def apply_policy(database, policy):
@@ -103,17 +103,31 @@ def apply_policy(database, policy):
         db.close()
 
 
-def export_geometries(source, records, output, metadata_cache=None):
+def export_geometries(source, records, output, metadata_cache=None, records_output=None, field_map=None):
     if Path(source).resolve() == Path(output).resolve():
         raise ValueError("geometry output must differ from source")
     from .path_safety import protect_outputs
-    protect_outputs((source, metadata_cache), (output, Path(output).with_suffix(".next.geojson")))
+    outputs = [output, Path(output).with_suffix(".next.geojson")]
+    records_temporary = None
+    if records_output is not None:
+        records_output = Path(records_output)
+        records_temporary = records_output.with_name(records_output.stem + ".next" + records_output.suffix)
+        outputs.extend((records_output, records_temporary))
+    if len({str(Path(p).resolve()) for p in outputs}) != len(outputs):
+        raise ValueError("geometry and business record outputs must differ")
+    protect_outputs((source, metadata_cache), outputs)
     store = CityStore(source, initialize=False)
     destination = Path(output)
     temporary = destination.with_suffix(".next.geojson")
     count = 0
     business = None
+    originals = None
+    record_stream = None
     try:
+        if records_output is not None:
+            from .business_source import SourceRecords
+            originals = SourceRecords(store, metadata_cache)
+            record_stream = records_temporary.open("w", encoding="utf8")
         if metadata_cache:
             from .incremental_store import BusinessLookup
             business = BusinessLookup(source, metadata_cache)
@@ -123,7 +137,7 @@ def export_geometries(source, records, output, metadata_cache=None):
                 if not record["keep"]:
                     continue
                 row = store.db.execute(
-                    "SELECT state,parts,rebuilt,graph_version,algorithm_version,content_sha256 FROM routes WHERE id=?",
+                    "SELECT id,source_id,source_offset,state,parts,rebuilt,graph_version,algorithm_version,content_sha256 FROM routes WHERE id=?",
                     (record["id"],),
                 ).fetchone()
                 if row is None:
@@ -160,6 +174,23 @@ def export_geometries(source, records, output, metadata_cache=None):
                     feature["properties"]["routeid"] = business.get(record["id"])
                     if feature["properties"]["routeid"] is None:
                         raise ValueError("selected route has no original business ID")
+                if originals is not None:
+                    from .business_source import build_business_record
+                    original = originals.get(row)
+                    if metadata_cache:
+                        identifier = originals.business_id(original, row)
+                    else:
+                        identifier = original.get(originals.id_field)
+                        if isinstance(identifier, bool) or not isinstance(identifier, (str, int)) or identifier == "":
+                            identifier = None
+                    if business and business.get(record["id"]) != identifier:
+                        raise ValueError("original business ID/cache evidence mismatch")
+                    full = build_business_record(original, parts, kind, row, field_map)
+                    if identifier is not None:
+                        feature["properties"]["routeid"] = identifier
+                    feature["properties"]["route_metrics"] = full["route_metrics"]
+                    json.dump(full, record_stream, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+                    record_stream.write("\n")
                 if count:
                     stream.write(",")
                 json.dump(
@@ -171,9 +202,16 @@ def export_geometries(source, records, output, metadata_cache=None):
                 )
                 count += 1
             stream.write("]}")
+        if record_stream is not None:
+            record_stream.close()
+            records_temporary.replace(records_output)
         temporary.replace(destination)
         return count
     finally:
+        if record_stream is not None:
+            record_stream.close()
+        if originals is not None:
+            originals.close()
         if business:
             business.close()
         store.db.close()
@@ -245,6 +283,7 @@ def select(
     overlap_mode="compact",
     overlap_fraction=0.5,
     metadata_cache=None,
+    business_fields=None,
 ):
     if (
         not math.isfinite(threshold)
@@ -379,7 +418,8 @@ def select(
                             )
                             + "\n"
                         )
-            geometry_count = export_geometries(database, rows, root / "routes.geojson", metadata_cache)
+            geometry_count = export_geometries(database, rows, root / "routes.geojson", metadata_cache,
+                                               root / "routes.ndjson", business_fields)
             from .final_view import export as export_final_view
 
             export_final_view(
@@ -403,6 +443,7 @@ def select(
                     "decisions.csv",
                     "selected_routes.ndjson",
                     "routes.geojson",
+                    "routes.ndjson",
                     "final-routes.html",
                     "index.html",
                 ],
@@ -431,12 +472,15 @@ def main():
     p.add_argument("--low-fraction", type=float, default=0.2)
     p.add_argument("--minimum-meters", type=float, default=500)
     p.add_argument("--node", default="node")
+    p.add_argument("--business-fields", help="JSON file containing explicit business metric paths and units")
     p.add_argument("--metadata-cache", help="Prepared incremental SQLite cache; adds original business routeid")
     p.add_argument(
         "--overlap-mode", choices=["compact", "coverage", "off"], default="compact"
     )
     p.add_argument("--overlap-fraction", type=float, default=0.5)
     a = p.parse_args()
+    from .business_source import load_fields
+    field_map = load_fields(a.business_fields)
     os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
     resource.setrlimit(resource.RLIMIT_AS, (2 * 1024**3, 2 * 1024**3))
     print(
@@ -452,6 +496,7 @@ def main():
                 a.overlap_mode,
                 a.overlap_fraction,
                 a.metadata_cache,
+                field_map,
             ),
             ensure_ascii=False,
         )

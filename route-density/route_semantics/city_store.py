@@ -38,6 +38,7 @@ class CityStore:
         self.db.executescript("""PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON;
         CREATE TABLE IF NOT EXISTS sources(id TEXT PRIMARY KEY,path TEXT,size INTEGER,mtime_ns INTEGER,offset INTEGER DEFAULT 0,complete INTEGER DEFAULT 0);
         CREATE TABLE IF NOT EXISTS routes(id INTEGER PRIMARY KEY,source_id TEXT REFERENCES sources(id),source_offset INTEGER,content_sha256 TEXT,activity_codes TEXT,parts BLOB,display BLOB,point_count INTEGER,distance_m REAL,min_lon REAL,max_lon REAL,min_lat REAL,max_lat REAL,state TEXT DEFAULT 'queued',error TEXT,definition BLOB,rebuilt BLOB,rebuilt_display BLOB,graph_version TEXT,algorithm_version TEXT,updated REAL,UNIQUE(source_id,source_offset));
+        CREATE TABLE IF NOT EXISTS route_records(route_id INTEGER PRIMARY KEY REFERENCES routes(id),source_sha TEXT NOT NULL,record BLOB NOT NULL);
         CREATE VIRTUAL TABLE IF NOT EXISTS route_bounds USING rtree(id,min_lon,max_lon,min_lat,max_lat);
         CREATE INDEX IF NOT EXISTS route_state ON routes(state,id);
         CREATE TABLE IF NOT EXISTS results(route_id INTEGER REFERENCES routes(id),graph_version TEXT,algorithm_version TEXT,state TEXT,payload BLOB,elapsed_s REAL,created REAL,PRIMARY KEY(route_id,graph_version,algorithm_version));

@@ -1,0 +1,7 @@
+{
+  "total_distance_m": {"path": "summary.distance", "unit": "km"},
+  "elevation_gain_m": {"path": "summary.ascent", "unit": "m"},
+  "elevation_loss_m": {"path": "summary.descent", "unit": "m"},
+  "total_duration_s": {"path": "summary.duration", "unit": "ms"},
+  "average_speed_mps": {"path": "summary.speed", "unit": "km/h"}
+}

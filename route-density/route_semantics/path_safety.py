@@ -2,6 +2,7 @@
 from pathlib import Path
 
 ARTIFACTS = (
+    "routes.ndjson", "routes.next.ndjson",
     "routes.geojson", "routes.next.geojson", "decisions.csv", "decisions.next.csv",
     "selected_routes.ndjson", "selected_routes.next.ndjson", "report.json", "report.next.json",
     "run-state.json", "run-state.next.json", "delivery.lock", "elevation-cache.sqlite3",

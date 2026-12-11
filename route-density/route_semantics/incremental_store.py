@@ -1,5 +1,4 @@
 """Resumable business IDs and compact ordered controls beside an existing DB."""
-from collections import OrderedDict
 from functools import wraps
 import fcntl
 import hashlib
@@ -9,7 +8,6 @@ from pathlib import Path
 import sqlite3
 
 from .city_store import CityStore, pack, unpack
-from .source_io import open_binary, resolve_original
 
 VERSION = "incremental-store-1"
 
@@ -46,6 +44,8 @@ def connect(path):
     CREATE TABLE IF NOT EXISTS prepared(
       route_id INTEGER PRIMARY KEY,source_sha TEXT NOT NULL,definition_sha TEXT NOT NULL,
       business_id TEXT NOT NULL,controls BLOB NOT NULL,elevations BLOB NOT NULL);
+    CREATE TABLE IF NOT EXISTS source_records(
+      route_id INTEGER PRIMARY KEY,source_sha TEXT NOT NULL,record BLOB NOT NULL);
     CREATE TABLE IF NOT EXISTS replay(
       route_id INTEGER PRIMARY KEY,cache_key TEXT NOT NULL,graph_version TEXT NOT NULL,
       state TEXT NOT NULL,geometry BLOB,payload BLOB,elapsed_s REAL,requests INTEGER);
@@ -113,26 +113,28 @@ def controls_from_definition(definition):
 
 
 @locked_cache
-def prepare(database, cache, source_map=None, source_root=None, id_field="topRouteId"):
+def prepare(database, cache, source_map=None, source_root=None, id_field=None):
     """Read verified original lines once; resume by evidence and definition hash."""
     if Path(database).resolve() == Path(cache).resolve():
         raise ValueError("cache must differ from the input database")
     store = CityStore(database, initialize=False)
     db = connect(cache)
-    handles = OrderedDict()
     counts = {"prepared": 0, "reused": 0, "missing_controls": 0}
     mapping = source_map or {}
-    settings = json.dumps({"version": VERSION, "id_field": id_field}, sort_keys=True)
     prior = db.execute("SELECT value FROM settings WHERE key='prepare'").fetchone()
+    if id_field is None:
+        id_field = json.loads(prior[0]).get("id_field", "topRouteId") if prior else "topRouteId"
+    settings = json.dumps({"version": VERSION, "id_field": id_field}, sort_keys=True)
     if prior and prior[0] != settings:
         store.db.close()
         db.close()
         raise ValueError("cache preparation settings changed; use another cache")
     db.execute("INSERT OR REPLACE INTO settings VALUES('prepare',?)", (settings,))
     db.commit()
+    from .business_source import SourceRecords
+    originals = SourceRecords(store, source_map=mapping, source_root=source_root)
     try:
-        sources = {r["id"]: r["path"] for r in store.db.execute("SELECT * FROM sources")}
-        names = [Path(p).name for p in sources.values()]
+        sources = originals.sources
         # The existing unique(source_id,source_offset) index permits sequential
         # gzip access without sorting all routes or seeking backwards per record.
         rows = (row for source_id in sources for row in store.db.execute(
@@ -141,33 +143,25 @@ def prepare(database, cache, source_map=None, source_root=None, id_field="topRou
         for row in rows:
             prior = db.execute("SELECT source_sha,definition_sha FROM prepared WHERE route_id=?", (row["id"],)).fetchone()
             sha = digest(row["definition"])
-            if prior and prior["source_sha"] == row["content_sha256"] and prior["definition_sha"] == sha:
+            reused = prior and prior["source_sha"] == row["content_sha256"] and prior["definition_sha"] == sha
+            complete = db.execute("SELECT source_sha FROM source_records WHERE route_id=?", (row["id"],)).fetchone()
+            if reused and complete and complete[0] == row["content_sha256"]:
                 counts["reused"] += 1
                 continue
-            original = sources[row["source_id"]]
-            actual = resolve_original(original, mapping, source_root)
-            if original not in mapping and source_root:
-                name = Path(original).name
-                if names.count(name) != 1:
-                    raise ValueError("ambiguous original basename; use --source-map")
-            key = str(actual.resolve())
-            if key not in handles:
-                if len(handles) >= 8:
-                    _, handle = handles.popitem(last=False)
-                    handle.close()
-                handles[key] = open_binary(actual)
-            handle = handles[key]
-            handles.move_to_end(key)
-            handle.seek(row["source_offset"])
-            raw = handle.readline(32 * 1024 * 1024 + 1)
-            if hashlib.sha256(raw).hexdigest() != row["content_sha256"]:
-                raise ValueError(f"source record mismatch: route {row['id']}")
             try:
-                record = json.loads(raw)
-            except (ValueError, UnicodeDecodeError):
+                record = originals.get(row)
+            except (json.JSONDecodeError, UnicodeDecodeError):
                 if row["state"] != "invalid":
                     raise
                 record = None
+            if isinstance(record, dict):
+                try:
+                    payload = pack(record)
+                except (ValueError, TypeError):
+                    if row["state"] != "invalid":
+                        raise
+                else:
+                    db.execute("INSERT OR REPLACE INTO source_records VALUES(?,?,?)", (row["id"], row["content_sha256"], payload))
             business = record.get(id_field) if isinstance(record, dict) else None
             invalid_id = isinstance(business, bool) or not isinstance(business, (str, int)) or business == ""
             if invalid_id and row["state"] != "invalid":
@@ -175,6 +169,14 @@ def prepare(database, cache, source_map=None, source_root=None, id_field="topRou
             if invalid_id:
                 business = None
                 counts["invalid_records_without_id"] = counts.get("invalid_records_without_id", 0) + 1
+            if reused:
+                old = db.execute("SELECT business_id FROM prepared WHERE route_id=?", (row["id"],)).fetchone()
+                if json.loads(old[0]) != business:
+                    raise ValueError(f"prepare business ID evidence mismatch: route {row['id']}")
+                counts["reused"] += 1
+                if counts["reused"] % 200 == 0:
+                    db.commit()
+                continue
             controls = controls_from_definition(unpack(row["definition"]) or {})
             if not controls:
                 counts["missing_controls"] += 1
@@ -188,16 +190,19 @@ def prepare(database, cache, source_map=None, source_root=None, id_field="topRou
         db.commit()
         return counts
     finally:
-        for handle in handles.values():
-            handle.close()
+        originals.close()
         store.db.close()
         db.close()
 
 
-def verified_prepared(db, row):
+def verified_prepared(db, row, require_record=False):
     item = db.execute("SELECT * FROM prepared WHERE route_id=?", (row["id"],)).fetchone()
     if item is None or item["source_sha"] != row["content_sha256"]:
         raise ValueError(f"prepare cache missing or stale: route {row['id']}")
+    if require_record:
+        from .business_source import cached_record
+        if cached_record(db, row) is None:
+            raise ValueError(f"complete prepare cache missing: route {row['id']}; rerun prepare")
     return item
 
 
